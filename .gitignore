@@ -8,3 +8,4 @@ node_modules/
 .npm-cache/
 dist/
 coverage/
+/docs/
