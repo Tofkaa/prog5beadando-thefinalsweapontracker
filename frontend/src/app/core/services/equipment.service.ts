@@ -1,0 +1,19 @@
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {Observable} from 'rxjs';
+import {Comparison, Equipment} from '../model/equipment.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class EquipmentService {
+  constructor(private http: HttpClient) {}
+
+  listWeapons(): Observable<Equipment[]> {
+    return this.http.get<Equipment[]>('/api/weapons');
+  }
+
+  compare(firstId: string, secondId: string): Observable<Comparison> {
+    return this.http.get<Comparison>('/api/comparisons', {params: {firstId, secondId}});
+  }
+}

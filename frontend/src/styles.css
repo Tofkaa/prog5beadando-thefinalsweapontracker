@@ -1,0 +1,118 @@
+:root {
+  color: #242328;
+  background: #f5f3f2;
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  padding: 1.1rem max(1.25rem, calc((100% - 58rem) / 2));
+  background: #19181c;
+  border-bottom: 4px solid #d11842;
+}
+
+header a {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+header span {
+  margin-left: .55rem;
+  font-weight: 500;
+}
+
+main {
+  max-width: 60.5rem;
+  margin: auto;
+  padding: 2rem 1.25rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+}
+
+.weapon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+
+.weapon {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #d9d4d4;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+.weapon:has(:checked) {
+  border-color: #b70f37;
+}
+
+.weapon small {
+  display: block;
+  margin-top: .2rem;
+  color: #5b565a;
+}
+
+input {
+  accent-color: #b70f37;
+}
+
+button {
+  padding: .65rem 1.1rem;
+  border: 0;
+  border-radius: .35rem;
+  background: #b70f37;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #ded9db;
+  color: #554f52;
+  cursor: default;
+}
+
+.back-link {
+  display: inline-block;
+  color: #9c0d2f;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+thead {
+  color: #fff;
+  background: #19181c;
+}
+
+th, td {
+  padding: .75rem;
+  border-bottom: 1px solid #ded9db;
+  text-align: left;
+}
+
+td {
+  width: 30%;
+}

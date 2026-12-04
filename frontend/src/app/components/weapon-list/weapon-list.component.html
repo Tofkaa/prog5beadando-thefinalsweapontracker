@@ -1,0 +1,29 @@
+<h1>Weapons</h1>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (weapons(); as items) {
+  @if (items.length === 0) {
+    <p>No weapons are available.</p>
+  } @else {
+    <p>Select two weapons to compare.</p>
+    <ul class="weapon-list">
+      @for (weapon of items; track weapon.id) {
+        <li>
+          <label class="weapon">
+            <input type="checkbox"
+                   [checked]="selectedIds.includes(weapon.id)"
+                   [disabled]="selectedIds.length === 2 && !selectedIds.includes(weapon.id)"
+                   (change)="toggleSelection(weapon.id)">
+            <span>
+              <strong>{{ weapon.name }}</strong>
+              <small>{{ weapon.contestantClasses.join(', ') | titlecase }}</small>
+            </span>
+          </label>
+        </li>
+      }
+    </ul>
+    <button type="button" [disabled]="selectedIds.length !== 2" (click)="compare()">Compare</button>
+  }
+} @else {
+  <p role="status">Loading weapons…</p>
+}

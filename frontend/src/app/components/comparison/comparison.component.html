@@ -1,0 +1,37 @@
+<a routerLink="/weapons" class="back-link">Back to weapons</a>
+<h1>Weapon comparison</h1>
+
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (comparison(); as pair) {
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Stat</th>
+        <th scope="col">{{ pair.first.name }}</th>
+        <th scope="col">{{ pair.second.name }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (stat of stats; track stat.key) {
+        <tr>
+          <th scope="row">{{ stat.label }}</th>
+          <td>{{ formatStat(pair.first, stat.key, stat.unit) }}</td>
+          <td>{{ formatStat(pair.second, stat.key, stat.unit) }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">Source</th>
+        <td>{{ pair.first.source }}</td>
+        <td>{{ pair.second.source }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Game patch</th>
+        <td>{{ pair.first.patchVersion ?? '—' }}</td>
+        <td>{{ pair.second.patchVersion ?? '—' }}</td>
+      </tr>
+    </tbody>
+  </table>
+} @else {
+  <p role="status">Loading comparison…</p>
+}
