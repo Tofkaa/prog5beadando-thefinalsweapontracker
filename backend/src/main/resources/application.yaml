@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: finals-tracker
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5545/finals_tracker}
+    username: ${SPRING_DATASOURCE_USERNAME:finals_tracker}
+    password: ${SPRING_DATASOURCE_PASSWORD:finals_tracker_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8085}
