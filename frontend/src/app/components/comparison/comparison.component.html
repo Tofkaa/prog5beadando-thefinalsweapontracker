@@ -1,10 +1,13 @@
-<a routerLink="/weapons" class="back-link">Back to weapons</a>
-<h1>Weapon comparison</h1>
+@let result = state();
+@let detailed = mode() === 'hardcore';
+<a [routerLink]="['/', result.catalog]" class="back-link">Back to {{ result.catalog }}</a>
+<h1>{{ result.catalog === 'gadgets' ? 'Gadget comparison' : 'Weapon comparison' }}</h1>
 
-@if (error()) {
-  <p role="alert">{{ error() }}</p>
-} @else if (comparison(); as pair) {
-  <table>
+@if (result.status === 'error') {
+  <p role="alert">{{ result.message }}</p>
+} @else if (result.status === 'ready') {
+  @let pair = result.pair;
+  <table class="comparison-table">
     <thead>
       <tr>
         <th scope="col">Stat</th>
@@ -13,11 +16,35 @@
       </tr>
     </thead>
     <tbody>
-      @for (stat of stats; track stat.key) {
+      @if (detailed) {
+        <tr>
+          <th scope="row">Class</th>
+          <td>{{ pair.first.contestantClasses.join(', ') | titlecase }}</td>
+          <td>{{ pair.second.contestantClasses.join(', ') | titlecase }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Category</th>
+          <td>{{ pair.first.category ?? '—' }}</td>
+          <td>{{ pair.second.category ?? '—' }}</td>
+        </tr>
+      }
+      @for (stat of rows(); track stat.key) {
         <tr>
           <th scope="row">{{ stat.label }}</th>
-          <td>{{ formatStat(pair.first, stat.key, stat.unit) }}</td>
-          <td>{{ formatStat(pair.second, stat.key, stat.unit) }}</td>
+          @for (cell of stat.cells; track $index) {
+            <td>
+              @if (detailed) {
+                {{ cell.exact }}
+              } @else {
+                <span class="relative-label">{{ cell.relative }}</span>
+                @if (cell.bar !== null) {
+                  <div class="stat-track" aria-hidden="true">
+                    <span class="stat-fill" [style.width.%]="cell.bar"></span>
+                  </div>
+                }
+              }
+            </td>
+          }
         </tr>
       }
       <tr>
@@ -25,13 +52,18 @@
         <td>{{ pair.first.source }}</td>
         <td>{{ pair.second.source }}</td>
       </tr>
-      <tr>
-        <th scope="row">Game patch</th>
-        <td>{{ pair.first.patchVersion ?? '—' }}</td>
-        <td>{{ pair.second.patchVersion ?? '—' }}</td>
-      </tr>
+      @if (detailed || pair.first.patchVersion || pair.second.patchVersion) {
+        <tr>
+          <th scope="row">Game patch</th>
+          <td>{{ pair.first.patchVersion ?? '—' }}</td>
+          <td>{{ pair.second.patchVersion ?? '—' }}</td>
+        </tr>
+      }
     </tbody>
   </table>
+  @if (detailed && result.catalog === 'weapons') {
+    <app-damage-falloff [pair]="pair"/>
+  }
 } @else {
   <p role="status">Loading comparison…</p>
 }

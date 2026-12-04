@@ -1,9 +1,11 @@
 import {Routes} from '@angular/router';
+import {CatalogComponent} from './components/catalog/catalog.component';
 import {ComparisonComponent} from './components/comparison/comparison.component';
-import {WeaponListComponent} from './components/weapon-list/weapon-list.component';
+import {HomeComponent} from './components/home/home.component';
 
 export const routes: Routes = [
-  {path: 'weapons', component: WeaponListComponent},
+  {path: '', component: HomeComponent, pathMatch: 'full'},
+  {path: 'weapons', component: CatalogComponent, data: {catalog: 'weapons'}},
+  {path: 'gadgets', component: CatalogComponent, data: {catalog: 'gadgets'}},
   {path: 'compare', component: ComparisonComponent},
-  {path: '', redirectTo: 'weapons', pathMatch: 'full'},
 ];

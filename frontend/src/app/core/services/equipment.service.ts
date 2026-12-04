@@ -1,7 +1,7 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
-import {Comparison, Equipment} from '../model/equipment.model';
+import {Catalog, Comparison, Equipment} from '../model/equipment.model';
 
 @Injectable({
   providedIn: 'root',
@@ -9,8 +9,8 @@ import {Comparison, Equipment} from '../model/equipment.model';
 export class EquipmentService {
   constructor(private http: HttpClient) {}
 
-  listWeapons(): Observable<Equipment[]> {
-    return this.http.get<Equipment[]>('/api/weapons');
+  list(catalog: Catalog): Observable<Equipment[]> {
+    return this.http.get<Equipment[]>(`/api/${catalog}`);
   }
 
   compare(firstId: string, secondId: string): Observable<Comparison> {

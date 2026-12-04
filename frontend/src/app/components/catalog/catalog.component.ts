@@ -1,0 +1,77 @@
+import {TitleCasePipe} from '@angular/common';
+import {Component, computed, OnInit, signal} from '@angular/core';
+import {ActivatedRoute, RouterLink} from '@angular/router';
+import {Catalog, ContestantClass, Equipment} from '../../core/model/equipment.model';
+import {EquipmentService} from '../../core/services/equipment.service';
+import {ViewModeService} from '../../core/services/view-mode.service';
+
+@Component({
+  selector: 'app-catalog',
+  imports: [RouterLink, TitleCasePipe],
+  templateUrl: './catalog.component.html',
+})
+export class CatalogComponent implements OnInit {
+  readonly catalog: Catalog;
+  readonly classes: ContestantClass[] = ['LIGHT', 'MEDIUM', 'HEAVY'];
+  readonly items = signal<Equipment[] | null>(null);
+  readonly error = signal('');
+  readonly search = signal('');
+  readonly classFilter = signal('');
+  readonly selected = signal<Equipment[]>([]);
+  readonly pair = computed(() => {
+    const [first, second] = this.selected();
+    return first && second ? {firstId: first.id, secondId: second.id, catalog: this.catalog} : null;
+  });
+  readonly groups = computed(() => {
+    const query = this.search().trim().toLowerCase();
+    const classFilter = this.classFilter();
+    const items = (this.items() ?? []).filter(item =>
+      item.name.toLowerCase().includes(query)
+      && (!classFilter || item.contestantClasses.some(contestantClass => contestantClass === classFilter)));
+
+    if (this.viewMode.mode() === 'hardcore') {
+      const byCategory = new Map<string, Equipment[]>();
+      for (const item of items) {
+        const category = item.category ?? 'Other';
+        const groupItems = byCategory.get(category) ?? [];
+        groupItems.push(item);
+        byCategory.set(category, groupItems);
+      }
+      return Array.from(byCategory, ([name, groupItems]) => ({name, items: groupItems}))
+        .sort((first, second) => first.name.localeCompare(second.name));
+    }
+
+    return this.classes
+      .filter(contestantClass => !classFilter || contestantClass === classFilter)
+      .map(contestantClass => ({
+        name: contestantClass,
+        items: items.filter(item => item.contestantClasses.includes(contestantClass)),
+      }))
+      .filter(group => group.items.length > 0);
+  });
+
+  constructor(private equipmentService: EquipmentService, route: ActivatedRoute,
+              readonly viewMode: ViewModeService) {
+    this.catalog = route.snapshot.data['catalog'];
+  }
+
+  ngOnInit(): void {
+    this.equipmentService.list(this.catalog).subscribe({
+      next: items => this.items.set(items),
+      error: () => this.error.set('The catalog could not be loaded.'),
+    });
+  }
+
+  isSelected(item: Equipment): boolean {
+    return this.selected().some(selected => selected.id === item.id);
+  }
+
+  toggleSelection(item: Equipment): void {
+    const selected = this.selected();
+    if (this.isSelected(item)) {
+      this.selected.set(selected.filter(entry => entry.id !== item.id));
+    } else if (selected.length < 2) {
+      this.selected.set([...selected, item]);
+    }
+  }
+}

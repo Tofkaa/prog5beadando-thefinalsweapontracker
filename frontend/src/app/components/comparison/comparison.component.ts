@@ -1,40 +1,114 @@
-import {Component, OnInit, signal} from '@angular/core';
+import {TitleCasePipe} from '@angular/common';
+import {HttpErrorResponse} from '@angular/common/http';
+import {Component, computed, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {ActivatedRoute, RouterLink} from '@angular/router';
-import {Comparison, Equipment} from '../../core/model/equipment.model';
+import {catchError, map, of, startWith, switchMap} from 'rxjs';
+import {Catalog, Comparison} from '../../core/model/equipment.model';
 import {EquipmentService} from '../../core/services/equipment.service';
+import {ViewModeService} from '../../core/services/view-mode.service';
+import {DamageFalloffComponent} from './damage-falloff.component';
+import {gadgetStats, weaponStats} from './comparison-stats';
+
+type ComparisonState =
+  | {status: 'loading'; catalog: Catalog}
+  | {status: 'error'; catalog: Catalog; message: string}
+  | {status: 'ready'; catalog: Catalog; pair: Comparison};
 
 @Component({
   selector: 'app-comparison',
-  imports: [RouterLink],
+  imports: [RouterLink, TitleCasePipe, DamageFalloffComponent],
   templateUrl: './comparison.component.html',
+  styleUrl: './comparison.component.css',
 })
-export class ComparisonComponent implements OnInit {
-  readonly comparison = signal<Comparison | null>(null);
-  readonly error = signal('');
-  readonly stats: { label: string; key: 'bodyDamage' | 'magazineSize' | 'reloadSeconds'; unit: string }[] = [
-    {label: 'Body damage', key: 'bodyDamage', unit: 'HP'},
-    {label: 'Magazine size', key: 'magazineSize', unit: 'rounds'},
-    {label: 'Reload time', key: 'reloadSeconds', unit: 's'},
-  ];
+export class ComparisonComponent {
+  private readonly equipmentService = inject(EquipmentService);
+  private readonly route = inject(ActivatedRoute);
+  readonly mode = inject(ViewModeService).mode;
 
-  constructor(private equipmentService: EquipmentService, private route: ActivatedRoute) {}
+  readonly state = toSignal(this.route.queryParamMap.pipe(
+    switchMap(params => {
+      const catalog = params.get('catalog') === 'gadgets' ? 'gadgets' : 'weapons';
+      const firstId = params.get('firstId');
+      const secondId = params.get('secondId');
 
-  ngOnInit(): void {
-    const params = this.route.snapshot.queryParamMap;
-    const firstId = params.get('firstId');
-    const secondId = params.get('secondId');
-    if (!firstId || !secondId) {
-      this.error.set('Select two weapons from the catalog.');
-      return;
+      if (!firstId || !secondId) {
+        return of<ComparisonState>({
+          status: 'error',
+          catalog,
+          message: `Select two ${catalog} from the catalog.`,
+        });
+      }
+
+      return this.equipmentService.compare(firstId, secondId).pipe(
+        map((pair): ComparisonState => ({
+          status: 'ready',
+          catalog: pair.first.type === 'GADGET' ? 'gadgets' : 'weapons',
+          pair,
+        })),
+        catchError((response: HttpErrorResponse) => of<ComparisonState>({
+          status: 'error',
+          catalog,
+          message: response.error?.detail ?? 'The comparison could not be loaded.',
+        })),
+        startWith<ComparisonState>({status: 'loading', catalog}),
+      );
+    }),
+  ), {initialValue: {status: 'loading', catalog: 'weapons'} as ComparisonState});
+
+  readonly rows = computed(() => {
+    const state = this.state();
+    if (state.status !== 'ready') {
+      return [];
     }
-    this.equipmentService.compare(firstId, secondId).subscribe({
-      next: comparison => this.comparison.set(comparison),
-      error: response => this.error.set(response.error?.detail ?? 'The comparison could not be loaded.'),
+
+    const stats = state.catalog === 'gadgets' ? gadgetStats : weaponStats;
+    const detailed = this.mode() === 'hardcore';
+    const {first, second} = state.pair;
+    return stats.filter(stat => detailed || stat.casual).map(stat => {
+      const values = [first[stat.key], second[stat.key]];
+      return {
+        ...stat,
+        cells: values.map((value, index) => {
+          const other = values[1 - index];
+          return {
+            exact: this.formatStat(value, stat.unit),
+            relative: this.relativeLabel(value, other, stat.duration ?? false),
+            bar: this.barWidth(value, other),
+          };
+        }),
+      };
     });
+  });
+
+  private formatStat(value: number | null, unit: string): string {
+    if (value == null) {
+      return '—';
+    }
+    return unit ? `${value} ${unit}` : String(value);
   }
 
-  formatStat(weapon: Equipment, key: 'bodyDamage' | 'magazineSize' | 'reloadSeconds', unit: string): string {
-    const value = weapon[key];
-    return value == null ? '—' : `${value} ${unit}`;
+  private relativeLabel(value: number | null, other: number | null, duration: boolean): string {
+    if (value == null) {
+      return '—';
+    }
+    if (other == null) {
+      return 'Available';
+    }
+    if (value === other) {
+      return 'Same';
+    }
+    if (duration) {
+      return value > other ? 'Longer' : 'Shorter';
+    }
+    return value > other ? 'More' : 'Less';
+  }
+
+  private barWidth(value: number | null, other: number | null): number | null {
+    if (value == null || other == null) {
+      return null;
+    }
+    const max = Math.max(value, other);
+    return max > 0 ? 100 * value / max : 0;
   }
 }

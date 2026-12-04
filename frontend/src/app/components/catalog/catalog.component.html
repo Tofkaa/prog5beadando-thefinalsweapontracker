@@ -1,0 +1,89 @@
+<h1>{{ catalog | titlecase }}</h1>
+
+<div class="catalog-filters">
+  <label>
+    Search by name
+    <input #searchInput type="search" [value]="search()" (input)="search.set(searchInput.value)">
+  </label>
+  <label>
+    Class
+    <select #classSelect [value]="classFilter()" (change)="classFilter.set(classSelect.value)">
+      <option value="">All classes</option>
+      @for (contestantClass of classes; track contestantClass) {
+        <option [value]="contestantClass">{{ contestantClass | titlecase }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (items()) {
+  @if (groups().length === 0) {
+    <p role="status">No {{ catalog }} match these filters.</p>
+  } @else {
+    <div class="catalog-groups" [class.casual-groups]="viewMode.mode() === 'casual'">
+      @for (group of groups(); track group.name) {
+        <section class="catalog-group" [attr.aria-label]="group.name">
+          <h2>{{ viewMode.mode() === 'casual' ? (group.name | titlecase) : group.name }}</h2>
+          <ul class="catalog-items">
+            @for (item of group.items; track item.id) {
+              <li>
+                <label class="catalog-item">
+                  <input type="checkbox" [attr.aria-label]="item.name"
+                         [checked]="isSelected(item)"
+                         [disabled]="selected().length === 2 && !isSelected(item)"
+                         (change)="toggleSelection(item)">
+                  <span>{{ item.name }}</span>
+                </label>
+                @if (viewMode.mode() === 'hardcore') {
+                  <div class="item-details">
+                    <p class="item-meta">{{ item.contestantClasses.join(', ') | titlecase }} · {{ item.source }}</p>
+                    <dl>
+                      @if (item.type === 'WEAPON') {
+                        <div><dt>Body damage</dt><dd>{{ item.bodyDamage == null ? '—' : item.bodyDamage + ' HP' }}</dd></div>
+                        <div><dt>Headshot</dt><dd>{{ item.headshotDamage == null ? '—' : item.headshotDamage + ' HP' }}</dd></div>
+                        <div><dt>Reload</dt><dd>{{ item.reloadSeconds == null ? '—' : item.reloadSeconds + ' s' }}</dd></div>
+                      } @else {
+                        <div><dt>Charges</dt><dd>{{ item.charges ?? '—' }}</dd></div>
+                        <div><dt>Cooldown</dt><dd>{{ item.cooldownSeconds == null ? '—' : item.cooldownSeconds + ' s' }}</dd></div>
+                        <div><dt>Duration</dt><dd>{{ item.durationSeconds == null ? '—' : item.durationSeconds + ' s' }}</dd></div>
+                      }
+                    </dl>
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+} @else {
+  <p role="status">Loading {{ catalog }}…</p>
+}
+
+@if (items()?.length) {
+  <section class="selection" aria-label="Selected equipment">
+    @if (selected().length > 0) {
+      <ul class="selection-items">
+        @for (item of selected(); track item.id) {
+          <li>
+            <button type="button" class="selected-item" [attr.aria-label]="'Remove ' + item.name"
+                    (click)="toggleSelection(item)">{{ item.name }} <span aria-hidden="true">×</span></button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <span>Select two {{ catalog }} to compare.</span>
+    }
+    @if (selected().length === 1) {
+      <span role="status">Select one more.</span>
+    }
+    @if (pair(); as queryParams) {
+      <a class="action" routerLink="/compare" [queryParams]="queryParams">Compare</a>
+    } @else {
+      <button type="button" disabled>Compare</button>
+    }
+  </section>
+}

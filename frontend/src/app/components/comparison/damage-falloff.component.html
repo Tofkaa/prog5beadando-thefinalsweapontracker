@@ -1,0 +1,25 @@
+@if (profiles().length) {
+  <figure>
+    <h2>Damage drop-off</h2>
+    <div class="axis-label">Body damage (HP)</div>
+    <canvas #chart role="img"
+            aria-label="Estimated body damage over distance. Falloff values are listed in the comparison table.">
+    </canvas>
+    <div class="axis-label distance-label">Distance (m)</div>
+
+    <figcaption>
+      <ul class="legend">
+        @for (profile of profiles(); track profile.name) {
+          <li>
+            <span class="legend-mark" [class.dashed]="profile.dash.length" [style.color]="profile.color"></span>
+            {{ profile.name }}
+          </li>
+        }
+      </ul>
+      <p>Damage is estimated linearly between the start and end of the falloff range.</p>
+      @if (unavailable()) {
+        <p>Falloff data unavailable for {{ unavailable() }}.</p>
+      }
+    </figcaption>
+  </figure>
+}

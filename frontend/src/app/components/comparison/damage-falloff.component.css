@@ -1,0 +1,57 @@
+figure {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #ded9db;
+  border-radius: .4rem;
+}
+
+h2 {
+  margin: 0 0 .75rem;
+  font-size: 1.25rem;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 14rem;
+}
+
+.axis-label {
+  color: #514b53;
+  font-size: .875rem;
+}
+
+.distance-label {
+  text-align: center;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin: .75rem 0 .4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+}
+
+.legend-mark {
+  width: 1.4rem;
+  border-top: 3px solid currentColor;
+}
+
+.dashed {
+  border-top-style: dashed;
+}
+
+figcaption p {
+  margin: .25rem 0 0;
+  color: #514b53;
+  font-size: .875rem;
+}

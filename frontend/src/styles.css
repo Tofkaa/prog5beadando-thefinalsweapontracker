@@ -13,20 +13,88 @@ body {
 }
 
 header {
-  padding: 1.1rem max(1.25rem, calc((100% - 58rem) / 2));
   background: #19181c;
   border-bottom: 4px solid #d11842;
 }
 
-header a {
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  max-width: 60.5rem;
+  margin: auto;
+  padding: .8rem 1.25rem;
+}
+
+.app-header a {
   color: #fff;
-  font-weight: 800;
   text-decoration: none;
 }
 
-header span {
-  margin-left: .55rem;
+.brand {
+  font-weight: 800;
+}
+
+.brand span {
+  margin-left: .4rem;
   font-weight: 500;
+}
+
+.app-header nav {
+  display: flex;
+  gap: .9rem;
+}
+
+.app-header nav a {
+  padding: .25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.app-header nav .current {
+  border-color: #fa567c;
+}
+
+.view-switch {
+  display: flex;
+  gap: .2rem;
+  padding: .2rem;
+  margin-left: auto;
+  background: #333137;
+  border-radius: .4rem;
+}
+
+.view-switch button {
+  padding: .3rem .6rem;
+  background: transparent;
+}
+
+.view-switch button[aria-pressed="true"] {
+  background: #a61134;
+}
+
+.home-catalogs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.home-catalogs a {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #d9d4d4;
+  border-left: 4px solid #b70f37;
+  border-radius: .4rem;
+  color: #242328;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.home-catalogs a:hover {
+  border-color: #b70f37;
 }
 
 main {
@@ -39,41 +107,144 @@ h1 {
   margin: 0 0 1rem;
 }
 
-.weapon-list {
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin-bottom: 1.5rem;
+}
+
+.catalog-filters label {
+  display: grid;
+  gap: .3rem;
+}
+
+.catalog-filters label:first-child {
+  flex: 1 1 15rem;
+}
+
+.catalog-filters input,
+.catalog-filters select {
+  min-width: 0;
+  padding: .55rem .65rem;
+  border: 1px solid #a9a2a5;
+  border-radius: .35rem;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+.catalog-groups {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.casual-groups {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.catalog-group h2 {
+  margin: 0 0 .55rem;
+  font-size: 1.12rem;
+}
+
+.catalog-items {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
+  gap: .6rem;
   list-style: none;
-  margin: 1.25rem 0;
+  margin: 0;
   padding: 0;
 }
 
-.weapon {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  padding: 1rem;
+.casual-groups .catalog-items {
+  grid-template-columns: 1fr;
+}
+
+.catalog-items li {
   background: #fff;
   border: 1px solid #d9d4d4;
   border-radius: .4rem;
+}
+
+.catalog-items li:has(:checked) {
+  border-color: #b70f37;
+  background: #fff7f9;
+}
+
+.catalog-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .65rem .8rem;
+  font-weight: 650;
   cursor: pointer;
 }
 
-.weapon:has(:checked) {
-  border-color: #b70f37;
+.catalog-item:has(:disabled) {
+  cursor: default;
 }
 
-.weapon small {
-  display: block;
-  margin-top: .2rem;
+.item-details {
+  padding: 0 .85rem .75rem;
+}
+
+.item-meta {
+  margin: 0 0 .5rem;
   color: #5b565a;
+  font-size: .83rem;
+}
+
+.item-details dl {
+  margin: 0;
+}
+
+.item-details dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .2rem 0;
+}
+
+.item-details dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.selection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  padding: .9rem;
+  background: #fff;
+  border: 1px solid #d9d4d4;
+  border-radius: .4rem;
+}
+
+.selection-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selected-item {
+  padding: .35rem .65rem;
+  color: #7e0f2a;
+  background: #f9e6ec;
 }
 
 input {
   accent-color: #b70f37;
 }
 
-button {
+button,
+.action {
   padding: .65rem 1.1rem;
   border: 0;
   border-radius: .35rem;
@@ -82,37 +253,11 @@ button {
   font: inherit;
   font-weight: 650;
   cursor: pointer;
+  text-decoration: none;
 }
 
 button:disabled {
   background: #ded9db;
   color: #554f52;
   cursor: default;
-}
-
-.back-link {
-  display: inline-block;
-  color: #9c0d2f;
-  margin-bottom: 1rem;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-}
-
-thead {
-  color: #fff;
-  background: #19181c;
-}
-
-th, td {
-  padding: .75rem;
-  border-bottom: 1px solid #ded9db;
-  text-align: left;
-}
-
-td {
-  width: 30%;
 }

@@ -1,0 +1,16 @@
+import {Component} from '@angular/core';
+import {RouterLink} from '@angular/router';
+
+@Component({
+  selector: 'app-home',
+  imports: [RouterLink],
+  template: `
+    <h1>Equipment catalog</h1>
+    <p>Choose two items to compare their in-game stats.</p>
+    <div class="home-catalogs">
+      <a routerLink="/weapons">Weapons <span aria-hidden="true">→</span></a>
+      <a routerLink="/gadgets">Gadgets <span aria-hidden="true">→</span></a>
+    </div>
+  `,
+})
+export class HomeComponent {}
