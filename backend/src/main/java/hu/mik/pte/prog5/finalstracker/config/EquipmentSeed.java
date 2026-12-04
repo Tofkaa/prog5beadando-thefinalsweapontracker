@@ -22,13 +22,13 @@ public class EquipmentSeed implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        addWeapon("AKM", new WeaponStats(20, 36, new BigDecimal("2.50")));
-        addWeapon("FCAR", new WeaponStats(25, 25, new BigDecimal("1.90")));
+        addWeapon("AKM", new WeaponStats(20, 36, new BigDecimal("2.50"), null, null, null, null, null));
+        addWeapon("FCAR", new WeaponStats(25, 25, new BigDecimal("1.90"), null, null, null, null, null));
     }
 
     private void addWeapon(String name, WeaponStats stats) {
         if (!equipmentRepository.existsByTypeAndName(EquipmentType.WEAPON, name)) {
-            Equipment weapon = new Equipment(name, EquipmentType.WEAPON, Set.of(ContestantClass.MEDIUM),
+            Equipment weapon = Equipment.weapon(name, null, Set.of(ContestantClass.MEDIUM),
                     stats, "Demo data", null);
             equipmentRepository.save(weapon);
         }

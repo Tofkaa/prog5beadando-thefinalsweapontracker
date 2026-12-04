@@ -2,6 +2,7 @@ package hu.mik.pte.prog5.finalstracker.service;
 
 import hu.mik.pte.prog5.finalstracker.dto.ComparisonDto;
 import hu.mik.pte.prog5.finalstracker.dto.EquipmentDto;
+import hu.mik.pte.prog5.finalstracker.model.ContestantClass;
 import hu.mik.pte.prog5.finalstracker.model.Equipment;
 import hu.mik.pte.prog5.finalstracker.model.EquipmentType;
 import hu.mik.pte.prog5.finalstracker.repository.EquipmentRepository;
@@ -21,8 +22,8 @@ public class EquipmentService {
         this.equipmentRepository = equipmentRepository;
     }
 
-    public List<EquipmentDto> listWeapons() {
-        return equipmentRepository.findByTypeAndArchivedFalseOrderByName(EquipmentType.WEAPON).stream()
+    public List<EquipmentDto> listEquipment(EquipmentType type, String query, ContestantClass contestantClass) {
+        return equipmentRepository.findActiveEquipment(type, query.strip(), contestantClass).stream()
                 .map(EquipmentDto::from)
                 .toList();
     }

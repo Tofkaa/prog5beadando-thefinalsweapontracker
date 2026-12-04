@@ -27,6 +27,8 @@ public class Equipment {
     @Column(nullable = false)
     private String name;
 
+    private String category;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EquipmentType type;
@@ -40,6 +42,9 @@ public class Equipment {
     @Embedded
     private WeaponStats weaponStats;
 
+    @Embedded
+    private GadgetStats gadgetStats;
+
     @Column(nullable = false)
     private String source;
 
@@ -50,21 +55,35 @@ public class Equipment {
 
     protected Equipment() {}
 
-    public Equipment(String name, EquipmentType type, Set<ContestantClass> contestantClasses,
-                     WeaponStats weaponStats, String source, String patchVersion) {
+    private Equipment(String name, String category, EquipmentType type, Set<ContestantClass> contestantClasses,
+                      WeaponStats weaponStats, GadgetStats gadgetStats, String source, String patchVersion) {
         this.name = name;
+        this.category = category;
         this.type = type;
         this.contestantClasses.addAll(contestantClasses);
         this.weaponStats = weaponStats;
+        this.gadgetStats = gadgetStats;
         this.source = source;
         this.patchVersion = patchVersion;
     }
 
+    public static Equipment weapon(String name, String category, Set<ContestantClass> contestantClasses,
+                                   WeaponStats stats, String source, String patchVersion) {
+        return new Equipment(name, category, EquipmentType.WEAPON, contestantClasses, stats, null, source, patchVersion);
+    }
+
+    public static Equipment gadget(String name, String category, Set<ContestantClass> contestantClasses,
+                                   GadgetStats stats, String source, String patchVersion) {
+        return new Equipment(name, category, EquipmentType.GADGET, contestantClasses, null, stats, source, patchVersion);
+    }
+
     public Long getId() { return id; }
     public String getName() { return name; }
+    public String getCategory() { return category; }
     public EquipmentType getType() { return type; }
     public Set<ContestantClass> getContestantClasses() { return Set.copyOf(contestantClasses); }
     public WeaponStats getWeaponStats() { return weaponStats; }
+    public GadgetStats getGadgetStats() { return gadgetStats; }
     public String getSource() { return source; }
     public String getPatchVersion() { return patchVersion; }
 }

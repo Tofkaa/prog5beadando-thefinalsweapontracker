@@ -3,22 +3,35 @@ package hu.mik.pte.prog5.finalstracker.dto;
 import hu.mik.pte.prog5.finalstracker.model.ContestantClass;
 import hu.mik.pte.prog5.finalstracker.model.Equipment;
 import hu.mik.pte.prog5.finalstracker.model.EquipmentType;
+import hu.mik.pte.prog5.finalstracker.model.GadgetStats;
 import hu.mik.pte.prog5.finalstracker.model.WeaponStats;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-public record EquipmentDto(Long id, String name, EquipmentType type, List<ContestantClass> contestantClasses,
+public record EquipmentDto(Long id, String name, EquipmentType type, String category, List<ContestantClass> contestantClasses,
                            Integer bodyDamage, Integer magazineSize, BigDecimal reloadSeconds,
+                           Integer headshotDamage, Integer fireRateRpm,
+                           Integer falloffStartMeters, Integer falloffEndMeters, BigDecimal minimumDamageMultiplier,
+                           Integer charges, BigDecimal cooldownSeconds, BigDecimal durationSeconds,
                            String source, String patchVersion) {
 
     public static EquipmentDto from(Equipment equipment) {
-        WeaponStats stats = equipment.getWeaponStats();
-        return new EquipmentDto(equipment.getId(), equipment.getName(), equipment.getType(),
+        WeaponStats weaponStats = equipment.getWeaponStats();
+        GadgetStats gadgetStats = equipment.getGadgetStats();
+        return new EquipmentDto(equipment.getId(), equipment.getName(), equipment.getType(), equipment.getCategory(),
                 equipment.getContestantClasses().stream().sorted().toList(),
-                stats == null ? null : stats.bodyDamage(),
-                stats == null ? null : stats.magazineSize(),
-                stats == null ? null : stats.reloadSeconds(),
+                weaponStats == null ? null : weaponStats.bodyDamage(),
+                weaponStats == null ? null : weaponStats.magazineSize(),
+                weaponStats == null ? null : weaponStats.reloadSeconds(),
+                weaponStats == null ? null : weaponStats.headshotDamage(),
+                weaponStats == null ? null : weaponStats.fireRateRpm(),
+                weaponStats == null ? null : weaponStats.falloffStartMeters(),
+                weaponStats == null ? null : weaponStats.falloffEndMeters(),
+                weaponStats == null ? null : weaponStats.minimumDamageMultiplier(),
+                gadgetStats == null ? null : gadgetStats.charges(),
+                gadgetStats == null ? null : gadgetStats.cooldownSeconds(),
+                gadgetStats == null ? null : gadgetStats.durationSeconds(),
                 equipment.getSource(), equipment.getPatchVersion());
     }
 }

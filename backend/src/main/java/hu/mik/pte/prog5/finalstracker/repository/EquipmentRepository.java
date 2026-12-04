@@ -1,14 +1,24 @@
 package hu.mik.pte.prog5.finalstracker.repository;
 
+import hu.mik.pte.prog5.finalstracker.model.ContestantClass;
 import hu.mik.pte.prog5.finalstracker.model.Equipment;
 import hu.mik.pte.prog5.finalstracker.model.EquipmentType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
     boolean existsByTypeAndName(EquipmentType type, String name);
-    List<Equipment> findByTypeAndArchivedFalseOrderByName(EquipmentType type);
+    @Query("""
+            select equipment from Equipment equipment
+            where equipment.type = :type and equipment.archived = false
+                and locate(lower(:query), lower(equipment.name)) > 0
+                and (:contestantClass is null or :contestantClass member of equipment.contestantClasses)
+            order by equipment.name
+            """)
+    List<Equipment> findActiveEquipment(EquipmentType type, String query, ContestantClass contestantClass);
+
     Optional<Equipment> findByIdAndArchivedFalse(long id);
 }
