@@ -24,9 +24,14 @@ npm ci
 npm start
 ```
 
-Nyisd meg a [helyi fegyverkatalógust](http://localhost:4205/), jelöld be az AKM-et és az FCAR-t, majd kattints a **Compare** gombra. A táblázat a Spring REST API-ból betöltött sebzést, tárméretet és újratöltési időt mutatja. Az első változatban a statisztikák demonstrációs értékek, amit a táblázat **Source** sora is jelez.
+Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** vagy a **Gadgets** katalógust. Keress név szerint vagy szűrj kasztra. Jelölj ki két különböző elemet ugyanabból a katalógusból, és kattints a **Compare** gombra.
 
-A fegyvereket a `GET /api/weapons`, a két azonosítóhoz tartozó összehasonlítást a `GET /api/comparisons?firstId=1&secondId=2` végpont adja. Az Angular fejlesztői proxy továbbítja a kéréseket a backendnek.
+- **Casual** nézetben a katalógus kaszt szerint csoportosít, a főbb statisztikai különbségeket összehasonlító sávok jelzik.
+- **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek összehasonlításában a rendelkezésre álló adatokból sebzés–távolság grafikon is készül.
+
+A két katalógusban hat-hat elem található. Az értékek demonstrációs adatok, amit az összehasonlítás **Source** sora jelez.
+
+A katalógus végpontjai a `GET /api/weapons` és a `GET /api/gadgets`. Mindkettő támogatja a `q` és a `contestantClass` paramétert, például `/api/weapons?q=akm&contestantClass=MEDIUM`. Két azonosítóval a `GET /api/comparisons` végpont adja az összehasonlítást. Az Angular fejlesztői proxy továbbítja a kéréseket a backendnek.
 
 Alapértelmezésben a PostgreSQL a `127.0.0.1:5545`, a backend a `127.0.0.1:8085` címen érhető el. A Compose névvel ellátott volume-ban tárolja az adatokat.
 

@@ -10,7 +10,12 @@ A játékos kiválaszt két fegyvert vagy két gadgetet, és egymás mellett lá
 | Felhasználó (`USER`) | Regisztrálás és belépés után névvel elmenthet egy párost. A saját mentéseit listázhatja, megnyithatja, átnevezheti és törölheti. |
 | Adminisztrátor (`ADMIN`) | Felvesz és szerkeszt katalóguselemeket, megadja az adatok forrását és a játékverziót. A kivezetett elemeket archiválja. |
 
-Az induló katalógushoz hat fegyvert és hat gadgetet tervezünk úgy, hogy mindhárom kaszt kipróbálható legyen. A Figma fegyverlistájából megmarad a három kaszt szerinti csoportosítás, a keresés, a kijelölés és a Compare gomb. A kezdőoldalról közvetlenül elérhető a két katalógus. A specializációk, a külön patch notes oldal és a nézetváltás későbbi bővítések.
+Az induló katalógus hat fegyvert és hat gadgetet tartalmaz, mindhárom kasztból. A kezdőoldalról közvetlenül elérhető a két katalógus. Mindkettőben név szerint lehet keresni, kasztra lehet szűrni és két elemet lehet kijelölni. A specializációk és a külön patch notes oldal későbbi bővítések.
+
+- **Casual** az alapnézet. A lista kaszt szerint csoportosít, az összehasonlító nézet a főbb eltéréseket szöveges jelzésekkel és sávokkal mutatja a gyors választáshoz.
+- **Hardcore** felszereléskategóriák szerint rendezi a listát. A pontos értékek megjelennek a katalógusban és az összehasonlításban. Ha az adatok rendelkezésre állnak, egy grafikon is szemlélteti, hogyan változik a fegyver sebzése a játékbeli távolsággal.
+
+A nézetváltás megtartja a kijelölt párost. A böngésző megjegyzi a választott nézetet.
 
 [Eredeti Figma-prototípus](https://www.figma.com/proto/vDUtCVtsy7A7xpLKclgCEU/UI-UX-Project-HW---Figma?node-id=56-36)
 
@@ -35,7 +40,7 @@ Az induló katalógushoz hat fegyvert és hat gadgetet tervezünk úgy, hogy min
 | Lépés | Feladat | Mikor tekinthető késznek? |
 |---|---|---|
 | 1. Első működő összehasonlítás | PostgreSQL, JPA, olvasási végpont, egyszerű Angular-lista és összehasonlító nézet. Első két adat az AKM és az FCAR. | A böngészőből kijelölhető a két fegyver, a táblázat a saját Spring API-ból kapott értékeket mutatja. |
-| 2. Katalógus | Bővítés gadgetekkel, név szerinti kereséssel, kasztszűrővel és helyi kezdőadatokkal. | Két gadget összevethető. A felület és az API is kezeli az azonos elem kétszeri kiválasztását és a vegyes típusú párokat. |
+| 2. Katalógus | Gadgetek, keresés, kasztszűrés, valamint Casual és Hardcore nézet. | Mindkét típus összevethető. Nézetváltáskor megmarad a kijelölés. Az API ellenőrzi a duplikált és a vegyes típusú párokat. |
 | 3. Fiókok és mentések | Regisztráció, belépés, kilépés és a saját mentések kezelése. | A mentés kilépés és szerverújraindítás után is megvan. Másik felhasználó közvetlen API-kéréssel sem tudja elolvasni vagy módosítani. |
 | 4. Adminisztráció | Katalógusűrlapok, mezőellenőrzés, patch és forrás megadása, archiválás. | Az admin által módosított érték megjelenik az összehasonlításban. Egy USER közvetlen kérése az adminvégpontra tiltást kap. |
 | 5. Bemutatópróba | A teljes folyamat végigjátszása vendéggel, normál fiókkal és adminnal. | A helyben futó alkalmazás külső szolgáltatás nélkül is bemutatható, és az újraindítás megőrzi az admin módosításait is. |
