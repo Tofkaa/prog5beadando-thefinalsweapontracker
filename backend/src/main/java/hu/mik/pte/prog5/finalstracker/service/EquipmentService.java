@@ -1,0 +1,46 @@
+package hu.mik.pte.prog5.finalstracker.service;
+
+import hu.mik.pte.prog5.finalstracker.dto.ComparisonDto;
+import hu.mik.pte.prog5.finalstracker.dto.EquipmentDto;
+import hu.mik.pte.prog5.finalstracker.model.Equipment;
+import hu.mik.pte.prog5.finalstracker.model.EquipmentType;
+import hu.mik.pte.prog5.finalstracker.repository.EquipmentRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+@Transactional(readOnly = true)
+public class EquipmentService {
+    private final EquipmentRepository equipmentRepository;
+
+    public EquipmentService(EquipmentRepository equipmentRepository) {
+        this.equipmentRepository = equipmentRepository;
+    }
+
+    public List<EquipmentDto> listWeapons() {
+        return equipmentRepository.findByTypeAndArchivedFalseOrderByName(EquipmentType.WEAPON).stream()
+                .map(EquipmentDto::from)
+                .toList();
+    }
+
+    public ComparisonDto compare(long firstId, long secondId) {
+        if (firstId <= 0 || secondId <= 0 || firstId == secondId) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Select two different equipment items.");
+        }
+        Equipment first = findActiveEquipment(firstId);
+        Equipment second = findActiveEquipment(secondId);
+        if (first.getType() != second.getType()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Equipment types must match.");
+        }
+        return new ComparisonDto(EquipmentDto.from(first), EquipmentDto.from(second));
+    }
+
+    private Equipment findActiveEquipment(long id) {
+        return equipmentRepository.findByIdAndArchivedFalse(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipment item not found."));
+    }
+}

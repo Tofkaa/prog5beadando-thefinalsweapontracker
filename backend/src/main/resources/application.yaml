@@ -1,6 +1,9 @@
 spring:
   application:
     name: finals-tracker
+  mvc:
+    problemdetails:
+      enabled: true
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5545/finals_tracker}
     username: ${SPRING_DATASOURCE_USERNAME:finals_tracker}
