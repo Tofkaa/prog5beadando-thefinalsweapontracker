@@ -10,7 +10,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
+    Optional<Equipment> findByTypeAndName(EquipmentType type, String name);
     boolean existsByTypeAndName(EquipmentType type, String name);
+
     @Query("""
             select equipment from Equipment equipment
             where equipment.type = :type and equipment.archived = false

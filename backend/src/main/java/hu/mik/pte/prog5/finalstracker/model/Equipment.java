@@ -77,6 +77,11 @@ public class Equipment {
         return new Equipment(name, category, EquipmentType.GADGET, contestantClasses, null, stats, source, patchVersion);
     }
 
+    public void updateWeaponDetails(String category, WeaponStats stats) {
+        this.category = category;
+        this.weaponStats = stats;
+    }
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getCategory() { return category; }
@@ -86,4 +91,5 @@ public class Equipment {
     public GadgetStats getGadgetStats() { return gadgetStats; }
     public String getSource() { return source; }
     public String getPatchVersion() { return patchVersion; }
+    public boolean isArchived() { return archived; }
 }
