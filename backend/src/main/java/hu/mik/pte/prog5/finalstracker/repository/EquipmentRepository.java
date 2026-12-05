@@ -11,7 +11,8 @@ import java.util.Optional;
 
 public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
     Optional<Equipment> findByTypeAndName(EquipmentType type, String name);
-    boolean existsByTypeAndName(EquipmentType type, String name);
+    boolean existsBySeedKey(String seedKey);
+    List<Equipment> findAllByOrderByTypeAscNameAsc();
 
     @Query("""
             select equipment from Equipment equipment

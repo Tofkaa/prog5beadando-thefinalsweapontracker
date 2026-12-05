@@ -29,6 +29,9 @@ public class Equipment {
 
     private String category;
 
+    @Column(unique = true)
+    private String seedKey;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EquipmentType type;
@@ -80,6 +83,26 @@ public class Equipment {
     public void updateWeaponDetails(String category, WeaponStats stats) {
         this.category = category;
         this.weaponStats = stats;
+    }
+
+    public void assignSeedKey(String seedKey) {
+        this.seedKey = seedKey;
+    }
+
+    public void edit(String name, String category, Set<ContestantClass> classes, WeaponStats weaponStats,
+                     GadgetStats gadgetStats, String source, String patchVersion) {
+        this.name = name;
+        this.category = category;
+        contestantClasses.clear();
+        contestantClasses.addAll(classes);
+        this.weaponStats = weaponStats;
+        this.gadgetStats = gadgetStats;
+        this.source = source;
+        this.patchVersion = patchVersion;
+    }
+
+    public void archive() {
+        this.archived = true;
     }
 
     public Long getId() { return id; }

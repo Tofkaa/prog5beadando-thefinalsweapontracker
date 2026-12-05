@@ -58,10 +58,8 @@ public class EquipmentSeed implements ApplicationRunner {
     }
 
     private void addWeapon(String name, String category, ContestantClass contestantClass, WeaponStats stats) {
-        Equipment existing = equipmentRepository.findByTypeAndName(EquipmentType.WEAPON, name).orElse(null);
-        if (existing == null) {
-            equipmentRepository.save(Equipment.weapon(name, category, Set.of(contestantClass), stats, DEMO_SOURCE, null));
-        } else if (isUnchangedLegacyWeapon(existing, contestantClass, stats)) {
+        Equipment existing = seed(Equipment.weapon(name, category, Set.of(contestantClass), stats, DEMO_SOURCE, null));
+        if (existing != null && isUnchangedLegacyWeapon(existing, contestantClass, stats)) {
             existing.updateWeaponDetails(category, stats);
         }
     }
@@ -83,8 +81,18 @@ public class EquipmentSeed implements ApplicationRunner {
     }
 
     private void addGadget(String name, String category, Set<ContestantClass> contestantClasses, GadgetStats stats) {
-        if (!equipmentRepository.existsByTypeAndName(EquipmentType.GADGET, name)) {
-            equipmentRepository.save(Equipment.gadget(name, category, contestantClasses, stats, DEMO_SOURCE, null));
+        seed(Equipment.gadget(name, category, contestantClasses, stats, DEMO_SOURCE, null));
+    }
+
+    private Equipment seed(Equipment proposed) {
+        String key = proposed.getType().name() + ":" + proposed.getName();
+        if (equipmentRepository.existsBySeedKey(key)) {
+            return null;
         }
+
+        Equipment existing = equipmentRepository.findByTypeAndName(proposed.getType(), proposed.getName())
+                .orElse(proposed);
+        existing.assignSeedKey(key);
+        return equipmentRepository.save(existing);
     }
 }
