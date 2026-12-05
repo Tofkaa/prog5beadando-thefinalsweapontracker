@@ -44,3 +44,9 @@ A leállításhoz zárd be a két fejlesztői szervert a termináljukban, és fu
 A **Sign in** oldalon a **Create an account** hivatkozással regisztrálhatsz. Belépés után az összehasonlítás alatt adhatsz nevet a párnak és elmentheted. A **Saved comparisons** oldalon újranyithatod, átnevezheted és törölheted a mentéseidet. A megnyitott pár az adatbázisban aktuálisan tárolt felszerelésadatokat mutatja.
 
 A Spring Security munkamenettel azonosítja a felhasználót. Az `/api/saved-comparisons` a bejelentkezett fiókhoz tartozó mentéseket kezeli, a módosító kéréseket CSRF-token védi.
+
+## Katalóguskezelés
+
+Az első adminfiók létrehozásához add meg a backend indítási környezetében a `FINALS_ADMIN_USERNAME` és a `FINALS_ADMIN_PASSWORD` változókat. IntelliJ IDEA-ban ezeket a **Run → Edit Configurations → Environment variables** mezőben lehet megadni. Válassz szabad felhasználónevet. A backend az első indításkor létrehozza az adminfiókot, és a következő indítások már a meglévő fiókot használják. A két változó a létrehozás után elhagyható.
+
+Az adminfiókkal belépve a **Manage catalog** oldalon felvehetsz, szerkeszthetsz és archiválhatsz fegyvereket és gadgeteket. Katalóguselem mentésekor meg kell adni az adatforrást és a játékverziót is. Az archivált elem eltűnik a nyilvános listából, a korábban elmentett pároknál pedig továbbra is megjelenik az **Archived** jelöléssel.
