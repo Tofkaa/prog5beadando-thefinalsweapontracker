@@ -1,6 +1,7 @@
 package hu.mik.pte.prog5.finalstracker.service;
 
 import hu.mik.pte.prog5.finalstracker.model.Account;
+import hu.mik.pte.prog5.finalstracker.model.AccountRole;
 import hu.mik.pte.prog5.finalstracker.repository.AccountRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -29,6 +30,29 @@ public class AccountService implements UserDetailsService {
     }
 
     public void register(String username, String password) {
+        String normalized = validateCredentials(username, password);
+        Account account = new Account(normalized, passwordEncoder.encode(password));
+        try {
+            accountRepository.saveAndFlush(account);
+        } catch (DataIntegrityViolationException exception) {
+            if (accountRepository.existsByUsername(normalized)) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "That username is already taken.");
+            }
+            throw exception;
+        }
+    }
+
+    public void initializeAdmin(String username, String password) {
+        String normalized = validateCredentials(username, password);
+        Account existing = accountRepository.findByUsername(normalized).orElse(null);
+        if (existing == null) {
+            accountRepository.save(Account.admin(normalized, passwordEncoder.encode(password)));
+        } else if (existing.getRole() != AccountRole.ADMIN) {
+            throw new IllegalStateException("The configured admin username already belongs to a user account.");
+        }
+    }
+
+    private String validateCredentials(String username, String password) {
         String enteredUsername = username == null ? "" : username.strip();
         if (!USERNAME.matcher(enteredUsername).matches()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
@@ -40,16 +64,7 @@ public class AccountService implements UserDetailsService {
                     "Use a password of at least 8 characters and at most 72 UTF-8 bytes.");
         }
 
-        String normalized = normalize(enteredUsername);
-        Account account = new Account(normalized, passwordEncoder.encode(password));
-        try {
-            accountRepository.saveAndFlush(account);
-        } catch (DataIntegrityViolationException exception) {
-            if (accountRepository.existsByUsername(normalized)) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "That username is already taken.");
-            }
-            throw exception;
-        }
+        return normalize(enteredUsername);
     }
 
     @Override

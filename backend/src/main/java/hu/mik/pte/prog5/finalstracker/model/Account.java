@@ -29,9 +29,17 @@ public class Account {
     protected Account() {}
 
     public Account(String username, String passwordHash) {
+        this(username, passwordHash, AccountRole.USER);
+    }
+
+    private Account(String username, String passwordHash, AccountRole role) {
         this.username = username;
         this.passwordHash = passwordHash;
-        this.role = AccountRole.USER;
+        this.role = role;
+    }
+
+    public static Account admin(String username, String passwordHash) {
+        return new Account(username, passwordHash, AccountRole.ADMIN);
     }
 
     public Long getId() { return id; }
