@@ -6,7 +6,7 @@ A tervezett funkciókat a [projektterv](PROJEKTTERV.md) írja le.
 
 ## Helyi fejlesztés
 
-Java 25, Node.js 24 npm-mel és Docker Compose szükséges. A backend Maven Wrappert használ. Az alap a Spring Boot 4.1.2, a Spring Data JPA, a PostgreSQL 17 és az Angular 21.2.
+Java 25, Node.js 24 npm-mel és Docker Compose szükséges. A backend Maven Wrappert használ. Az alkalmazás Spring Boot 4.1.2-re, Spring Data JPA-ra, Spring Securityre, PostgreSQL 17-re és Angular 21.2-re épül.
 
 Indítsd a PostgreSQL-t a projekt gyökeréből, majd futtasd a Spring Boot alkalmazást.
 
@@ -38,3 +38,9 @@ Alapértelmezésben a PostgreSQL a `127.0.0.1:5545`, a backend a `127.0.0.1:8085
 A `.env.example` a Compose fejlesztői alapértékeit tartalmazza. Ha a helyi `.env` fájlban módosítod az adatbázis beállításait, a backend indításakor állítsd be hozzá a `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` és `SPRING_DATASOURCE_PASSWORD` környezeti változókat.
 
 A leállításhoz zárd be a két fejlesztői szervert a termináljukban, és futtasd a projekt gyökeréből a `docker compose stop` parancsot.
+
+## Saját összehasonlítások
+
+A **Sign in** oldalon a **Create an account** hivatkozással regisztrálhatsz. Belépés után az összehasonlítás alatt adhatsz nevet a párnak és elmentheted. A **Saved comparisons** oldalon újranyithatod, átnevezheted és törölheted a mentéseidet. A megnyitott pár az adatbázisban aktuálisan tárolt felszerelésadatokat mutatja.
+
+A Spring Security munkamenettel azonosítja a felhasználót. Az `/api/saved-comparisons` a bejelentkezett fiókhoz tartozó mentéseket kezeli, a módosító kéréseket CSRF-token védi.
