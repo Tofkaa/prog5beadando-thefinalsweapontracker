@@ -1,0 +1,48 @@
+<h1>Saved comparisons</h1>
+@if (signedOut()) {
+  <p><a routerLink="/login" [queryParams]="{returnTo: '/saved'}">Sign in</a> to see your comparisons.</p>
+} @else {
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  @if (items(); as entries) {
+    @if (entries.length === 0) {
+      <p>Save a pair from the <a routerLink="/weapons">Weapons</a> or <a routerLink="/gadgets">Gadgets</a> catalog.</p>
+    } @else {
+      <ul class="saved-list">
+        @for (item of entries; track item.id) {
+          <li>
+            <div class="saved-entry">
+              <div>
+                <a routerLink="/compare" [queryParams]="{savedId: item.id}">{{ item.name }}</a>
+                <p>{{ item.firstName }} and {{ item.secondName }}</p>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="secondary" [disabled]="busy()"
+                        (click)="action.set({id: item.id, type: 'rename'})">Rename</button>
+                <button type="button" class="secondary" [disabled]="busy()"
+                        (click)="action.set({id: item.id, type: 'delete'})">Delete</button>
+              </div>
+            </div>
+            @if (action()?.id === item.id && action()?.type === 'rename') {
+              <form class="saved-form" (submit)="rename($event, item.id, name.value)">
+                <label>Name <input #name [value]="item.name" required maxlength="80"></label>
+                <button type="submit" [disabled]="busy()">Save name</button>
+                <button type="button" class="secondary" [disabled]="busy()" (click)="action.set(null)">Cancel</button>
+              </form>
+            }
+            @if (action()?.id === item.id && action()?.type === 'delete') {
+              <div class="saved-form">
+                <span>Delete “{{ item.name }}”?</span>
+                <button type="button" [disabled]="busy()" (click)="delete(item.id)">Delete comparison</button>
+                <button type="button" class="secondary" [disabled]="busy()" (click)="action.set(null)">Cancel</button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+  } @else if (!error()) {
+    <p role="status">Loading saved comparisons…</p>
+  }
+}

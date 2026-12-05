@@ -1,7 +1,10 @@
 @let result = state();
 @let detailed = mode() === 'hardcore';
-<a [routerLink]="['/', result.catalog]" class="back-link">Back to {{ result.catalog }}</a>
-<h1>{{ result.catalog === 'gadgets' ? 'Gadget comparison' : 'Weapon comparison' }}</h1>
+<a [routerLink]="['/', result.saved ? 'saved' : result.catalog]" class="back-link">
+  Back to {{ result.saved ? 'saved comparisons' : result.catalog }}
+</a>
+<h1>{{ result.status === 'ready' && result.name ? result.name
+  : (result.catalog === 'gadgets' ? 'Gadget comparison' : 'Weapon comparison') }}</h1>
 
 @if (result.status === 'error') {
   <p role="alert">{{ result.message }}</p>
@@ -63,6 +66,9 @@
   </table>
   @if (detailed && result.catalog === 'weapons') {
     <app-damage-falloff [pair]="pair"/>
+  }
+  @if (!result.saved) {
+    <app-save-comparison [pair]="pair"/>
   }
 } @else {
   <p role="status">Loading comparison…</p>

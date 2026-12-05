@@ -299,3 +299,58 @@ button:disabled {
   border-radius: .35rem;
   font: inherit;
 }
+
+.save-comparison {
+  margin-top: 1.25rem;
+}
+
+.saved-list {
+  display: grid;
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-list li {
+  padding: 1rem;
+  border: 1px solid #d9d4d4;
+  border-radius: .4rem;
+  background: #fff;
+}
+
+.saved-entry,
+.saved-form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.saved-entry {
+  justify-content: space-between;
+}
+
+.saved-entry p {
+  margin: .25rem 0 0;
+}
+
+.saved-form {
+  margin-top: .75rem;
+}
+
+.saved-form label {
+  display: grid;
+  gap: .3rem;
+}
+
+.saved-form input {
+  padding: .55rem .65rem;
+  border: 1px solid #a9a2a5;
+  border-radius: .35rem;
+  font: inherit;
+}
+
+button.secondary:not(:disabled) {
+  background: #f0e9eb;
+  color: #60162a;
+}

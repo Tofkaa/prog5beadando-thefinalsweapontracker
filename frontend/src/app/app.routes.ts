@@ -3,6 +3,7 @@ import {AccountComponent} from './components/account/account.component';
 import {CatalogComponent} from './components/catalog/catalog.component';
 import {ComparisonComponent} from './components/comparison/comparison.component';
 import {HomeComponent} from './components/home/home.component';
+import {SavedComparisonsComponent} from './components/saved-comparisons/saved-comparisons.component';
 
 export const routes: Routes = [
   {path: '', component: HomeComponent, pathMatch: 'full'},
@@ -11,4 +12,5 @@ export const routes: Routes = [
   {path: 'compare', component: ComparisonComponent},
   {path: 'login', component: AccountComponent},
   {path: 'register', component: AccountComponent, data: {registering: true}},
+  {path: 'saved', component: SavedComparisonsComponent},
 ];

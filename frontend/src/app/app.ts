@@ -23,6 +23,7 @@ import {ViewModeService} from './core/services/view-mode.service';
         </div>
         <div class="account-nav">
           @if (account.session(); as session) {
+            <a routerLink="/saved" routerLinkActive="current" ariaCurrentWhenActive="page">Saved comparisons</a>
             <span>{{ session.username }}</span>
             <button type="button" class="account-link" [disabled]="signingOut()"
                     (click)="signOut()">Sign out</button>

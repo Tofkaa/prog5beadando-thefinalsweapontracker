@@ -3,58 +3,75 @@ import {HttpErrorResponse} from '@angular/common/http';
 import {Component, computed, inject} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {ActivatedRoute, RouterLink} from '@angular/router';
-import {catchError, map, of, startWith, switchMap} from 'rxjs';
+import {catchError, map, Observable, of, startWith, switchMap} from 'rxjs';
 import {Catalog, Comparison} from '../../core/model/equipment.model';
 import {EquipmentService} from '../../core/services/equipment.service';
 import {ViewModeService} from '../../core/services/view-mode.service';
+import {SavedComparisonService} from '../../core/services/saved-comparison.service';
 import {DamageFalloffComponent} from './damage-falloff.component';
 import {gadgetStats, weaponStats} from './comparison-stats';
+import {SaveComparisonComponent} from './save-comparison.component';
 
 type ComparisonState =
-  | {status: 'loading'; catalog: Catalog}
-  | {status: 'error'; catalog: Catalog; message: string}
-  | {status: 'ready'; catalog: Catalog; pair: Comparison};
+  | {status: 'loading'; catalog: Catalog; saved: boolean}
+  | {status: 'error'; catalog: Catalog; saved: boolean; message: string}
+  | {status: 'ready'; catalog: Catalog; saved: boolean; pair: Comparison; name?: string};
 
 @Component({
   selector: 'app-comparison',
-  imports: [RouterLink, TitleCasePipe, DamageFalloffComponent],
+  imports: [RouterLink, TitleCasePipe, DamageFalloffComponent, SaveComparisonComponent],
   templateUrl: './comparison.component.html',
   styleUrl: './comparison.component.css',
 })
 export class ComparisonComponent {
   private readonly equipmentService = inject(EquipmentService);
   private readonly route = inject(ActivatedRoute);
+  private readonly savedComparisons = inject(SavedComparisonService);
   readonly mode = inject(ViewModeService).mode;
 
   readonly state = toSignal(this.route.queryParamMap.pipe(
     switchMap(params => {
       const catalog = params.get('catalog') === 'gadgets' ? 'gadgets' : 'weapons';
+      const savedId = params.get('savedId');
       const firstId = params.get('firstId');
       const secondId = params.get('secondId');
 
-      if (!firstId || !secondId) {
+      let request: Observable<{pair: Comparison; name?: string}>;
+      if (savedId !== null) {
+        request = this.savedComparisons.get(savedId).pipe(map(saved => ({pair: saved.comparison, name: saved.name})));
+      } else if (firstId && secondId) {
+        request = this.equipmentService.compare(firstId, secondId).pipe(map(pair => ({pair})));
+      } else {
         return of<ComparisonState>({
           status: 'error',
           catalog,
+          saved: false,
           message: `Select two ${catalog} from the catalog.`,
         });
       }
 
-      return this.equipmentService.compare(firstId, secondId).pipe(
-        map((pair): ComparisonState => ({
+      const saved = savedId !== null;
+
+      return request.pipe(
+        map(({pair, name}): ComparisonState => ({
           status: 'ready',
           catalog: pair.first.type === 'GADGET' ? 'gadgets' : 'weapons',
           pair,
+          saved,
+          name,
         })),
         catchError((response: HttpErrorResponse) => of<ComparisonState>({
           status: 'error',
           catalog,
-          message: response.error?.detail ?? 'The comparison could not be loaded.',
+          saved,
+          message: response.status === 401
+            ? 'Sign in to open a saved comparison.'
+            : response.error?.detail ?? 'The comparison could not be loaded.',
         })),
-        startWith<ComparisonState>({status: 'loading', catalog}),
+        startWith<ComparisonState>({status: 'loading', catalog, saved}),
       );
     }),
-  ), {initialValue: {status: 'loading', catalog: 'weapons'} as ComparisonState});
+  ), {initialValue: {status: 'loading', catalog: 'weapons', saved: false} as ComparisonState});
 
   readonly rows = computed(() => {
     const state = this.state();
