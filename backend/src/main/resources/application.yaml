@@ -16,3 +16,9 @@ spring:
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
   port: ${SERVER_PORT:8085}
+  servlet:
+    session:
+      cookie:
+        name: FINALS_SESSION
+        http-only: true
+        same-site: lax
