@@ -29,6 +29,11 @@ public class EquipmentService {
     }
 
     public ComparisonDto compare(long firstId, long secondId) {
+        EquipmentPair pair = resolveActivePair(firstId, secondId);
+        return ComparisonDto.from(pair.first(), pair.second());
+    }
+
+    EquipmentPair resolveActivePair(long firstId, long secondId) {
         if (firstId <= 0 || secondId <= 0 || firstId == secondId) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Select two different equipment items.");
         }
@@ -37,11 +42,13 @@ public class EquipmentService {
         if (first.getType() != second.getType()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Equipment types must match.");
         }
-        return new ComparisonDto(EquipmentDto.from(first), EquipmentDto.from(second));
+        return new EquipmentPair(first, second);
     }
 
     private Equipment findActiveEquipment(long id) {
         return equipmentRepository.findByIdAndArchivedFalse(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipment item not found."));
     }
+
+    record EquipmentPair(Equipment first, Equipment second) {}
 }
