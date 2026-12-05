@@ -1,4 +1,5 @@
 import {Routes} from '@angular/router';
+import {AccountComponent} from './components/account/account.component';
 import {CatalogComponent} from './components/catalog/catalog.component';
 import {ComparisonComponent} from './components/comparison/comparison.component';
 import {HomeComponent} from './components/home/home.component';
@@ -8,4 +9,6 @@ export const routes: Routes = [
   {path: 'weapons', component: CatalogComponent, data: {catalog: 'weapons'}},
   {path: 'gadgets', component: CatalogComponent, data: {catalog: 'gadgets'}},
   {path: 'compare', component: ComparisonComponent},
+  {path: 'login', component: AccountComponent},
+  {path: 'register', component: AccountComponent, data: {registering: true}},
 ];

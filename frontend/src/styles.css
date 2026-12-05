@@ -261,3 +261,41 @@ button:disabled {
   color: #554f52;
   cursor: default;
 }
+
+.account-nav,
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.account-nav {
+  color: #fff;
+}
+
+.account-link {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  text-decoration: underline;
+}
+
+.account-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 27rem;
+}
+
+.account-form label {
+  display: grid;
+  gap: .3rem;
+}
+
+.account-form input {
+  width: 100%;
+  padding: .55rem .65rem;
+  border: 1px solid #a9a2a5;
+  border-radius: .35rem;
+  font: inherit;
+}

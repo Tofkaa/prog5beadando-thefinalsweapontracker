@@ -1,0 +1,30 @@
+<h1>{{ registering ? 'Create account' : 'Sign in' }}</h1>
+@if (!registering && registered) {
+  <p role="status">Account created. You can now sign in.</p>
+}
+<form class="account-form" (submit)="submit($event, username.value, password.value)">
+  <label>
+    Username
+    <input #username name="username" autocomplete="username" required maxlength="32"
+           [attr.minlength]="registering ? 3 : null"
+           [attr.pattern]="registering ? '[a-zA-Z0-9_]{3,32}' : null">
+  </label>
+  <label>
+    Password
+    <input #password type="password" name="password" required maxlength="72"
+           [attr.autocomplete]="registering ? 'new-password' : 'current-password'"
+           [attr.minlength]="registering ? 8 : null">
+  </label>
+  @if (registering) {
+    <p>Use 3–32 letters, digits or underscores for your username and at least 8 characters for your password.</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  <div class="form-actions">
+    <button type="submit" [disabled]="busy()">{{ registering ? 'Create account' : 'Sign in' }}</button>
+    <a [routerLink]="registering ? '/login' : '/register'" [queryParams]="{returnTo}">
+      {{ registering ? 'Sign in instead' : 'Create an account' }}
+    </a>
+  </div>
+</form>

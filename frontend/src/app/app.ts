@@ -1,5 +1,7 @@
-import {Component} from '@angular/core';
-import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {Component, OnInit, signal} from '@angular/core';
+import {Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {finalize} from 'rxjs';
+import {AccountService} from './core/services/account.service';
 import {ViewModeService} from './core/services/view-mode.service';
 
 @Component({
@@ -19,13 +21,43 @@ import {ViewModeService} from './core/services/view-mode.service';
           <button type="button" [attr.aria-pressed]="viewMode.mode() === 'hardcore'"
                   (click)="viewMode.setMode('hardcore')">Hardcore</button>
         </div>
+        <div class="account-nav">
+          @if (account.session(); as session) {
+            <span>{{ session.username }}</span>
+            <button type="button" class="account-link" [disabled]="signingOut()"
+                    (click)="signOut()">Sign out</button>
+          } @else {
+            <a routerLink="/login">Sign in</a>
+          }
+        </div>
       </div>
     </header>
     <main>
+      @if (accountError()) {
+        <p role="alert">{{ accountError() }}</p>
+      }
       <router-outlet></router-outlet>
     </main>
   `,
 })
-export class App {
-  constructor(readonly viewMode: ViewModeService) {}
+export class App implements OnInit {
+  readonly accountError = signal('');
+  readonly signingOut = signal(false);
+
+  constructor(readonly viewMode: ViewModeService, readonly account: AccountService, private router: Router) {}
+
+  ngOnInit(): void {
+    this.account.refresh().subscribe({
+      error: () => this.accountError.set('The current session could not be checked.'),
+    });
+  }
+
+  signOut(): void {
+    this.accountError.set('');
+    this.signingOut.set(true);
+    this.account.logout().pipe(finalize(() => this.signingOut.set(false))).subscribe({
+      next: () => void this.router.navigateByUrl('/'),
+      error: () => this.accountError.set('Sign out could not be completed.'),
+    });
+  }
 }
