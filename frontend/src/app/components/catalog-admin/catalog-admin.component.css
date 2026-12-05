@@ -1,0 +1,38 @@
+.admin-form, .admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .9rem;
+}
+
+.admin-form label {
+  display: grid;
+  gap: .3rem;
+}
+
+.admin-form input:not([type="checkbox"]), .admin-form select {
+  width: 100%;
+  padding: .55rem .65rem;
+  border: 1px solid #a9a2a5;
+  border-radius: .35rem;
+  font: inherit;
+}
+
+.admin-form fieldset, .admin-form .form-actions {
+  grid-column: 1 / -1;
+}
+
+.admin-form fieldset {
+  min-width: 0;
+  border: 1px solid #d9d4d4;
+  border-radius: .4rem;
+}
+
+.admin-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.admin-classes label {
+  display: flex;
+}

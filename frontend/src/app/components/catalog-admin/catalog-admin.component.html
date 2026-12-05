@@ -1,0 +1,79 @@
+<h1>Manage catalog</h1>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (status()) { <p role="status">{{ status() }}</p> }
+
+@if (items(); as entries) {
+  @if (editor(); as draft) {
+    <h2>{{ draft.item ? 'Edit ' + draft.item.name : 'Add equipment' }}</h2>
+    <form #form class="admin-form" (submit)="save($event, form, draft.item?.id ?? undefined)">
+      <label>
+        Type
+        <select #typeSelect [value]="type()" [disabled]="!!draft.item"
+                (change)="type.set(typeSelect.value === 'GADGET' ? 'GADGET' : 'WEAPON')">
+          <option value="WEAPON">Weapon</option>
+          <option value="GADGET">Gadget</option>
+        </select>
+      </label>
+      <label>Name <input name="name" [value]="draft.item?.name ?? ''" required maxlength="255"></label>
+      <label>Category <input name="category" [value]="draft.item?.category ?? ''" required maxlength="255"></label>
+      <label>Source <input name="source" [value]="draft.item?.source ?? ''" required maxlength="255"></label>
+      <label>Game patch <input name="patchVersion" [value]="draft.item?.patchVersion ?? ''" required maxlength="255"></label>
+      <fieldset class="admin-classes">
+        <legend>Classes</legend>
+        @for (contestantClass of classes; track contestantClass) {
+          <label>
+            <input type="checkbox" name="classes" [value]="contestantClass"
+                   [checked]="draft.item?.contestantClasses?.includes(contestantClass) ?? false">
+            {{ contestantClass | titlecase }}
+          </label>
+        }
+      </fieldset>
+      <fieldset class="admin-stats">
+        <legend>Optional stats</legend>
+        @for (field of fields(); track field.key) {
+          <label>
+            {{ field.label }}
+            <input type="number" [name]="field.key" [value]="draft.item?.[field.key] ?? ''"
+                   min="0" [step]="field.step ?? 1" [max]="field.max ?? (field.step ? 1000000 : 2147483647)">
+          </label>
+        }
+      </fieldset>
+      <div class="form-actions">
+        <button type="submit" [disabled]="busy()">Save equipment</button>
+        <button type="button" class="secondary" [disabled]="busy()" (click)="editor.set(null)">Cancel</button>
+      </div>
+    </form>
+  } @else {
+    <button type="button" [disabled]="busy()" (click)="begin()">Add equipment</button>
+    <ul class="saved-list">
+      @for (item of entries; track item.id) {
+        <li>
+          <div class="saved-entry">
+            <div>
+              <strong>{{ item.name }}</strong>
+              @if (item.archived) { <small> · Archived</small> }
+              <p>{{ item.type | titlecase }} · {{ item.category ?? '—' }} · {{ item.contestantClasses.join(', ') | titlecase }}</p>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="secondary" [disabled]="busy()" (click)="begin(item)">Edit</button>
+              @if (!item.archived) {
+                <button type="button" class="secondary" [disabled]="busy()"
+                        (click)="pendingArchive.set(item.id)">Archive</button>
+              }
+            </div>
+          </div>
+          @if (pendingArchive() === item.id) {
+            <div class="saved-form">
+              <span>Archive “{{ item.name }}”?</span>
+              <button type="button" [disabled]="busy()" (click)="archive(item)">Archive equipment</button>
+              <button type="button" class="secondary" [disabled]="busy()"
+                      (click)="pendingArchive.set(null)">Cancel</button>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+} @else if (!error()) {
+  <p role="status">Loading equipment…</p>
+}

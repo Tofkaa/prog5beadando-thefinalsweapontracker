@@ -14,8 +14,8 @@
     <thead>
       <tr>
         <th scope="col">Stat</th>
-        <th scope="col">{{ pair.first.name }}</th>
-        <th scope="col">{{ pair.second.name }}</th>
+        <th scope="col">{{ pair.first.name }} @if (pair.first.archived) { <small>(Archived)</small> }</th>
+        <th scope="col">{{ pair.second.name }} @if (pair.second.archived) { <small>(Archived)</small> }</th>
       </tr>
     </thead>
     <tbody>

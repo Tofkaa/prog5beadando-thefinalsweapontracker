@@ -20,6 +20,7 @@ export interface Equipment {
   durationSeconds: number | null;
   source: string;
   patchVersion: string | null;
+  archived: boolean;
 }
 
 export interface Comparison {

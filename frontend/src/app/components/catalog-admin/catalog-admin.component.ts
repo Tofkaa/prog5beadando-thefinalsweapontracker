@@ -1,0 +1,131 @@
+import {TitleCasePipe} from '@angular/common';
+import {HttpErrorResponse} from '@angular/common/http';
+import {Component, computed, OnInit, signal} from '@angular/core';
+import {finalize} from 'rxjs';
+import {ContestantClass, Equipment} from '../../core/model/equipment.model';
+import {CatalogAdminService, EquipmentRequest, StatKey} from '../../core/services/catalog-admin.service';
+
+interface StatField {
+  key: StatKey;
+  label: string;
+  step?: number;
+  max?: number;
+}
+
+const weaponFields: StatField[] = [
+  {key: 'bodyDamage', label: 'Body damage (HP)'},
+  {key: 'headshotDamage', label: 'Headshot damage (HP)'},
+  {key: 'magazineSize', label: 'Magazine size (rounds)'},
+  {key: 'reloadSeconds', label: 'Reload time (s)', step: 0.01},
+  {key: 'fireRateRpm', label: 'Fire rate (RPM)'},
+  {key: 'falloffStartMeters', label: 'Falloff start (m)'},
+  {key: 'falloffEndMeters', label: 'Falloff end (m)'},
+  {key: 'minimumDamageMultiplier', label: 'Minimum damage multiplier', step: 0.01, max: 1},
+];
+const gadgetFields: StatField[] = [
+  {key: 'charges', label: 'Charges'},
+  {key: 'cooldownSeconds', label: 'Cooldown (s)', step: 0.01},
+  {key: 'durationSeconds', label: 'Effect duration (s)', step: 0.01},
+];
+
+@Component({
+  selector: 'app-catalog-admin',
+  imports: [TitleCasePipe],
+  templateUrl: './catalog-admin.component.html',
+  styleUrl: './catalog-admin.component.css',
+})
+export class CatalogAdminComponent implements OnInit {
+  readonly classes: ContestantClass[] = ['LIGHT', 'MEDIUM', 'HEAVY'];
+  readonly items = signal<Equipment[] | null>(null);
+  readonly editor = signal<{item?: Equipment} | null>(null);
+  readonly type = signal<Equipment['type']>('WEAPON');
+  readonly fields = computed(() => this.type() === 'WEAPON' ? weaponFields : gadgetFields);
+  readonly pendingArchive = signal<number | null>(null);
+  readonly busy = signal(false);
+  readonly error = signal('');
+  readonly status = signal('');
+
+  constructor(private admin: CatalogAdminService) {}
+
+  ngOnInit(): void {
+    this.admin.list().subscribe({
+      next: items => this.items.set(items),
+      error: (response: HttpErrorResponse) => this.showError(response),
+    });
+  }
+
+  begin(item?: Equipment): void {
+    this.type.set(item?.type ?? 'WEAPON');
+    this.pendingArchive.set(null);
+    this.error.set('');
+    this.status.set('');
+    this.editor.set({item});
+  }
+
+  save(event: Event, form: HTMLFormElement, id?: number): void {
+    event.preventDefault();
+    if (this.busy()) {
+      return;
+    }
+
+    const data = new FormData(form);
+    const contestantClasses = this.classes.filter(contestantClass => data.getAll('classes').includes(contestantClass));
+    if (contestantClasses.length === 0) {
+      this.error.set('Choose at least one class.');
+      return;
+    }
+
+    const stats = Object.fromEntries(this.fields().map(field => {
+      const value = data.get(field.key);
+      return [field.key, value === '' || value === null ? null : Number(value)];
+    }));
+    const type = this.type();
+    const request: EquipmentRequest = {
+      type,
+      name: String(data.get('name') ?? ''),
+      category: String(data.get('category') ?? ''),
+      contestantClasses,
+      source: String(data.get('source') ?? ''),
+      patchVersion: String(data.get('patchVersion') ?? ''),
+      ...(type === 'WEAPON' ? {weaponStats: stats} : {gadgetStats: stats}),
+    };
+
+    this.error.set('');
+    this.busy.set(true);
+    this.admin.save(request, id).pipe(finalize(() => this.busy.set(false))).subscribe({
+      next: item => {
+        this.items.update(items => [...(items ?? []).filter(entry => entry.id !== item.id), item]
+          .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name)));
+        this.editor.set(null);
+        this.status.set(`${item.name} saved.`);
+      },
+      error: (response: HttpErrorResponse) => this.showError(response),
+    });
+  }
+
+  archive(item: Equipment): void {
+    if (this.busy()) {
+      return;
+    }
+    this.error.set('');
+    this.busy.set(true);
+    this.admin.archive(item.id).pipe(finalize(() => this.busy.set(false))).subscribe({
+      next: () => {
+        this.items.update(items => items?.map(entry => entry.id === item.id ? {...entry, archived: true} : entry) ?? []);
+        this.pendingArchive.set(null);
+        this.status.set(`${item.name} archived.`);
+      },
+      error: (response: HttpErrorResponse) => this.showError(response),
+    });
+  }
+
+  private showError(response: HttpErrorResponse): void {
+    if (response.status === 401 || response.status === 403) {
+      this.items.set(null);
+      this.editor.set(null);
+      this.error.set('Sign in with an administrator account to manage the catalog.');
+    } else {
+      this.error.set(response.error?.detail ?? 'The catalog request could not be completed.');
+    }
+  }
+}

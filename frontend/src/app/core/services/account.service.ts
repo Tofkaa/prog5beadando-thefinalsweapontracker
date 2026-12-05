@@ -4,6 +4,7 @@ import {Observable, switchMap, tap} from 'rxjs';
 
 interface Session {
   username: string;
+  role: 'USER' | 'ADMIN';
 }
 
 @Injectable({providedIn: 'root'})
