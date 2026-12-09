@@ -5,8 +5,10 @@ import {RouterLink} from '@angular/router';
   selector: 'app-home',
   imports: [RouterLink],
   template: `
-    <h1>Equipment catalog</h1>
-    <p>Choose two items to compare their in-game stats.</p>
+    <div class="home-intro">
+      <h1>Equipment catalog</h1>
+      <p>Choose two items to compare their in-game stats.</p>
+    </div>
     <div class="home-catalogs">
       <a routerLink="/weapons">Weapons <span aria-hidden="true">→</span></a>
       <a routerLink="/gadgets">Gadgets <span aria-hidden="true">→</span></a>

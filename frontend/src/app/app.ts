@@ -11,16 +11,6 @@ import {ViewModeService} from './core/services/view-mode.service';
     <header>
       <div class="app-header">
         <a class="brand" routerLink="/">THE FINALS <span>Weapon Tracker</span></a>
-        <nav aria-label="Catalogs">
-          <a routerLink="/weapons" routerLinkActive="current" ariaCurrentWhenActive="page">Weapons</a>
-          <a routerLink="/gadgets" routerLinkActive="current" ariaCurrentWhenActive="page">Gadgets</a>
-        </nav>
-        <div class="view-switch" role="group" aria-label="View mode">
-          <button type="button" [attr.aria-pressed]="viewMode.mode() === 'casual'"
-                  (click)="viewMode.setMode('casual')">Casual</button>
-          <button type="button" [attr.aria-pressed]="viewMode.mode() === 'hardcore'"
-                  (click)="viewMode.setMode('hardcore')">Hardcore</button>
-        </div>
         <div class="account-nav">
           @if (account.session(); as session) {
             <a routerLink="/saved" routerLinkActive="current" ariaCurrentWhenActive="page">Saved comparisons</a>
@@ -33,6 +23,16 @@ import {ViewModeService} from './core/services/view-mode.service';
           } @else {
             <a routerLink="/login">Sign in</a>
           }
+        </div>
+        <nav aria-label="Catalogs">
+          <a routerLink="/weapons" routerLinkActive="current" ariaCurrentWhenActive="page">Weapons</a>
+          <a routerLink="/gadgets" routerLinkActive="current" ariaCurrentWhenActive="page">Gadgets</a>
+        </nav>
+        <div class="view-switch" role="group" aria-label="View mode">
+          <button type="button" [attr.aria-pressed]="viewMode.mode() === 'casual'"
+                  (click)="viewMode.setMode('casual')">Casual</button>
+          <button type="button" [attr.aria-pressed]="viewMode.mode() === 'hardcore'"
+                  (click)="viewMode.setMode('hardcore')">Hardcore</button>
         </div>
       </div>
     </header>

@@ -11,7 +11,8 @@
       <ul class="legend">
         @for (profile of profiles(); track profile.name) {
           <li>
-            <span class="legend-mark" [class.dashed]="profile.dash.length" [style.color]="profile.color"></span>
+            <span class="legend-mark" aria-hidden="true" [class.dashed]="profile.dash.length"
+                  [style.color]="'var(' + profile.colorToken + ')'"></span>
             {{ profile.name }}
           </li>
         }

@@ -7,7 +7,7 @@ interface DamageProfile {
   end: number;
   damage: number;
   minimum: number;
-  color: string;
+  colorToken: string;
   dash: number[];
 }
 
@@ -23,8 +23,8 @@ export class DamageFalloffComponent {
   readonly profiles = computed(() => {
     const {first, second} = this.pair();
     return [
-      this.profile(first, '#b70f37', []),
-      this.profile(second, '#245e8b', [8, 5]),
+      this.profile(first, '--chart-red', []),
+      this.profile(second, '--chart-yellow', [8, 5]),
     ].filter(profile => profile !== null);
   });
 
@@ -48,7 +48,7 @@ export class DamageFalloffComponent {
     });
   }
 
-  private profile(weapon: Equipment, color: string, dash: number[]): DamageProfile | null {
+  private profile(weapon: Equipment, colorToken: string, dash: number[]): DamageProfile | null {
     const {
       name, bodyDamage: damage, falloffStartMeters: start,
       falloffEndMeters: end, minimumDamageMultiplier: multiplier,
@@ -59,7 +59,7 @@ export class DamageFalloffComponent {
       return null;
     }
 
-    return {name, damage, start, end, minimum: damage * multiplier, color, dash};
+    return {name, damage, start, end, minimum: damage * multiplier, colorToken, dash};
   }
 
   private draw(canvas: HTMLCanvasElement, profiles: DamageProfile[]): void {
@@ -84,9 +84,10 @@ export class DamageFalloffComponent {
     const x = (distance: number) => left + distance / distanceMax * (right - left);
     const y = (damage: number) => bottom - damage / damageMax * (bottom - top);
 
+    const palette = getComputedStyle(canvas);
     ctx.font = '12px system-ui, sans-serif';
-    ctx.fillStyle = '#514b53';
-    ctx.strokeStyle = '#e2dde0';
+    ctx.fillStyle = palette.getPropertyValue('--chart-label').trim();
+    ctx.strokeStyle = palette.getPropertyValue('--chart-grid').trim();
     for (let tick = 0; tick <= 4; tick++) {
       const distance = distanceMax * tick / 4;
       const damage = damageMax * tick / 4;
@@ -104,7 +105,7 @@ export class DamageFalloffComponent {
 
     ctx.lineWidth = 2.5;
     for (const profile of profiles) {
-      ctx.strokeStyle = profile.color;
+      ctx.strokeStyle = palette.getPropertyValue(profile.colorToken).trim();
       ctx.setLineDash(profile.dash);
       ctx.beginPath();
       ctx.moveTo(x(0), y(profile.damage));

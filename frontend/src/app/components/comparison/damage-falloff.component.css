@@ -1,9 +1,14 @@
 figure {
+  --chart-red: #ff5b73;
+  --chart-yellow: var(--yellow);
+  --chart-label: #e2e0de;
+  --chart-grid: #515050;
   margin: 1.5rem 0 0;
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid #ded9db;
-  border-radius: .4rem;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  color: var(--surface);
+  background: var(--dark);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius);
 }
 
 h2 {
@@ -18,7 +23,7 @@ canvas {
 }
 
 .axis-label {
-  color: #514b53;
+  color: var(--chart-label);
   font-size: .875rem;
 }
 
@@ -52,6 +57,6 @@ canvas {
 
 figcaption p {
   margin: .25rem 0 0;
-  color: #514b53;
+  color: var(--chart-label);
   font-size: .875rem;
 }
