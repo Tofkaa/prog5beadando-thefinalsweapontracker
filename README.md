@@ -4,6 +4,18 @@ Prog5 beadandó a THE FINALS játékbeli fegyvereinek és gadgetjeinek összehas
 
 A tervezett funkciókat a [projektterv](PROJEKTTERV.md) írja le.
 
+## Indítás Docker Compose-zal
+
+Futó Docker mellett a projekt gyökeréből indítsd a teljes alkalmazást.
+
+```powershell
+docker compose up -d --build --wait
+```
+
+Ez elindítja a PostgreSQL-t, a Spring Boot backendet és az Angular felületet kiszolgáló Nginxet. A [kezdőoldal](http://localhost:4205/) és az API ugyanazon a címen érhető el. A `.env.example` alapján megadhatod az egyedi portokat a helyi `.env` fájlban.
+
+A `docker compose down` leállítja a szolgáltatásokat. A névvel ellátott PostgreSQL-volume megőrzi a fiókokat, a mentéseket és a katalógus módosításait a következő indításhoz.
+
 ## Helyi fejlesztés
 
 Java 25, Node.js 24 npm-mel és Docker Compose szükséges. A backend Maven Wrappert használ. Az alkalmazás Spring Boot 4.1.2-re, Spring Data JPA-ra, Spring Securityre, PostgreSQL 17-re és Angular 21.2-re épül.
@@ -33,7 +45,7 @@ A két katalógusban hat-hat elem található. Az értékek demonstrációs adat
 
 A katalógus végpontjai a `GET /api/weapons` és a `GET /api/gadgets`. Mindkettő támogatja a `q` és a `contestantClass` paramétert, például `/api/weapons?q=akm&contestantClass=MEDIUM`. Két azonosítóval a `GET /api/comparisons` végpont adja az összehasonlítást. Az Angular fejlesztői proxy továbbítja a kéréseket a backendnek.
 
-Alapértelmezésben a PostgreSQL a `127.0.0.1:5545`, a backend a `127.0.0.1:8085` címen érhető el. A Compose névvel ellátott volume-ban tárolja az adatokat.
+Helyi fejlesztéskor a PostgreSQL alapértelmezett címe `127.0.0.1:5545`, a Spring Boot alkalmazásé `127.0.0.1:8085`.
 
 A `.env.example` a Compose fejlesztői alapértékeit tartalmazza. Ha a helyi `.env` fájlban módosítod az adatbázis beállításait, a backend indításakor állítsd be hozzá a `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` és `SPRING_DATASOURCE_PASSWORD` környezeti változókat.
 
@@ -47,6 +59,13 @@ A Spring Security munkamenettel azonosítja a felhasználót. Az `/api/saved-com
 
 ## Katalóguskezelés
 
-Az első adminfiók létrehozásához add meg a backend indítási környezetében a `FINALS_ADMIN_USERNAME` és a `FINALS_ADMIN_PASSWORD` változókat. IntelliJ IDEA-ban ezeket a **Run → Edit Configurations → Environment variables** mezőben lehet megadni. Válassz szabad felhasználónevet. A backend az első indításkor létrehozza az adminfiókot, és a következő indítások már a meglévő fiókot használják. A két változó a létrehozás után elhagyható.
+Az első adminfiók létrehozásához add meg a `FINALS_ADMIN_USERNAME` és a `FINALS_ADMIN_PASSWORD` változókat. Compose-nál a projekt gyökerében lévő helyi `.env` fájlba kerülnek. IntelliJ IDEA-ban a **Run → Edit Configurations → Environment variables** mezőben add meg őket. Válassz szabad felhasználónevet, amely 3–32 angol betűből, számjegyből vagy aláhúzásból áll. A backend a fiókot az első indításkor létrehozza, utána a két változó elhagyható.
 
 Az adminfiókkal belépve a **Manage catalog** oldalon felvehetsz, szerkeszthetsz és archiválhatsz fegyvereket és gadgeteket. Katalóguselem mentésekor meg kell adni az adatforrást és a játékverziót is. Az archivált elem eltűnik a nyilvános listából, a korábban elmentett pároknál pedig továbbra is megjelenik az **Archived** jelöléssel.
+
+## Bemutató
+
+1. Vendégként a **Weapons** oldalon szűrj Medium kasztra, majd válaszd ki az AKM-et és az FCAR-t. Az összehasonlításban válts **Casual** és **Hardcore** között.
+2. Lépj be adminisztrátorként, vegyél fel egy Medium kasztú próbafegyvert a **Manage catalog** oldalon, majd jelentkezz ki.
+3. Regisztrálj egy felhasználót, hasonlítsd össze az AKM-et a próbafegyverrel, és mentsd el a párost. A **Saved comparisons** oldalon nyisd meg vagy nevezd át a mentést.
+4. Adminisztrátorként módosítsd a próbafegyver sebzését, majd archiváld az elemet. A próbafegyver kikerül a nyilvános katalógusból, a felhasználó mentett összehasonlításában pedig megjelenik az új sebzés és az **Archived** jelölés.

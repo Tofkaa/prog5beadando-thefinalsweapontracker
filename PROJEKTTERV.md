@@ -27,6 +27,7 @@ A nézetváltás megtartja a kijelölt párost. A böngésző megjegyzi a válas
 | Spring Boot | A REST API a katalógus, az összehasonlítások, a fiókok és az adminisztráció műveleteit szolgálja ki. |
 | Spring Data JPA és PostgreSQL | A katalógus, a fiókok és a mentett összehasonlítások tartós tárolását biztosítja. |
 | Spring Security | Kezeli a munkamenet-alapú bejelentkezést, a jelszóhash-elést, a CSRF-védelmet és a szerveroldali jogosultságokat. Regisztrációkor a szerver `USER` szerepet ad. |
+| Docker Compose és Nginx | A Compose együtt indítja a három szolgáltatást. Az Nginx egy címen szolgálja ki az Angular felületet és továbbítja az API-kéréseket. |
 
 ## Adatmodell és működési döntések
 
@@ -43,7 +44,7 @@ A nézetváltás megtartja a kijelölt párost. A böngésző megjegyzi a válas
 | 2. Katalógus | Gadgetek, keresés, kasztszűrés, valamint Casual és Hardcore nézet. | Mindkét típus összevethető. Nézetváltáskor megmarad a kijelölés. Az API ellenőrzi a duplikált és a vegyes típusú párokat. |
 | 3. Fiókok és mentések | Regisztráció, belépés, kilépés és a saját mentések kezelése. | A mentés kilépés és szerverújraindítás után is megvan. Másik felhasználó közvetlen API-kéréssel sem tudja elolvasni vagy módosítani. |
 | 4. Adminisztráció | Katalógusűrlapok, mezőellenőrzés, patch és forrás megadása, archiválás. | Az admin által módosított érték megjelenik az összehasonlításban. Egy USER közvetlen kérése az adminvégpontra tiltást kap. |
-| 5. Bemutatópróba | A teljes folyamat végigjátszása vendéggel, normál fiókkal és adminnal. | A helyben futó alkalmazás külső szolgáltatás nélkül is bemutatható, és az újraindítás megőrzi az admin módosításait is. |
+| 5. Bemutatópróba | A teljes alkalmazás indítása Compose-zal és a folyamat végigjátszása vendéggel, normál fiókkal és adminnal. | Az alkalmazás külső szolgáltatás nélkül is bemutatható, és a konténerek újralétrehozása megőrzi az admin módosításait és a mentéseket. |
 
 Az első négy lépés adja a funkcionális beadandót. A kezdőadatokat csak hiányzó rekordokhoz töltjük be, így egy újraindítás megőrzi a felhasználók mentéseit és a szerkesztett katalógust.
 
