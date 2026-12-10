@@ -1,0 +1,113 @@
+:host {
+  display: block;
+  padding-block-end: var(--compare-dock-height, 0px);
+}
+
+.catalog-item input {
+  scroll-margin-block-end: calc(var(--compare-dock-height, 0px) + 1rem);
+}
+
+.compare-dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 -.3rem 1rem rgb(0 0 0 / 11%);
+}
+
+.selection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem 1rem;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: .6rem max(var(--page-gutter), env(safe-area-inset-right, 0px))
+           .6rem max(var(--page-gutter), env(safe-area-inset-left, 0px));
+}
+
+.selection-summary {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+}
+
+.selection-status {
+  display: grid;
+  flex: none;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.selection-status strong {
+  color: var(--ink);
+}
+
+.selection-items {
+  display: flex;
+  gap: .4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selection-items li {
+  min-width: 0;
+}
+
+.selected-item {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  color: var(--red-hover);
+  background: var(--red-tint);
+  text-align: start;
+}
+
+.selected-item:hover {
+  background: var(--soft-surface);
+}
+
+.selected-name {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.selection > .action,
+.selection > button {
+  text-align: center;
+}
+
+@media (max-width: 36rem) {
+  .selection {
+    grid-template-areas: 'items items' 'status compare';
+  }
+
+  .selection-summary {
+    display: contents;
+  }
+
+  .selection-items {
+    grid-area: items;
+  }
+
+  .selection-status {
+    grid-area: status;
+  }
+
+  .selection > .action,
+  .selection > button {
+    grid-area: compare;
+    min-width: 7rem;
+  }
+}

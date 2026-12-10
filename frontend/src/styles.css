@@ -325,41 +325,6 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-.selection {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .75rem;
-  margin-top: 1.5rem;
-  padding: .9rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: .25rem solid var(--red);
-  border-radius: var(--radius);
-}
-
-.selection > .action,
-.selection > button {
-  margin-left: auto;
-}
-
-.selection-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.selection .selected-item {
-  padding: .35rem .65rem;
-  color: var(--red-hover);
-  background: var(--red-tint);
-  overflow-wrap: anywhere;
-}
-
 input {
   accent-color: var(--red);
 }

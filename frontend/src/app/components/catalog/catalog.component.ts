@@ -1,5 +1,5 @@
 import {TitleCasePipe} from '@angular/common';
-import {Component, computed, OnInit, signal} from '@angular/core';
+import {Component, computed, effect, ElementRef, OnInit, signal, viewChild} from '@angular/core';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {Catalog, ContestantClass, Equipment} from '../../core/model/equipment.model';
 import {EquipmentService} from '../../core/services/equipment.service';
@@ -9,6 +9,8 @@ import {ViewModeService} from '../../core/services/view-mode.service';
   selector: 'app-catalog',
   imports: [RouterLink, TitleCasePipe],
   templateUrl: './catalog.component.html',
+  styleUrl: './catalog.component.css',
+  host: {'[style.--compare-dock-height]': 'dockHeight() + "px"'},
 })
 export class CatalogComponent implements OnInit {
   readonly catalog: Catalog;
@@ -18,6 +20,8 @@ export class CatalogComponent implements OnInit {
   readonly search = signal('');
   readonly classFilter = signal('');
   readonly selected = signal<Equipment[]>([]);
+  private readonly selectionDock = viewChild<ElementRef<HTMLElement>>('selectionDock');
+  protected readonly dockHeight = signal(0);
   readonly pair = computed(() => {
     const [first, second] = this.selected();
     return first && second ? {firstId: first.id, secondId: second.id, catalog: this.catalog} : null;
@@ -53,6 +57,18 @@ export class CatalogComponent implements OnInit {
   constructor(private equipmentService: EquipmentService, route: ActivatedRoute,
               readonly viewMode: ViewModeService) {
     this.catalog = route.snapshot.data['catalog'];
+
+    effect(onCleanup => {
+      const dock = this.selectionDock()?.nativeElement;
+      if (!dock) {
+        this.dockHeight.set(0);
+        return;
+      }
+
+      const observer = new ResizeObserver(() => this.dockHeight.set(dock.offsetHeight));
+      observer.observe(dock, {box: 'border-box'});
+      onCleanup(() => observer.disconnect());
+    });
   }
 
   ngOnInit(): void {

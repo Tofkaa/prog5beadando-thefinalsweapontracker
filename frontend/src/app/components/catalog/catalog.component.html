@@ -68,29 +68,31 @@
 }
 
 @if (selected().length) {
-  <section class="selection" aria-label="Selected equipment">
-    <div class="selection-summary">
-      <div class="selection-status" role="status">
-        <span>{{ selected().length }}/2 selected</span>
-        @if (selected().length === 1) {
-          <span>Select one more.</span>
-        }
+  <div #selectionDock class="compare-dock">
+    <section class="selection" aria-label="Selected equipment">
+      <div class="selection-summary">
+        <div class="selection-status" role="status">
+          <strong>{{ selected().length }}/2 selected</strong>
+          @if (selected().length === 1) {
+            <span>Select one more.</span>
+          }
+        </div>
+        <ul class="selection-items">
+          @for (item of selected(); track item.id) {
+            <li>
+              <button type="button" class="selected-item" [attr.aria-label]="'Remove ' + item.name"
+                      [title]="'Remove ' + item.name" (click)="toggleSelection(item)">
+                <span class="selected-name">{{ item.name }}</span><span aria-hidden="true">×</span>
+              </button>
+            </li>
+          }
+        </ul>
       </div>
-      <ul class="selection-items">
-        @for (item of selected(); track item.id) {
-          <li>
-            <button type="button" class="selected-item" [attr.aria-label]="'Remove ' + item.name"
-                    (click)="toggleSelection(item)">
-              <span>{{ item.name }}</span><span aria-hidden="true">×</span>
-            </button>
-          </li>
-        }
-      </ul>
-    </div>
-    @if (pair(); as queryParams) {
-      <a class="action" routerLink="/compare" [queryParams]="queryParams">Compare</a>
-    } @else {
-      <button type="button" disabled>Compare</button>
-    }
-  </section>
+      @if (pair(); as queryParams) {
+        <a class="action" routerLink="/compare" [queryParams]="queryParams">Compare</a>
+      } @else {
+        <button type="button" disabled>Compare</button>
+      }
+    </section>
+  </div>
 }
