@@ -44,7 +44,47 @@
       </div>
     </form>
   } @else {
-    <button type="button" [disabled]="busy()" (click)="begin()">Add equipment</button>
+    <div class="form-actions">
+      <button type="button" [disabled]="busy()" (click)="begin()">Add equipment</button>
+      <button type="button" class="secondary" [disabled]="busy()" (click)="previewArenyze()">Preview Arenyze import</button>
+    </div>
+    @if (importPreview(); as preview) {
+      <section class="import-preview" aria-labelledby="arenyze-preview">
+        <h2 id="arenyze-preview">Arenyze import preview</h2>
+        <p>{{ preview.changes.length }} {{ preview.changes.length === 1 ? 'change' : 'changes' }} ready to import.</p>
+        @for (change of preview.changes; track change.after.type + ':' + change.after.name) {
+          <details>
+            <summary>{{ change.before ? 'Update' : 'Add' }} {{ change.after.name }} ({{ change.after.type | titlecase }})</summary>
+            <table>
+              <thead><tr><th scope="col">Field</th><th scope="col">Current</th><th scope="col">Arenyze</th></tr></thead>
+              <tbody>
+              @for (difference of importDifferences(change); track difference.label) {
+                <tr>
+                  <th scope="row">{{ difference.label }}</th>
+                  <td>{{ difference.before ?? '—' }}</td>
+                  <td>{{ difference.after ?? '—' }}</td>
+                </tr>
+              }
+              </tbody>
+            </table>
+          </details>
+        }
+        @if (preview.skipped.length) {
+          <details>
+            <summary>{{ preview.skipped.length }} skipped items</summary>
+            <ul>
+              @for (reason of preview.skipped; track $index) { <li>{{ reason }}</li> }
+            </ul>
+          </details>
+        }
+        <div class="form-actions">
+          <button type="button" [disabled]="busy() || !preview.changes.length" (click)="applyArenyze(preview)">
+            Import changes
+          </button>
+          <button type="button" class="secondary" [disabled]="busy()" (click)="importPreview.set(null)">Close preview</button>
+        </div>
+      </section>
+    }
     <ul class="saved-list">
       @for (item of entries; track item.id) {
         <li>

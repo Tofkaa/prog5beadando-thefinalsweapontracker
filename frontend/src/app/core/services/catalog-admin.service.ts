@@ -11,6 +11,17 @@ export type StatKey = WeaponKey | GadgetKey;
 export type EquipmentRequest = Pick<Equipment, 'type' | 'name' | 'category' | 'contestantClasses' | 'source' | 'patchVersion'>
   & {weaponStats?: Partial<Pick<Equipment, WeaponKey>>; gadgetStats?: Partial<Pick<Equipment, GadgetKey>>};
 
+export interface ArenyzeChange {
+  before: Equipment | null;
+  after: Omit<Equipment, 'id'>;
+}
+
+export interface ArenyzePreview {
+  id: string;
+  changes: ArenyzeChange[];
+  skipped: string[];
+}
+
 @Injectable({providedIn: 'root'})
 export class CatalogAdminService {
   private readonly path = '/api/admin/equipment';
@@ -28,5 +39,13 @@ export class CatalogAdminService {
 
   archive(id: number): Observable<void> {
     return this.http.patch<void>(`${this.path}/${id}/archive`, null);
+  }
+
+  previewArenyze(): Observable<ArenyzePreview> {
+    return this.http.post<ArenyzePreview>('/api/admin/arenyze/preview', null);
+  }
+
+  applyArenyze(id: string): Observable<void> {
+    return this.http.post<void>(`/api/admin/arenyze/preview/${id}`, null);
   }
 }

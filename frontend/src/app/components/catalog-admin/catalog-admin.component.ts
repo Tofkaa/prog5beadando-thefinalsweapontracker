@@ -1,9 +1,9 @@
 import {TitleCasePipe} from '@angular/common';
 import {HttpErrorResponse} from '@angular/common/http';
 import {Component, computed, OnInit, signal} from '@angular/core';
-import {finalize} from 'rxjs';
+import {finalize, switchMap, tap} from 'rxjs';
 import {ContestantClass, Equipment} from '../../core/model/equipment.model';
-import {CatalogAdminService, EquipmentRequest, StatKey} from '../../core/services/catalog-admin.service';
+import {ArenyzeChange, ArenyzePreview, CatalogAdminService, EquipmentRequest, StatKey} from '../../core/services/catalog-admin.service';
 
 interface StatField {
   key: StatKey;
@@ -44,6 +44,7 @@ export class CatalogAdminComponent implements OnInit {
   readonly busy = signal(false);
   readonly error = signal('');
   readonly status = signal('');
+  readonly importPreview = signal<ArenyzePreview | null>(null);
 
   constructor(private admin: CatalogAdminService) {}
 
@@ -117,6 +118,52 @@ export class CatalogAdminComponent implements OnInit {
       },
       error: (response: HttpErrorResponse) => this.showError(response),
     });
+  }
+
+  previewArenyze(): void {
+    this.error.set('');
+    this.status.set('');
+    this.importPreview.set(null);
+    this.busy.set(true);
+    this.admin.previewArenyze().pipe(finalize(() => this.busy.set(false))).subscribe({
+      next: preview => this.importPreview.set(preview),
+      error: (response: HttpErrorResponse) => this.showError(response),
+    });
+  }
+
+  applyArenyze(preview: ArenyzePreview): void {
+    this.error.set('');
+    this.busy.set(true);
+    this.admin.applyArenyze(preview.id).pipe(
+      tap(() => {
+        this.importPreview.set(null);
+        const count = preview.changes.length;
+        this.status.set(`Imported ${count} equipment ${count === 1 ? 'record' : 'records'} from Arenyze.`);
+      }),
+      switchMap(() => this.admin.list()),
+      finalize(() => this.busy.set(false)),
+    ).subscribe({
+      next: items => this.items.set(items),
+      error: (response: HttpErrorResponse) => {
+        if (response.status === 409) {
+          this.importPreview.set(null);
+        }
+        this.showError(response);
+      },
+    });
+  }
+
+  importDifferences({before, after}: ArenyzeChange) {
+    const stats = after.type === 'WEAPON' ? weaponFields : gadgetFields;
+    const changes = [
+      {label: 'Name', before: before?.name, after: after.name},
+      {label: 'Category', before: before?.category, after: after.category},
+      {label: 'Classes', before: before?.contestantClasses.join(', '), after: after.contestantClasses.join(', ')},
+      {label: 'Source', before: before?.source, after: after.source},
+      {label: 'Game patch', before: before?.patchVersion, after: after.patchVersion},
+      ...stats.map(field => ({label: field.label, before: before?.[field.key], after: after[field.key]})),
+    ];
+    return changes.filter(change => (change.before ?? null) !== (change.after ?? null));
   }
 
   private showError(response: HttpErrorResponse): void {

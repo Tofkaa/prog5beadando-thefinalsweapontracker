@@ -46,3 +46,38 @@
   align-items: center;
   gap: .4rem;
 }
+.import-preview {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.import-preview h2 {
+  margin-top: 0;
+}
+
+.import-preview details {
+  padding: .5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.import-preview summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.import-preview table {
+  width: 100%;
+  margin-top: .5rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.import-preview th,
+.import-preview td {
+  padding: .25rem .4rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
