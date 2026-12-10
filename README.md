@@ -38,7 +38,7 @@ npm start
 
 Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** vagy a **Gadgets** katalógust. Keress név szerint vagy szűrj kasztra. Jelölj ki két különböző elemet ugyanabból a katalógusból, és kattints a **Compare** gombra.
 
-- **Casual** nézetben a katalógus kaszt szerint csoportosít, a főbb statisztikai különbségeket összehasonlító sávok jelzik.
+- **Casual** nézetben a katalógus kaszt szerint csoportosít. Az összehasonlító sávokhoz mindkét felszerelésnél szükség van az adott értékre. Ha nincs közös adat, a felület ezt jelzi.
 - **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek sebzés–távolság grafikonján az egérmutató jelzi a távolságot és az egyes fegyverek becsült testsebzését. Az alsó csúszkával vagy Ctrl + görgetéssel nagyíthatsz és kicsinyíthetsz. A **Reset zoom** visszaállítja a teljes távolságtartományt.
 
 Az induló katalógus hat fegyvert és hat gadgetet tartalmaz demonstrációs értékekkel. Az összehasonlítás **Source** sorában látható, hogy az adott tétel milyen forrásból származik.
@@ -70,6 +70,12 @@ Az adminfiókkal belépve a **Manage catalog** oldalon felvehetsz, szerkeszthets
 3. Az **Import changes** gomb menti a jóváhagyott előnézetet. Az import frissíti a felismert mintaelemeket és a korábban importált rekordokat, így a mentett párok ugyanazokra az azonosítókra hivatkoznak. Az előnézet külön jelzi a kihagyott, kézzel felvett vagy archivált tételeket.
 
 Az API-kulcsot a Spring Boot használja. Az importált forrásmezőben **Arenyze** szerepel, a játékverzió mező üres, mert a katalógusválasz nem ad meg hozzá patchszámot. Az összehasonlítás API-kulcs nélkül is a helyi adatbázisból működik. [Arenyze API-referencia](https://docs.arenyze.com/thefinals#items-of-a-section)
+
+A gadgeteknél az **Ammo**, a **Charges**, a **Damage** és a **Health** külön mezők. Egy korábbi Arenyze-import után az új mezők a következő jóváhagyott importtal töltődnek fel. Ellenőrzött hiányzó értéket a **Manage catalog** oldalon lehet felvenni a forrással és a játékverzióval együtt. Az import kihagyja az így felülvizsgált rekordokat.
+
+## Patch Notes
+
+A kezdőlapon és a fejlécben elérhető **Patch Notes** oldalon verzió, dátum és összefoglaló alapján lehet keresni. A válogatott bejegyzéseket az alkalmazás helyben tárolja. Mindegyik a teljes hivatalos Embark-bejegyzésre mutat.
 
 ## Bemutató
 

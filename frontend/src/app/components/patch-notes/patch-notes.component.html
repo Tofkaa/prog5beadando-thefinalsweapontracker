@@ -1,0 +1,24 @@
+<header class="patch-header">
+  <a routerLink="/">← Back to home</a>
+  <h1>Patch Notes</h1>
+  <label for="patch-query">Search by version or change</label>
+  <input id="patch-query" #search type="search" [value]="query()" (input)="query.set(search.value)">
+</header>
+
+<a class="archive-link" href="https://www.reachthefinals.com/patchnotes">All official patch notes</a>
+
+<div class="patch-list">
+  @for (note of notes(); track note.version) {
+    <article>
+      <time [attr.datetime]="note.date">{{ note.date | date:'yyyy.MM.dd':'UTC' }}</time>
+      <h2>Update {{ note.version }}</h2>
+      @for (highlight of note.highlights; track highlight.heading) {
+        <h3>{{ highlight.heading }}</h3>
+        <p>{{ highlight.text }}</p>
+      }
+      <a [href]="note.url">Read Embark’s notes for {{ note.version }}</a>
+    </article>
+  } @empty {
+    <p role="status">No patch notes match your search.</p>
+  }
+</div>

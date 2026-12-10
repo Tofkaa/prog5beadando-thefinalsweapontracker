@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.patch-header {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-bottom: .25rem solid var(--red);
+  border-radius: var(--radius);
+  color: var(--surface);
+  background: var(--dark);
+}
+
+.patch-header a {
+  color: var(--surface);
+}
+
+.patch-header :focus-visible {
+  outline-color: var(--yellow);
+}
+
+h1 {
+  margin: .35rem 0 1rem;
+  text-align: center;
+}
+
+.patch-header input {
+  display: block;
+  width: 100%;
+  margin-top: .35rem;
+  border-color: var(--red);
+}
+
+.archive-link {
+  display: inline-block;
+  margin: 1rem 0;
+}
+
+.patch-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+article {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-left: .3rem solid var(--yellow);
+  border-radius: var(--radius);
+  background: var(--soft-surface);
+}
+
+time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+h2 {
+  margin: .35rem 0 .8rem;
+}
+
+h3 {
+  margin: .75rem 0 .25rem;
+  font-size: 1rem;
+}
+
+article p {
+  margin: 0 0 .75rem;
+}

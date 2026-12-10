@@ -10,7 +10,7 @@ A játékos kiválaszt két fegyvert vagy két gadgetet, és egymás mellett lá
 | Felhasználó (`USER`) | Regisztrálás és belépés után névvel elmenthet egy párost. A saját mentéseit listázhatja, megnyithatja, átnevezheti és törölheti. |
 | Adminisztrátor (`ADMIN`) | Felvesz és szerkeszt katalóguselemeket, megadja az adatok forrását és a játékverziót. A kivezetett elemeket archiválja. |
 
-Az induló katalógus hat fegyvert és hat gadgetet tartalmaz, mindhárom kasztból. A kezdőoldalról közvetlenül elérhető a két katalógus. Mindkettőben név szerint lehet keresni, kasztra lehet szűrni és két elemet lehet kijelölni. A specializációk és a külön patch notes oldal későbbi bővítések.
+Az induló katalógus hat fegyvert és hat gadgetet tartalmaz, mindhárom kasztból. A kezdőoldalról közvetlenül elérhető a két katalógus és a Patch Notes oldal. A katalógusokban név szerint lehet keresni, kasztra lehet szűrni és két elemet lehet kijelölni. A Patch Notes oldalon válogatott frissítés-összefoglalók és az eredeti Embark-bejegyzések hivatkozásai találhatók.
 
 - **Casual** az alapnézet. A lista kaszt szerint csoportosít, az összehasonlító nézet a főbb eltéréseket szöveges jelzésekkel és sávokkal mutatja a gyors választáshoz.
 - **Hardcore** felszereléskategóriák szerint rendezi a listát. A pontos értékek megjelennek a katalógusban és az összehasonlításban. Ha az adatok rendelkezésre állnak, egy grafikon is szemlélteti, hogyan változik a fegyver sebzése a játékbeli távolsággal.

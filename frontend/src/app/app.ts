@@ -24,9 +24,10 @@ import {ViewModeService} from './core/services/view-mode.service';
             <a routerLink="/login">Sign in</a>
           }
         </div>
-        <nav aria-label="Catalogs">
+        <nav aria-label="Main navigation">
           <a routerLink="/weapons" routerLinkActive="current" ariaCurrentWhenActive="page">Weapons</a>
           <a routerLink="/gadgets" routerLinkActive="current" ariaCurrentWhenActive="page">Gadgets</a>
+          <a routerLink="/patch-notes" routerLinkActive="current" ariaCurrentWhenActive="page">Patch Notes</a>
         </nav>
         <div class="view-switch" role="group" aria-label="View mode">
           <button type="button" [attr.aria-pressed]="viewMode.mode() === 'casual'"
