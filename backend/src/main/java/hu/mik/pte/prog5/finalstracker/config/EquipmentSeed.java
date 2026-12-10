@@ -6,6 +6,7 @@ import hu.mik.pte.prog5.finalstracker.model.EquipmentType;
 import hu.mik.pte.prog5.finalstracker.model.GadgetStats;
 import hu.mik.pte.prog5.finalstracker.model.WeaponStats;
 import hu.mik.pte.prog5.finalstracker.repository.EquipmentRepository;
+import jakarta.persistence.EntityManager;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
@@ -26,14 +27,17 @@ public class EquipmentSeed implements ApplicationRunner {
     private static final Set<String> LEGACY_WEAPONS = Set.of("AKM", "FCAR");
     private static final Set<ContestantClass> ALL_CLASSES = Set.of(LIGHT, MEDIUM, HEAVY);
     private final EquipmentRepository equipmentRepository;
+    private final EntityManager entityManager;
 
-    public EquipmentSeed(EquipmentRepository equipmentRepository) {
+    public EquipmentSeed(EquipmentRepository equipmentRepository, EntityManager entityManager) {
         this.equipmentRepository = equipmentRepository;
+        this.entityManager = entityManager;
     }
 
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        enableSpecializationsOnExistingSchema();
         addWeapon("AKM", "Assault rifles", MEDIUM,
                 new WeaponStats(valueOf(20), 36, new BigDecimal("2.50"), valueOf(30), 600,
                         valueOf(28), valueOf(38), new BigDecimal("0.58")));
@@ -62,6 +66,31 @@ public class EquipmentSeed implements ApplicationRunner {
         addGadget("Defibrillator", "Support", Set.of(MEDIUM), new GadgetStats(1, BigDecimal.valueOf(45), null));
         addGadget("Dome Shield", "Fortification", Set.of(HEAVY),
                 new GadgetStats(1, BigDecimal.valueOf(26), BigDecimal.valueOf(6)));
+
+        addSpecialization("Evasive Dash", LIGHT, new GadgetStats(null, valueOf(5), null, 2, null, null));
+        addSpecialization("Grappling Hook", LIGHT, new GadgetStats(null, valueOf(4), null, 1, null, null));
+        addSpecialization("Guardian Turret", MEDIUM, new GadgetStats(null, null, null, null, valueOf(6), valueOf(300)));
+        addSpecialization("Mesh Shield", HEAVY, new GadgetStats(null, null, null, null, null, valueOf(850)));
+    }
+
+    private void enableSpecializationsOnExistingSchema() {
+        // Existing PostgreSQL volumes retain Hibernate's original enum constraint.
+        entityManager.createNativeQuery("""
+                DO $$
+                BEGIN
+                    IF EXISTS (
+                        SELECT 1 FROM pg_constraint
+                        WHERE conrelid = to_regclass('equipment')
+                          AND conname = 'equipment_type_check'
+                          AND pg_get_constraintdef(oid) NOT LIKE '%SPECIALIZATION%'
+                    ) THEN
+                        ALTER TABLE equipment DROP CONSTRAINT equipment_type_check;
+                        ALTER TABLE equipment ADD CONSTRAINT equipment_type_check
+                            CHECK (type IN ('WEAPON', 'GADGET', 'SPECIALIZATION'));
+                    END IF;
+                END
+                $$
+                """).executeUpdate();
     }
 
     private void addWeapon(String name, String category, ContestantClass contestantClass, WeaponStats stats) {
@@ -89,6 +118,10 @@ public class EquipmentSeed implements ApplicationRunner {
 
     private void addGadget(String name, String category, Set<ContestantClass> contestantClasses, GadgetStats stats) {
         seed(Equipment.gadget(name, category, contestantClasses, stats, DEMO_SOURCE, null));
+    }
+
+    private void addSpecialization(String name, ContestantClass contestantClass, GadgetStats stats) {
+        seed(Equipment.specialization(name, "Specializations", Set.of(contestantClass), stats, DEMO_SOURCE, null));
     }
 
     private Equipment seed(Equipment proposed) {

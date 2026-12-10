@@ -37,11 +37,14 @@ public class CatalogAdminService {
     }
 
     static Equipment newEquipment(EquipmentRequest values) {
-        return values.type() == EquipmentType.WEAPON
-                ? Equipment.weapon(values.name(), values.category(), values.contestantClasses(),
-                        values.weaponStats(), values.source(), values.patchVersion())
-                : Equipment.gadget(values.name(), values.category(), values.contestantClasses(),
-                        values.gadgetStats(), values.source(), values.patchVersion());
+        return switch (values.type()) {
+            case WEAPON -> Equipment.weapon(values.name(), values.category(), values.contestantClasses(),
+                    values.weaponStats(), values.source(), values.patchVersion());
+            case GADGET -> Equipment.gadget(values.name(), values.category(), values.contestantClasses(),
+                    values.gadgetStats(), values.source(), values.patchVersion());
+            case SPECIALIZATION -> Equipment.specialization(values.name(), values.category(), values.contestantClasses(),
+                    values.gadgetStats(), values.source(), values.patchVersion());
+        };
     }
 
     public EquipmentDto update(long id, EquipmentRequest request) {
@@ -78,7 +81,7 @@ public class CatalogAdminService {
             throw invalid("Choose an equipment type and at least one class.");
         }
         if (request.type() == EquipmentType.WEAPON && request.gadgetStats() != null
-                || request.type() == EquipmentType.GADGET && request.weaponStats() != null) {
+                || request.type() != EquipmentType.WEAPON && request.weaponStats() != null) {
             throw invalid("Stats must match the equipment type.");
         }
         validateWeaponStats(request.weaponStats());

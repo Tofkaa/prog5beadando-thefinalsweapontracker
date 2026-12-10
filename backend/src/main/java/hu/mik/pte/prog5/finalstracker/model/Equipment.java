@@ -83,6 +83,12 @@ public class Equipment {
         return new Equipment(name, category, EquipmentType.GADGET, contestantClasses, null, stats, source, patchVersion);
     }
 
+    public static Equipment specialization(String name, String category, Set<ContestantClass> contestantClasses,
+                                            GadgetStats stats, String source, String patchVersion) {
+        return new Equipment(name, category, EquipmentType.SPECIALIZATION, contestantClasses, null, stats, source,
+                patchVersion);
+    }
+
     public void updateWeaponDetails(String category, WeaponStats stats) {
         this.category = category;
         this.weaponStats = stats;

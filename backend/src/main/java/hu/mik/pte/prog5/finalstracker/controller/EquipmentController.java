@@ -33,6 +33,12 @@ public class EquipmentController {
         return equipmentService.listEquipment(EquipmentType.GADGET, q, contestantClass);
     }
 
+    @GetMapping("/specializations")
+    public List<EquipmentDto> listSpecializations(@RequestParam(defaultValue = "") String q,
+                                                  @RequestParam(required = false) ContestantClass contestantClass) {
+        return equipmentService.listEquipment(EquipmentType.SPECIALIZATION, q, contestantClass);
+    }
+
     @GetMapping("/comparisons")
     public ComparisonDto compare(@RequestParam long firstId, @RequestParam long secondId) {
         return equipmentService.compare(firstId, secondId);
