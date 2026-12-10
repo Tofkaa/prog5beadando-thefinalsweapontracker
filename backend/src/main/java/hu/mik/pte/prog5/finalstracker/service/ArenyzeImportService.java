@@ -121,6 +121,10 @@ public class ArenyzeImportService {
                 && (current.getArenyzeKey() != null || !"Demo data".equals(current.getSource())))) {
             throw new IllegalArgumentException("matched a local or archived item");
         }
+        if (current != null && (current.getPatchVersion() != null
+                || linked != null && !SOURCE.equals(current.getSource()))) {
+            throw new IllegalArgumentException("has locally reviewed stats");
+        }
         return current;
     }
 

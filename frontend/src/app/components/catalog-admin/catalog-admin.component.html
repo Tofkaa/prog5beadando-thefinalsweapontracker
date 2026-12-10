@@ -5,6 +5,9 @@
 @if (items(); as entries) {
   @if (editor(); as draft) {
     <h2>{{ draft.item ? 'Edit ' + draft.item.name : 'Add equipment' }}</h2>
+    @if (draft.item?.source === 'Arenyze') {
+      <p>Enter the source and verified game patch when correcting these stats. Arenyze refreshes skip reviewed records.</p>
+    }
     <form #form class="admin-form" (submit)="save($event, form, draft.item?.id ?? undefined)">
       <label>
         Type
