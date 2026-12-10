@@ -82,7 +82,13 @@ export class ComparisonComponent {
     const stats = state.catalog === 'gadgets' ? gadgetStats : weaponStats;
     const detailed = this.mode() === 'hardcore';
     const {first, second} = state.pair;
-    return stats.filter(stat => detailed || stat.casual).map(stat => {
+    const shared = stats.filter(stat => first[stat.key] != null && second[stat.key] != null);
+    const primary = shared.filter(stat => stat.casual);
+    const visible = detailed ? stats : [
+      ...primary,
+      ...shared.filter(stat => !stat.casual).slice(0, Math.max(0, 3 - primary.length)),
+    ];
+    return visible.map(stat => {
       const values = [first[stat.key], second[stat.key]];
       return {
         ...stat,
@@ -106,11 +112,8 @@ export class ComparisonComponent {
   }
 
   private relativeLabel(value: number | null, other: number | null, duration: boolean): string {
-    if (value == null) {
+    if (value == null || other == null) {
       return '—';
-    }
-    if (other == null) {
-      return 'Available';
     }
     if (value === other) {
       return 'Same';

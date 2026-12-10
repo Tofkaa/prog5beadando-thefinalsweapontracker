@@ -50,6 +50,9 @@
           }
         </tr>
       }
+      @if (!detailed && !rows().length) {
+        <tr><td colspan="3">These items have no shared stats. Switch to Hardcore to check individual fields.</td></tr>
+      }
       <tr>
         <th scope="row">Source</th>
         <td>{{ pair.first.source }}</td>
