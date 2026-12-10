@@ -36,14 +36,14 @@ npm ci
 npm start
 ```
 
-Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** vagy a **Gadgets** katalógust. Keress név szerint vagy szűrj kasztra. Jelölj ki két különböző elemet ugyanabból a katalógusból, és kattints a **Compare** gombra.
+Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** vagy a **Gadgets & Specializations** menüpontot. Utóbbiban külön lapon találod a gadgeteket és a specializációkat. Keress név szerint vagy szűrj kasztra. Jelölj ki két különböző elemet ugyanabból a katalógusból, és kattints a **Compare** gombra.
 
 - **Casual** nézetben a katalógus kaszt szerint csoportosít. Az összehasonlító sávokhoz mindkét felszerelésnél szükség van az adott értékre. Ha nincs közös adat, a felület ezt jelzi.
 - **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek sebzés–távolság grafikonján az egérmutató jelzi a távolságot és az egyes fegyverek becsült testsebzését. Az alsó csúszkával vagy Ctrl + görgetéssel nagyíthatsz és kicsinyíthetsz. A **Reset zoom** visszaállítja a teljes távolságtartományt.
 
-Az induló katalógus hat fegyvert és hat gadgetet tartalmaz demonstrációs értékekkel. Az összehasonlítás **Source** sorában látható, hogy az adott tétel milyen forrásból származik.
+Az induló katalógus hat fegyvert, hat gadgetet és négy specializációt tartalmaz demonstrációs értékekkel. Az összehasonlítás **Source** sorában látható, hogy az adott tétel milyen forrásból származik.
 
-A katalógus végpontjai a `GET /api/weapons` és a `GET /api/gadgets`. Mindkettő támogatja a `q` és a `contestantClass` paramétert, például `/api/weapons?q=akm&contestantClass=MEDIUM`. Két azonosítóval a `GET /api/comparisons` végpont adja az összehasonlítást. Az Angular fejlesztői proxy továbbítja a kéréseket a backendnek.
+A katalógus végpontjai a `GET /api/weapons`, a `GET /api/gadgets` és a `GET /api/specializations`. Mindhárom támogatja a `q` és a `contestantClass` paramétert, például `/api/weapons?q=akm&contestantClass=MEDIUM`. Két azonosítóval a `GET /api/comparisons` végpont adja az összehasonlítást. Az Angular fejlesztői proxy továbbítja a kéréseket a backendnek.
 
 Helyi fejlesztéskor a PostgreSQL alapértelmezett címe `127.0.0.1:5545`, a Spring Boot alkalmazásé `127.0.0.1:8085`.
 
@@ -61,7 +61,7 @@ A Spring Security munkamenettel azonosítja a felhasználót. Az `/api/saved-com
 
 Az első adminfiók létrehozásához add meg a `FINALS_ADMIN_USERNAME` és a `FINALS_ADMIN_PASSWORD` változókat. Compose-nál a projekt gyökerében lévő helyi `.env` fájlba kerülnek. IntelliJ IDEA-ban a **Run → Edit Configurations → Environment variables** mezőben add meg őket. Válassz szabad felhasználónevet, amely 3–32 angol betűből, számjegyből vagy aláhúzásból áll. A backend a fiókot az első indításkor létrehozza, utána a két változó elhagyható.
 
-Az adminfiókkal belépve a **Manage catalog** oldalon felvehetsz, szerkeszthetsz és archiválhatsz fegyvereket és gadgeteket. Katalóguselem mentésekor meg kell adni az adatforrást és a játékverziót is. Az archivált elem eltűnik a nyilvános listából, a korábban elmentett pároknál pedig továbbra is megjelenik az **Archived** jelöléssel.
+Az adminfiókkal belépve a **Manage catalog** oldalon felvehetsz, szerkeszthetsz és archiválhatsz fegyvereket, gadgeteket és specializációkat. Katalóguselem mentésekor meg kell adni az adatforrást és a játékverziót is. Az archivált elem eltűnik a nyilvános listából, a korábban elmentett pároknál pedig továbbra is megjelenik az **Archived** jelöléssel.
 
 ## Arenyze-import
 
