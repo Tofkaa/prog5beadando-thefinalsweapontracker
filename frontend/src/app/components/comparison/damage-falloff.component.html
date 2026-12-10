@@ -2,21 +2,35 @@
   <figure>
     <h2>Damage drop-off</h2>
     <div class="axis-label">Body damage (HP)</div>
-    <canvas #chart role="img"
-            aria-label="Estimated body damage over distance. Falloff values are listed in the comparison table.">
-    </canvas>
-    <div class="axis-label distance-label">Distance (m)</div>
+    <div class="plot">
+      <div #chart class="chart" role="img"
+           aria-label="Estimated body damage over distance. Falloff values are listed in the comparison table."></div>
+      @if (cursor(); as hover) {
+        <div class="chart-tooltip" [class.tooltip-left]="hover.right" [style.left.px]="hover.x" aria-hidden="true">
+          <strong>{{ hover.distance | number:'1.0-1' }} m</strong>
+          <ul class="tooltip-values">
+            @for (profile of profiles(); track profile.lineType) {
+              <li>{{ profile.name }} <strong>{{ damageAt(profile, hover.distance) | number:'1.0-1' }} HP</strong></li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
 
     <figcaption>
       <ul class="legend">
-        @for (profile of profiles(); track profile.name) {
+        @for (profile of profiles(); track profile.lineType) {
           <li>
-            <span class="legend-mark" aria-hidden="true" [class.dashed]="profile.dash.length"
+            <span class="legend-mark" aria-hidden="true" [class.dashed]="profile.lineType === 'dashed'"
                   [style.color]="'var(' + profile.colorToken + ')'"></span>
             {{ profile.name }}
           </li>
         }
       </ul>
+      <div class="chart-controls">
+        <p>Zoom with the slider or Ctrl + scroll.</p>
+        <button type="button" class="secondary" (click)="resetZoom()">Reset zoom</button>
+      </div>
       <p>Damage is estimated linearly between the start and end of the falloff range.</p>
       @if (unavailable()) {
         <p>Falloff data unavailable for {{ unavailable() }}.</p>

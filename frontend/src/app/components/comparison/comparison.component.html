@@ -65,7 +65,9 @@
     </tbody>
   </table>
   @if (detailed && result.catalog === 'weapons') {
-    <app-damage-falloff [pair]="pair"/>
+    @defer (on immediate) {
+      <app-damage-falloff [pair]="pair"/>
+    }
   }
   @if (!result.saved) {
     <app-save-comparison [pair]="pair"/>
