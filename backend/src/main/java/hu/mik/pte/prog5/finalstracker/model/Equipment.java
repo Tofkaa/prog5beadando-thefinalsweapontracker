@@ -32,6 +32,9 @@ public class Equipment {
     @Column(unique = true)
     private String seedKey;
 
+    @Column(unique = true)
+    private String arenyzeKey;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EquipmentType type;
@@ -89,6 +92,10 @@ public class Equipment {
         this.seedKey = seedKey;
     }
 
+    public void linkArenyze(String key) {
+        arenyzeKey = key;
+    }
+
     public void edit(String name, String category, Set<ContestantClass> classes, WeaponStats weaponStats,
                      GadgetStats gadgetStats, String source, String patchVersion) {
         this.name = name;
@@ -107,6 +114,8 @@ public class Equipment {
 
     public Long getId() { return id; }
     public String getName() { return name; }
+    public String getArenyzeKey() { return arenyzeKey; }
+    public String getSeedKey() { return seedKey; }
     public String getCategory() { return category; }
     public EquipmentType getType() { return type; }
     public Set<ContestantClass> getContestantClasses() { return Set.copyOf(contestantClasses); }

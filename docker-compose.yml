@@ -26,6 +26,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-finals_tracker_dev}
       FINALS_ADMIN_USERNAME: ${FINALS_ADMIN_USERNAME:-}
       FINALS_ADMIN_PASSWORD: ${FINALS_ADMIN_PASSWORD:-}
+      ARENYZE_API_KEY: ${ARENYZE_API_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy

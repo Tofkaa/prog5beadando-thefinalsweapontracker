@@ -33,18 +33,20 @@ public class CatalogAdminService {
     }
 
     public EquipmentDto create(EquipmentRequest request) {
-        EquipmentRequest values = validate(request);
-        Equipment item = values.type() == EquipmentType.WEAPON
+        return persist(newEquipment(validate(request, true)));
+    }
+
+    static Equipment newEquipment(EquipmentRequest values) {
+        return values.type() == EquipmentType.WEAPON
                 ? Equipment.weapon(values.name(), values.category(), values.contestantClasses(),
                         values.weaponStats(), values.source(), values.patchVersion())
                 : Equipment.gadget(values.name(), values.category(), values.contestantClasses(),
                         values.gadgetStats(), values.source(), values.patchVersion());
-        return persist(item);
     }
 
     public EquipmentDto update(long id, EquipmentRequest request) {
         Equipment item = find(id);
-        EquipmentRequest values = validate(request);
+        EquipmentRequest values = validate(request, true);
         if (item.getType() != values.type()) {
             throw invalid("The equipment type cannot be changed.");
         }
@@ -66,11 +68,11 @@ public class CatalogAdminService {
     }
 
     private Equipment find(long id) {
-        return equipment.findById(id)
+        return equipment.findByIdForUpdate(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipment item not found."));
     }
 
-    private EquipmentRequest validate(EquipmentRequest request) {
+    EquipmentRequest validate(EquipmentRequest request, boolean requirePatch) {
         if (request.type() == null || request.contestantClasses() == null || request.contestantClasses().isEmpty()
                 || request.contestantClasses().stream().anyMatch(Objects::isNull)) {
             throw invalid("Choose an equipment type and at least one class.");
@@ -83,7 +85,8 @@ public class CatalogAdminService {
         validateGadgetStats(request.gadgetStats());
         return new EquipmentRequest(request.type(), required(request.name(), "Name"),
                 required(request.category(), "Category"), request.contestantClasses(),
-                required(request.source(), "Source"), required(request.patchVersion(), "Game patch"),
+                required(request.source(), "Source"),
+                requirePatch || request.patchVersion() != null ? required(request.patchVersion(), "Game patch") : null,
                 request.weaponStats(), request.gadgetStats());
     }
 

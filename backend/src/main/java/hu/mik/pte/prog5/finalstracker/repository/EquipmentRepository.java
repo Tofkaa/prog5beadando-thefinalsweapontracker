@@ -3,7 +3,9 @@ package hu.mik.pte.prog5.finalstracker.repository;
 import hu.mik.pte.prog5.finalstracker.model.ContestantClass;
 import hu.mik.pte.prog5.finalstracker.model.Equipment;
 import hu.mik.pte.prog5.finalstracker.model.EquipmentType;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
@@ -24,4 +26,8 @@ public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
     List<Equipment> findActiveEquipment(EquipmentType type, String query, ContestantClass contestantClass);
 
     Optional<Equipment> findByIdAndArchivedFalse(long id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select item from Equipment item where item.id = :id")
+    Optional<Equipment> findByIdForUpdate(long id);
 }
