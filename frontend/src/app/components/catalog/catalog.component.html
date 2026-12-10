@@ -1,4 +1,5 @@
 <h1>{{ catalog | titlecase }}</h1>
+<p>Select two {{ catalog }} to compare.</p>
 
 <div class="catalog-filters">
   <label>
@@ -46,9 +47,9 @@
                         <div><dt>Reload</dt><dd>{{ item.reloadSeconds == null ? '—' : item.reloadSeconds + ' s' }}</dd></div>
                       } @else {
                         <div><dt>Charges</dt><dd>{{ item.charges ?? '—' }}</dd></div>
-                          <div><dt>Ammo</dt><dd>{{ item.gadgetAmmo ?? '—' }}</dd></div>
-                          <div><dt>Damage</dt><dd>{{ item.gadgetDamage == null ? '—' : item.gadgetDamage + ' HP' }}</dd></div>
-                          <div><dt>Health</dt><dd>{{ item.gadgetHealth == null ? '—' : item.gadgetHealth + ' HP' }}</dd></div>
+                        <div><dt>Ammo</dt><dd>{{ item.gadgetAmmo ?? '—' }}</dd></div>
+                        <div><dt>Damage</dt><dd>{{ item.gadgetDamage == null ? '—' : item.gadgetDamage + ' HP' }}</dd></div>
+                        <div><dt>Health</dt><dd>{{ item.gadgetHealth == null ? '—' : item.gadgetHealth + ' HP' }}</dd></div>
                         <div><dt>Cooldown</dt><dd>{{ item.cooldownSeconds == null ? '—' : item.cooldownSeconds + ' s' }}</dd></div>
                         <div><dt>Duration</dt><dd>{{ item.durationSeconds == null ? '—' : item.durationSeconds + ' s' }}</dd></div>
                       }
@@ -66,23 +67,26 @@
   <p role="status">Loading {{ catalog }}…</p>
 }
 
-@if (items()?.length) {
+@if (selected().length) {
   <section class="selection" aria-label="Selected equipment">
-    @if (selected().length > 0) {
+    <div class="selection-summary">
+      <div class="selection-status" role="status">
+        <span>{{ selected().length }}/2 selected</span>
+        @if (selected().length === 1) {
+          <span>Select one more.</span>
+        }
+      </div>
       <ul class="selection-items">
         @for (item of selected(); track item.id) {
           <li>
             <button type="button" class="selected-item" [attr.aria-label]="'Remove ' + item.name"
-                    (click)="toggleSelection(item)">{{ item.name }} <span aria-hidden="true">×</span></button>
+                    (click)="toggleSelection(item)">
+              <span>{{ item.name }}</span><span aria-hidden="true">×</span>
+            </button>
           </li>
         }
       </ul>
-    } @else {
-      <span>Select two {{ catalog }} to compare.</span>
-    }
-    @if (selected().length === 1) {
-      <span role="status">Select one more.</span>
-    }
+    </div>
     @if (pair(); as queryParams) {
       <a class="action" routerLink="/compare" [queryParams]="queryParams">Compare</a>
     } @else {
