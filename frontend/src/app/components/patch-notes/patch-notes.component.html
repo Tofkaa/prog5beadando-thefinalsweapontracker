@@ -10,7 +10,7 @@
 <div class="patch-list">
   @for (note of notes(); track note.version) {
     <article>
-      <time [attr.datetime]="note.date">{{ note.date | date:'yyyy.MM.dd':'UTC' }}</time>
+      <time [attr.datetime]="note.date">{{ note.displayDate }}</time>
       <h2>Update {{ note.version }}</h2>
       @for (highlight of note.highlights; track highlight.heading) {
         <h3>{{ highlight.heading }}</h3>

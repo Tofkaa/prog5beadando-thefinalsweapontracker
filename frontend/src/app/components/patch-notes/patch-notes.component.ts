@@ -1,4 +1,3 @@
-import {DatePipe} from '@angular/common';
 import {Component, computed, signal} from '@angular/core';
 import {RouterLink} from '@angular/router';
 
@@ -37,11 +36,11 @@ const patchNotes = [
       {heading: 'Store', text: 'The update introduces Halloween cosmetics and previews five esports team bundles.'},
     ],
   },
-];
+].map(note => ({...note, displayDate: note.date.replaceAll('-', '.')}));
 
 @Component({
   selector: 'app-patch-notes',
-  imports: [DatePipe, RouterLink],
+  imports: [RouterLink],
   templateUrl: './patch-notes.component.html',
   styleUrl: './patch-notes.component.css',
 })
@@ -50,7 +49,7 @@ export class PatchNotesComponent {
   protected readonly notes = computed(() => {
     const query = this.query().trim().toLowerCase();
     return patchNotes.filter(note => [
-      `update ${note.version}`, note.date, note.date.replaceAll('-', '.'),
+      `update ${note.version}`, note.date, note.displayDate,
       ...note.highlights.flatMap(({heading, text}) => [heading, text]),
     ].some(value => value.toLowerCase().includes(query)));
   });
