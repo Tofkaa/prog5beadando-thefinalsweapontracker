@@ -39,7 +39,7 @@ npm start
 Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** vagy a **Gadgets** katalógust. Keress név szerint vagy szűrj kasztra. Jelölj ki két különböző elemet ugyanabból a katalógusból, és kattints a **Compare** gombra.
 
 - **Casual** nézetben a katalógus kaszt szerint csoportosít, a főbb statisztikai különbségeket összehasonlító sávok jelzik.
-- **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek összehasonlításában a rendelkezésre álló adatokból sebzés–távolság grafikon is készül.
+- **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek sebzés–távolság grafikonján az egérmutató jelzi a távolságot és az egyes fegyverek becsült testsebzését. Az alsó csúszkával vagy Ctrl + görgetéssel nagyíthatsz és kicsinyíthetsz. A **Reset zoom** visszaállítja a teljes távolságtartományt.
 
 A két katalógusban hat-hat elem található. Az értékek demonstrációs adatok, amit az összehasonlítás **Source** sora jelez.
 
