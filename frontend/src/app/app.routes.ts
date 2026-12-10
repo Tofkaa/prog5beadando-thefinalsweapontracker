@@ -9,7 +9,10 @@ import {SavedComparisonsComponent} from './components/saved-comparisons/saved-co
 export const routes: Routes = [
   {path: '', component: HomeComponent, pathMatch: 'full'},
   {path: 'weapons', component: CatalogComponent, data: {catalog: 'weapons'}},
-  {path: 'gadgets', component: CatalogComponent, data: {catalog: 'gadgets'}},
+  {path: 'gadgets', children: [
+    {path: '', component: CatalogComponent, data: {catalog: 'gadgets'}, pathMatch: 'full'},
+    {path: 'specializations', component: CatalogComponent, data: {catalog: 'specializations'}},
+  ]},
   {path: 'patch-notes', title: 'Patch Notes | THE FINALS Weapon Tracker',
     loadComponent: () => import('./components/patch-notes/patch-notes.component').then(module => module.PatchNotesComponent)},
   {path: 'compare', component: ComparisonComponent},

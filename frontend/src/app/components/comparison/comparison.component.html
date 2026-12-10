@@ -1,10 +1,9 @@
 @let result = state();
 @let detailed = mode() === 'hardcore';
-<a [routerLink]="['/', result.saved ? 'saved' : result.catalog]" class="back-link">
+<a [routerLink]="result.saved ? '/saved' : catalogPaths[result.catalog]" class="back-link">
   Back to {{ result.saved ? 'saved comparisons' : result.catalog }}
 </a>
-<h1>{{ result.status === 'ready' && result.name ? result.name
-  : (result.catalog === 'gadgets' ? 'Gadget comparison' : 'Weapon comparison') }}</h1>
+<h1>{{ result.status === 'ready' && result.name ? result.name : titles[result.catalog] }}</h1>
 
 @if (result.status === 'error') {
   <p role="alert">{{ result.message }}</p>

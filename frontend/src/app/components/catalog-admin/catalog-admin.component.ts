@@ -66,6 +66,12 @@ export class CatalogAdminComponent implements OnInit {
     this.editor.set({item});
   }
 
+  chooseType(value: string): void {
+    if (value === 'WEAPON' || value === 'GADGET' || value === 'SPECIALIZATION') {
+      this.type.set(value);
+    }
+  }
+
   save(event: Event, form: HTMLFormElement, id?: number): void {
     event.preventDefault();
     if (this.busy()) {

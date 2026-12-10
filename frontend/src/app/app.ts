@@ -26,7 +26,7 @@ import {ViewModeService} from './core/services/view-mode.service';
         </div>
         <nav aria-label="Main navigation">
           <a routerLink="/weapons" routerLinkActive="current" ariaCurrentWhenActive="page">Weapons</a>
-          <a routerLink="/gadgets" routerLinkActive="current" ariaCurrentWhenActive="page">Gadgets</a>
+          <a routerLink="/gadgets" routerLinkActive="current" ariaCurrentWhenActive="location">Gadgets &amp; Specializations</a>
           <a routerLink="/patch-notes" routerLinkActive="current" ariaCurrentWhenActive="page">Patch Notes</a>
         </nav>
         <div class="view-switch" role="group" aria-label="View mode">

@@ -3,6 +3,33 @@
   padding-block-end: var(--compare-dock-height, 0px);
 }
 
+.utility-catalogs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block-end: 1rem;
+}
+
+.utility-catalogs a {
+  padding: .55rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.utility-catalogs a:hover {
+  border-color: var(--red);
+}
+
+.utility-catalogs a.current {
+  border-color: var(--red);
+  color: var(--red-hover);
+  background: var(--red-tint);
+  font-weight: 650;
+}
+
 .catalog-item input {
   scroll-margin-block-end: calc(var(--compare-dock-height, 0px) + 1rem);
 }

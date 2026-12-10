@@ -1,4 +1,11 @@
 <h1>{{ catalog | titlecase }}</h1>
+@if (catalog !== 'weapons') {
+  <nav class="utility-catalogs" aria-label="Gadgets and specializations">
+    <a routerLink="/gadgets" routerLinkActive="current" [routerLinkActiveOptions]="{exact: true}"
+       ariaCurrentWhenActive="page">Gadgets</a>
+    <a routerLink="/gadgets/specializations" routerLinkActive="current" ariaCurrentWhenActive="page">Specializations</a>
+  </nav>
+}
 <p>Select two {{ catalog }} to compare.</p>
 
 <div class="catalog-filters">

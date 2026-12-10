@@ -1,10 +1,10 @@
-export type Catalog = 'weapons' | 'gadgets';
+export type Catalog = 'weapons' | 'gadgets' | 'specializations';
 export type ContestantClass = 'LIGHT' | 'MEDIUM' | 'HEAVY';
 
 export interface Equipment {
   id: number;
   name: string;
-  type: 'WEAPON' | 'GADGET';
+  type: 'WEAPON' | 'GADGET' | 'SPECIALIZATION';
   contestantClasses: ContestantClass[];
   category: string | null;
   bodyDamage: number | null;

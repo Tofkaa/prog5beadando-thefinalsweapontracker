@@ -17,6 +17,12 @@ type ComparisonState =
   | {status: 'error'; catalog: Catalog; saved: boolean; message: string}
   | {status: 'ready'; catalog: Catalog; saved: boolean; pair: Comparison; name?: string};
 
+const catalogByType = {
+  WEAPON: 'weapons',
+  GADGET: 'gadgets',
+  SPECIALIZATION: 'specializations',
+} as const;
+
 @Component({
   selector: 'app-comparison',
   imports: [RouterLink, TitleCasePipe, DamageFalloffComponent, SaveComparisonComponent],
@@ -28,10 +34,21 @@ export class ComparisonComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly savedComparisons = inject(SavedComparisonService);
   readonly mode = inject(ViewModeService).mode;
+  protected readonly catalogPaths: Record<Catalog, string> = {
+    weapons: '/weapons',
+    gadgets: '/gadgets',
+    specializations: '/gadgets/specializations',
+  };
+  protected readonly titles: Record<Catalog, string> = {
+    weapons: 'Weapon comparison',
+    gadgets: 'Gadget comparison',
+    specializations: 'Specialization comparison',
+  };
 
   readonly state = toSignal(this.route.queryParamMap.pipe(
     switchMap(params => {
-      const catalog = params.get('catalog') === 'gadgets' ? 'gadgets' : 'weapons';
+      const requestedCatalog = params.get('catalog');
+      const catalog = requestedCatalog === 'gadgets' || requestedCatalog === 'specializations' ? requestedCatalog : 'weapons';
       const savedId = params.get('savedId');
       const firstId = params.get('firstId');
       const secondId = params.get('secondId');
@@ -55,7 +72,7 @@ export class ComparisonComponent {
       return request.pipe(
         map(({pair, name}): ComparisonState => ({
           status: 'ready',
-          catalog: pair.first.type === 'GADGET' ? 'gadgets' : 'weapons',
+          catalog: catalogByType[pair.first.type],
           pair,
           saved,
           name,
@@ -79,7 +96,7 @@ export class ComparisonComponent {
       return [];
     }
 
-    const stats = state.catalog === 'gadgets' ? gadgetStats : weaponStats;
+    const stats = state.catalog === 'weapons' ? weaponStats : gadgetStats;
     const detailed = this.mode() === 'hardcore';
     const {first, second} = state.pair;
     const shared = stats.filter(stat => first[stat.key] != null && second[stat.key] != null);

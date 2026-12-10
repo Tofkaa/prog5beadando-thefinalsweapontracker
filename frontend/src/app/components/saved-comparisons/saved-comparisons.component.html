@@ -7,7 +7,8 @@
   }
   @if (items(); as entries) {
     @if (entries.length === 0) {
-      <p>Save a pair from the <a routerLink="/weapons">Weapons</a> or <a routerLink="/gadgets">Gadgets</a> catalog.</p>
+      <p>Save a pair from <a routerLink="/weapons">Weapons</a> or
+        <a routerLink="/gadgets">Gadgets &amp; Specializations</a>.</p>
     } @else {
       <ul class="saved-list">
         @for (item of entries; track item.id) {

@@ -12,9 +12,10 @@
       <label>
         Type
         <select #typeSelect [value]="type()" [disabled]="!!draft.item"
-                (change)="type.set(typeSelect.value === 'GADGET' ? 'GADGET' : 'WEAPON')">
+                (change)="chooseType(typeSelect.value)">
           <option value="WEAPON">Weapon</option>
           <option value="GADGET">Gadget</option>
+          <option value="SPECIALIZATION">Specialization</option>
         </select>
       </label>
       <label>Name <input name="name" [value]="draft.item?.name ?? ''" required maxlength="255"></label>
