@@ -88,7 +88,7 @@ public class EquipmentSeed implements ApplicationRunner {
                         ALTER TABLE equipment ADD CONSTRAINT equipment_type_check
                             CHECK (type IN ('WEAPON', 'GADGET', 'SPECIALIZATION'));
                     END IF;
-                END
+                END;
                 $$
                 """).executeUpdate();
     }

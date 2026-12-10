@@ -34,7 +34,11 @@ public class ArenyzeClient {
         if (apiKey.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Set ARENYZE_API_KEY on the backend to import.");
         }
-        String section = type == EquipmentType.WEAPON ? "weapons" : "gadgets";
+        String section = switch (type) {
+            case WEAPON -> "weapons";
+            case GADGET -> "gadgets";
+            case SPECIALIZATION -> "specializations";
+        };
         try {
             Catalog result = client.get().uri("/items/{section}", section).header("api-key", apiKey)
                     .retrieve().body(Catalog.class);

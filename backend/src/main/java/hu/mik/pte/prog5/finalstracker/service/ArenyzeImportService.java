@@ -40,13 +40,12 @@ public class ArenyzeImportService {
 
     @Transactional(readOnly = true)
     public Preview preview() {
-        List<ArenyzeClient.Item> weapons = client.items(EquipmentType.WEAPON);
-        List<ArenyzeClient.Item> gadgets = client.items(EquipmentType.GADGET);
         List<Equipment> existing = equipment.findAllByOrderByTypeAscNameAsc();
         List<Change> changes = new ArrayList<>();
         List<String> skipped = new ArrayList<>();
-        collect(EquipmentType.WEAPON, weapons, existing, changes, skipped);
-        collect(EquipmentType.GADGET, gadgets, existing, changes, skipped);
+        for (EquipmentType type : EquipmentType.values()) {
+            collect(type, client.items(type), existing, changes, skipped);
+        }
         return new Preview(UUID.randomUUID(), changes, skipped);
     }
 
@@ -148,10 +147,11 @@ public class ArenyzeImportService {
                 default -> throw new IllegalArgumentException("unknown contestant class");
             }
         }
-        String category = item.category() == null || item.category().isBlank() ? "Uncategorized" : item.category();
+        String fallbackCategory = type == EquipmentType.SPECIALIZATION ? "Specializations" : "Uncategorized";
+        String category = item.category() == null || item.category().isBlank() ? fallbackCategory : item.category();
         ArenyzeClient.Stats stats = item.stats();
         WeaponStats weapon = type == EquipmentType.WEAPON && stats != null ? weaponStats(stats) : null;
-        GadgetStats gadget = type == EquipmentType.GADGET && stats != null ? gadgetStats(stats) : null;
+        GadgetStats gadget = type != EquipmentType.WEAPON && stats != null ? gadgetStats(stats) : null;
         return admin.validate(new EquipmentRequest(type, item.name(), category, classes, SOURCE, null, weapon, gadget),
                 false);
     }
