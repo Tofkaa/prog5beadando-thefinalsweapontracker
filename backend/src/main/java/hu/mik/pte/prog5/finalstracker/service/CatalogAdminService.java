@@ -109,8 +109,8 @@ public class CatalogAdminService {
 
     private void validateGadgetStats(GadgetStats stats) {
         if (stats != null) {
-            integers(stats.charges());
-            decimals(stats.cooldownSeconds(), stats.durationSeconds());
+            integers(stats.charges(), stats.gadgetAmmo());
+            decimals(stats.cooldownSeconds(), stats.durationSeconds(), stats.gadgetDamage(), stats.gadgetHealth());
         }
     }
 

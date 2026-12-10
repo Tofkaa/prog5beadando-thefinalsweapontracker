@@ -24,6 +24,9 @@ const weaponFields: StatField[] = [
 ];
 const gadgetFields: StatField[] = [
   {key: 'charges', label: 'Charges'},
+  {key: 'gadgetAmmo', label: 'Ammo'},
+  {key: 'gadgetDamage', label: 'Damage (HP)', step: 0.01},
+  {key: 'gadgetHealth', label: 'Health (HP)', step: 0.01},
   {key: 'cooldownSeconds', label: 'Cooldown (s)', step: 0.01},
   {key: 'durationSeconds', label: 'Effect duration (s)', step: 0.01},
 ];

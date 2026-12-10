@@ -168,10 +168,12 @@ public class ArenyzeImportService {
     }
 
     private GadgetStats gadgetStats(ArenyzeClient.Stats stats) {
-        if (stats.uses() == null && stats.cooldown() == null && stats.duration() == null) {
+        if (stats.uses() == null && stats.cooldown() == null && stats.duration() == null
+                && stats.ammo() == null && stats.damage() == null && stats.health() == null) {
             return null;
         }
-        return new GadgetStats(integer(stats.uses()), decimal(stats.cooldown()), decimal(stats.duration()));
+        return new GadgetStats(integer(stats.uses()), decimal(stats.cooldown()), decimal(stats.duration()),
+                integer(stats.ammo()), decimal(stats.damage()), decimal(stats.health()));
     }
 
     private EquipmentRequest values(Equipment item) {

@@ -63,5 +63,6 @@ public class ArenyzeClient {
     @JsonIgnoreProperties(ignoreUnknown = true)
     record Stats(BigDecimal bodyDamage, BigDecimal headshotDamage, BigDecimal rpm, BigDecimal magSize,
                  BigDecimal reloadFull, BigDecimal falloffMin, BigDecimal falloffMax, BigDecimal falloffMultiplier,
-                 BigDecimal cooldown, BigDecimal uses, BigDecimal duration) {}
+                 BigDecimal cooldown, BigDecimal uses, BigDecimal duration, BigDecimal ammo,
+                 BigDecimal damage, BigDecimal health) {}
 }

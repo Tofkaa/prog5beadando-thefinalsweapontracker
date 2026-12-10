@@ -46,6 +46,9 @@
                         <div><dt>Reload</dt><dd>{{ item.reloadSeconds == null ? '—' : item.reloadSeconds + ' s' }}</dd></div>
                       } @else {
                         <div><dt>Charges</dt><dd>{{ item.charges ?? '—' }}</dd></div>
+                          <div><dt>Ammo</dt><dd>{{ item.gadgetAmmo ?? '—' }}</dd></div>
+                          <div><dt>Damage</dt><dd>{{ item.gadgetDamage == null ? '—' : item.gadgetDamage + ' HP' }}</dd></div>
+                          <div><dt>Health</dt><dd>{{ item.gadgetHealth == null ? '—' : item.gadgetHealth + ' HP' }}</dd></div>
                         <div><dt>Cooldown</dt><dd>{{ item.cooldownSeconds == null ? '—' : item.cooldownSeconds + ' s' }}</dd></div>
                         <div><dt>Duration</dt><dd>{{ item.durationSeconds == null ? '—' : item.durationSeconds + ' s' }}</dd></div>
                       }

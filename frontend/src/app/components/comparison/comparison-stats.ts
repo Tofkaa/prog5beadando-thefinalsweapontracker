@@ -2,7 +2,8 @@ import {Equipment} from '../../core/model/equipment.model';
 
 type StatKey = keyof Pick<Equipment, 'bodyDamage' | 'magazineSize' | 'reloadSeconds' |
   'headshotDamage' | 'fireRateRpm' | 'falloffStartMeters' | 'falloffEndMeters' |
-  'minimumDamageMultiplier' | 'charges' | 'cooldownSeconds' | 'durationSeconds'>;
+  'minimumDamageMultiplier' | 'charges' | 'cooldownSeconds' | 'durationSeconds' |
+  'gadgetAmmo' | 'gadgetDamage' | 'gadgetHealth'>;
 
 interface Stat {
   key: StatKey;
@@ -25,6 +26,9 @@ export const weaponStats: readonly Stat[] = [
 
 export const gadgetStats: readonly Stat[] = [
   {key: 'charges', label: 'Charges', unit: '', casual: true},
+  {key: 'gadgetAmmo', label: 'Ammo', unit: '', casual: true},
+  {key: 'gadgetDamage', label: 'Damage', unit: 'HP', casual: true},
   {key: 'cooldownSeconds', label: 'Cooldown', unit: 's', casual: true, duration: true},
   {key: 'durationSeconds', label: 'Effect duration', unit: 's', duration: true},
+  {key: 'gadgetHealth', label: 'Health', unit: 'HP'},
 ];

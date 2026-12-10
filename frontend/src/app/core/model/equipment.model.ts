@@ -18,6 +18,9 @@ export interface Equipment {
   charges: number | null;
   cooldownSeconds: number | null;
   durationSeconds: number | null;
+  gadgetAmmo: number | null;
+  gadgetDamage: number | null;
+  gadgetHealth: number | null;
   source: string;
   patchVersion: string | null;
   archived: boolean;

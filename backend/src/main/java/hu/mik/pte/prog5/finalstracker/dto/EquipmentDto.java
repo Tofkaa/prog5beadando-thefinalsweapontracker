@@ -14,6 +14,7 @@ public record EquipmentDto(Long id, String name, EquipmentType type, String cate
                            BigDecimal headshotDamage, Integer fireRateRpm,
                            BigDecimal falloffStartMeters, BigDecimal falloffEndMeters, BigDecimal minimumDamageMultiplier,
                            Integer charges, BigDecimal cooldownSeconds, BigDecimal durationSeconds,
+                           Integer gadgetAmmo, BigDecimal gadgetDamage, BigDecimal gadgetHealth,
                            String source, String patchVersion, boolean archived) {
 
     public static EquipmentDto from(Equipment equipment) {
@@ -32,6 +33,9 @@ public record EquipmentDto(Long id, String name, EquipmentType type, String cate
                 gadgetStats == null ? null : gadgetStats.charges(),
                 gadgetStats == null ? null : gadgetStats.cooldownSeconds(),
                 gadgetStats == null ? null : gadgetStats.durationSeconds(),
+                gadgetStats == null ? null : gadgetStats.gadgetAmmo(),
+                gadgetStats == null ? null : gadgetStats.gadgetDamage(),
+                gadgetStats == null ? null : gadgetStats.gadgetHealth(),
                 equipment.getSource(), equipment.getPatchVersion(), equipment.isArchived());
     }
 }

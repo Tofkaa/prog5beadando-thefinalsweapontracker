@@ -5,7 +5,7 @@ import {Equipment} from '../model/equipment.model';
 
 type WeaponKey = 'bodyDamage' | 'headshotDamage' | 'magazineSize' | 'reloadSeconds'
   | 'fireRateRpm' | 'falloffStartMeters' | 'falloffEndMeters' | 'minimumDamageMultiplier';
-type GadgetKey = 'charges' | 'cooldownSeconds' | 'durationSeconds';
+type GadgetKey = 'charges' | 'cooldownSeconds' | 'durationSeconds' | 'gadgetAmmo' | 'gadgetDamage' | 'gadgetHealth';
 export type StatKey = WeaponKey | GadgetKey;
 
 export type EquipmentRequest = Pick<Equipment, 'type' | 'name' | 'category' | 'contestantClasses' | 'source' | 'patchVersion'>
