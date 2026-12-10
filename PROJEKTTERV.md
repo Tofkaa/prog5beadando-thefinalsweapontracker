@@ -47,11 +47,12 @@ A nézetváltás megtartja a kijelölt párost. A böngésző megjegyzi a válas
 | 4. Adminisztráció | Katalógusűrlapok, mezőellenőrzés, patch és forrás megadása, archiválás. | Az admin által módosított érték megjelenik az összehasonlításban. Egy USER közvetlen kérése az adminvégpontra tiltást kap. |
 | 5. Bemutatópróba | A teljes alkalmazás indítása Compose-zal és a folyamat végigjátszása vendéggel, normál fiókkal és adminnal. | Az alkalmazás külső szolgáltatás nélkül is bemutatható, és a konténerek újralétrehozása megőrzi az admin módosításait és a mentéseket. |
 | 6. Interaktív sebzésgrafikon | A Hardcore grafikon nagyítható távolságtengelyt és egérmutatós leolvasást kap. | A kijelölt tartomány nagyítható és visszaállítható. A mutatónál leolvasható a távolság és az egyes fegyverek becsült testsebzése. |
+| 7. Arenyze-adatimport | API-kulccsal letölthető a fegyver- és gadgetkatalógus. | Az admin az előnézetben átnézi és jóváhagyja a változásokat. A mentett párok a frissített tételeket ugyanazon azonosítóval érik el. |
 
 Az első négy lépés adja a funkcionális beadandót. A kezdőadatokat csak hiányzó rekordokhoz töltjük be, így egy újraindítás megőrzi a felhasználók mentéseit és a szerkesztett katalógust.
 
 ## Opcionális külső adatfrissítés
 
-Ha a helyi változat elkészült és rendelkezésre áll API-kulcs, az admin adatfrissítést indíthat a Spring backenden keresztül. Lehetséges külső szolgáltató az Arenyze. Az import először megmutatja a változó értékeket, és csak jóváhagyás után frissíti őket. A kulcsot a backend kezeli. Sikertelen lekéréskor a korábbi katalógus használható marad. A játékbeli változások ellenőrzéséhez az Embark patch note-jai adnak hivatalos forrást.
+Az admin API-kulccsal indíthat Arenyze-adatfrissítést a Spring backenden keresztül. Az előnézet a katalógus új és módosuló értékeit mutatja. A jóváhagyás egy tranzakcióban menti a változásokat. Sikertelen lekéréskor a korábbi helyi katalógus használható. A játékbeli változások ellenőrzéséhez az Embark patch note-jai adnak hivatalos forrást.
 
 [Arenyze tárgyadatok](https://docs.arenyze.com/thefinals) · [Embark patch notes](https://www.reachthefinals.com/patchnotes)

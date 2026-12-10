@@ -41,7 +41,7 @@ Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** 
 - **Casual** nézetben a katalógus kaszt szerint csoportosít, a főbb statisztikai különbségeket összehasonlító sávok jelzik.
 - **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek sebzés–távolság grafikonján az egérmutató jelzi a távolságot és az egyes fegyverek becsült testsebzését. Az alsó csúszkával vagy Ctrl + görgetéssel nagyíthatsz és kicsinyíthetsz. A **Reset zoom** visszaállítja a teljes távolságtartományt.
 
-A két katalógusban hat-hat elem található. Az értékek demonstrációs adatok, amit az összehasonlítás **Source** sora jelez.
+Az induló katalógus hat fegyvert és hat gadgetet tartalmaz demonstrációs értékekkel. Az összehasonlítás **Source** sorában látható, hogy az adott tétel milyen forrásból származik.
 
 A katalógus végpontjai a `GET /api/weapons` és a `GET /api/gadgets`. Mindkettő támogatja a `q` és a `contestantClass` paramétert, például `/api/weapons?q=akm&contestantClass=MEDIUM`. Két azonosítóval a `GET /api/comparisons` végpont adja az összehasonlítást. Az Angular fejlesztői proxy továbbítja a kéréseket a backendnek.
 
@@ -62,6 +62,14 @@ A Spring Security munkamenettel azonosítja a felhasználót. Az `/api/saved-com
 Az első adminfiók létrehozásához add meg a `FINALS_ADMIN_USERNAME` és a `FINALS_ADMIN_PASSWORD` változókat. Compose-nál a projekt gyökerében lévő helyi `.env` fájlba kerülnek. IntelliJ IDEA-ban a **Run → Edit Configurations → Environment variables** mezőben add meg őket. Válassz szabad felhasználónevet, amely 3–32 angol betűből, számjegyből vagy aláhúzásból áll. A backend a fiókot az első indításkor létrehozza, utána a két változó elhagyható.
 
 Az adminfiókkal belépve a **Manage catalog** oldalon felvehetsz, szerkeszthetsz és archiválhatsz fegyvereket és gadgeteket. Katalóguselem mentésekor meg kell adni az adatforrást és a játékverziót is. Az archivált elem eltűnik a nyilvános listából, a korábban elmentett pároknál pedig továbbra is megjelenik az **Archived** jelöléssel.
+
+## Arenyze-import
+
+1. Az [Arenyze Workbenchben](https://workbench.arenyze.com/#/live/keys) létrehozott API-kulcsot add meg `ARENYZE_API_KEY` néven a projekt gyökerében lévő, Git által ignorált `.env` fájlban. Helyi fejlesztésnél a Spring Boot futtatási konfigurációjában állítsd be.
+2. Indítsd újra az alkalmazást a Compose-indítóparanccsal. A **Manage catalog** oldalon válaszd a **Preview Arenyze import** gombot. A lista mutatja az új tételeket és mezőnként a változásokat.
+3. Az **Import changes** gomb menti a jóváhagyott előnézetet. Az import frissíti a felismert mintaelemeket és a korábban importált rekordokat, így a mentett párok ugyanazokra az azonosítókra hivatkoznak. Az előnézet külön jelzi a kihagyott, kézzel felvett vagy archivált tételeket.
+
+Az API-kulcsot a Spring Boot használja. Az importált forrásmezőben **Arenyze** szerepel, a játékverzió mező üres, mert a katalógusválasz nem ad meg hozzá patchszámot. Az összehasonlítás API-kulcs nélkül is a helyi adatbázisból működik. [Arenyze API-referencia](https://docs.arenyze.com/thefinals#items-of-a-section)
 
 ## Bemutató
 
