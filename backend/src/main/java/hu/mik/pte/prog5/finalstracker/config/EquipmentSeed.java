@@ -18,6 +18,7 @@ import java.util.Set;
 import static hu.mik.pte.prog5.finalstracker.model.ContestantClass.HEAVY;
 import static hu.mik.pte.prog5.finalstracker.model.ContestantClass.LIGHT;
 import static hu.mik.pte.prog5.finalstracker.model.ContestantClass.MEDIUM;
+import static java.math.BigDecimal.valueOf;
 
 @Component
 public class EquipmentSeed implements ApplicationRunner {
@@ -34,17 +35,23 @@ public class EquipmentSeed implements ApplicationRunner {
     @Transactional
     public void run(ApplicationArguments args) {
         addWeapon("AKM", "Assault rifles", MEDIUM,
-                new WeaponStats(20, 36, new BigDecimal("2.50"), 30, 600, 28, 38, new BigDecimal("0.58")));
+                new WeaponStats(valueOf(20), 36, new BigDecimal("2.50"), valueOf(30), 600,
+                        valueOf(28), valueOf(38), new BigDecimal("0.58")));
         addWeapon("FCAR", "Assault rifles", MEDIUM,
-                new WeaponStats(25, 25, new BigDecimal("1.90"), 38, 560, 34, 48, new BigDecimal("0.65")));
+                new WeaponStats(valueOf(25), 25, new BigDecimal("1.90"), valueOf(38), 560,
+                        valueOf(34), valueOf(48), new BigDecimal("0.65")));
         addWeapon("XP-54", "Submachine guns", LIGHT,
-                new WeaponStats(16, 30, new BigDecimal("2.20"), 24, 800, 18, 30, new BigDecimal("0.48")));
+                new WeaponStats(valueOf(16), 30, new BigDecimal("2.20"), valueOf(24), 800,
+                        valueOf(18), valueOf(30), new BigDecimal("0.48")));
         addWeapon("V9S", "Handguns", LIGHT,
-                new WeaponStats(36, 16, new BigDecimal("1.40"), 54, 400, 16, 29, new BigDecimal("0.50")));
+                new WeaponStats(valueOf(36), 16, new BigDecimal("1.40"), valueOf(54), 400,
+                        valueOf(16), valueOf(29), new BigDecimal("0.50")));
         addWeapon("Lewis Gun", "Light machine guns", HEAVY,
-                new WeaponStats(22, 47, new BigDecimal("3.40"), 33, 540, 27, 45, new BigDecimal("0.62")));
+                new WeaponStats(valueOf(22), 47, new BigDecimal("3.40"), valueOf(33), 540,
+                        valueOf(27), valueOf(45), new BigDecimal("0.62")));
         addWeapon("M60", "Light machine guns", HEAVY,
-                new WeaponStats(21, 70, new BigDecimal("3.60"), 32, 580, 25, 42, new BigDecimal("0.55")));
+                new WeaponStats(valueOf(21), 70, new BigDecimal("3.60"), valueOf(32), 580,
+                        valueOf(25), valueOf(42), new BigDecimal("0.55")));
 
         addGadget("Frag Grenade", "Grenades", ALL_CLASSES, new GadgetStats(2, BigDecimal.valueOf(20), null));
         addGadget("Pyro Grenade", "Grenades", ALL_CLASSES,
@@ -72,7 +79,7 @@ public class EquipmentSeed implements ApplicationRunner {
         }
         WeaponStats current = weapon.getWeaponStats();
         return current != null
-                && Objects.equals(current.bodyDamage(), expected.bodyDamage())
+                && current.bodyDamage() != null && current.bodyDamage().compareTo(expected.bodyDamage()) == 0
                 && Objects.equals(current.magazineSize(), expected.magazineSize())
                 && current.reloadSeconds() != null && current.reloadSeconds().compareTo(expected.reloadSeconds()) == 0
                 && current.headshotDamage() == null && current.fireRateRpm() == null

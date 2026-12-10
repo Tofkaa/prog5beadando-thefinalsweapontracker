@@ -91,14 +91,14 @@ public class CatalogAdminService {
         if (stats == null) {
             return;
         }
-        integers(stats.bodyDamage(), stats.headshotDamage(), stats.magazineSize(), stats.fireRateRpm(),
-                stats.falloffStartMeters(), stats.falloffEndMeters());
-        decimals(stats.reloadSeconds(), stats.minimumDamageMultiplier());
-        Integer start = stats.falloffStartMeters();
-        Integer end = stats.falloffEndMeters();
+        integers(stats.magazineSize(), stats.fireRateRpm());
+        decimals(stats.bodyDamage(), stats.headshotDamage(), stats.reloadSeconds(), stats.falloffStartMeters(),
+                stats.falloffEndMeters(), stats.minimumDamageMultiplier());
+        BigDecimal start = stats.falloffStartMeters();
+        BigDecimal end = stats.falloffEndMeters();
         BigDecimal multiplier = stats.minimumDamageMultiplier();
         if ((start != null || end != null || multiplier != null)
-                && (stats.bodyDamage() == null || start == null || end == null || end <= start
+                && (stats.bodyDamage() == null || start == null || end == null || end.compareTo(start) <= 0
                     || multiplier == null || multiplier.compareTo(BigDecimal.ONE) > 0)) {
             throw invalid("Falloff requires body damage, increasing distances and a multiplier from 0 to 1.");
         }

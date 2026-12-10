@@ -10,9 +10,9 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public record EquipmentDto(Long id, String name, EquipmentType type, String category, List<ContestantClass> contestantClasses,
-                           Integer bodyDamage, Integer magazineSize, BigDecimal reloadSeconds,
-                           Integer headshotDamage, Integer fireRateRpm,
-                           Integer falloffStartMeters, Integer falloffEndMeters, BigDecimal minimumDamageMultiplier,
+                           BigDecimal bodyDamage, Integer magazineSize, BigDecimal reloadSeconds,
+                           BigDecimal headshotDamage, Integer fireRateRpm,
+                           BigDecimal falloffStartMeters, BigDecimal falloffEndMeters, BigDecimal minimumDamageMultiplier,
                            Integer charges, BigDecimal cooldownSeconds, BigDecimal durationSeconds,
                            String source, String patchVersion, boolean archived) {
 

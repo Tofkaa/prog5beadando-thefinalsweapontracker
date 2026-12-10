@@ -13,13 +13,13 @@ interface StatField {
 }
 
 const weaponFields: StatField[] = [
-  {key: 'bodyDamage', label: 'Body damage (HP)'},
-  {key: 'headshotDamage', label: 'Headshot damage (HP)'},
+  {key: 'bodyDamage', label: 'Body damage (HP)', step: 0.01},
+  {key: 'headshotDamage', label: 'Headshot damage (HP)', step: 0.01},
   {key: 'magazineSize', label: 'Magazine size (rounds)'},
   {key: 'reloadSeconds', label: 'Reload time (s)', step: 0.01},
   {key: 'fireRateRpm', label: 'Fire rate (RPM)'},
-  {key: 'falloffStartMeters', label: 'Falloff start (m)'},
-  {key: 'falloffEndMeters', label: 'Falloff end (m)'},
+  {key: 'falloffStartMeters', label: 'Falloff start (m)', step: 0.01},
+  {key: 'falloffEndMeters', label: 'Falloff end (m)', step: 0.01},
   {key: 'minimumDamageMultiplier', label: 'Minimum damage multiplier', step: 0.01, max: 1},
 ];
 const gadgetFields: StatField[] = [
