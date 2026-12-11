@@ -94,6 +94,13 @@ public class Equipment {
         this.weaponStats = stats;
     }
 
+    public void updateVerifiedStats(WeaponStats weaponStats, GadgetStats gadgetStats, String source, String patchVersion) {
+        this.weaponStats = weaponStats;
+        this.gadgetStats = gadgetStats;
+        this.source = source;
+        this.patchVersion = patchVersion;
+    }
+
     public void assignSeedKey(String seedKey) {
         this.seedKey = seedKey;
     }

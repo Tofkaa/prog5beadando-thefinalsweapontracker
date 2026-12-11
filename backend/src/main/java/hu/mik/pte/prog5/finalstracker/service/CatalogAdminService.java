@@ -80,17 +80,20 @@ public class CatalogAdminService {
                 || request.contestantClasses().stream().anyMatch(Objects::isNull)) {
             throw invalid("Choose an equipment type and at least one class.");
         }
-        if (request.type() == EquipmentType.WEAPON && request.gadgetStats() != null
-                || request.type() != EquipmentType.WEAPON && request.weaponStats() != null) {
-            throw invalid("Stats must match the equipment type.");
-        }
-        validateWeaponStats(request.weaponStats());
-        validateGadgetStats(request.gadgetStats());
+        validateStats(request.type(), request.weaponStats(), request.gadgetStats());
         return new EquipmentRequest(request.type(), required(request.name(), "Name"),
                 required(request.category(), "Category"), request.contestantClasses(),
                 required(request.source(), "Source"),
                 requirePatch || request.patchVersion() != null ? required(request.patchVersion(), "Game patch") : null,
                 request.weaponStats(), request.gadgetStats());
+    }
+
+    void validateStats(EquipmentType type, WeaponStats weapon, GadgetStats gadget) {
+        if (type == EquipmentType.WEAPON && gadget != null || type != EquipmentType.WEAPON && weapon != null) {
+            throw invalid("Stats must match the equipment type.");
+        }
+        validateWeaponStats(weapon);
+        validateGadgetStats(gadget);
     }
 
     private void validateWeaponStats(WeaponStats stats) {
