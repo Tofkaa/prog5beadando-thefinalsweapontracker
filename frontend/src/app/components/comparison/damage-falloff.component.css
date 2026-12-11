@@ -93,3 +93,9 @@ figcaption p {
   gap: .35rem 1rem;
   margin: .5rem 0;
 }
+
+.chart-controls button[aria-pressed="true"]:not(:disabled) {
+  color: var(--dark);
+  background: var(--yellow);
+  border-color: var(--yellow);
+}

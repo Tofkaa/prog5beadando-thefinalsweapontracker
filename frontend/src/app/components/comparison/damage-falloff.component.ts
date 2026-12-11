@@ -31,15 +31,18 @@ interface DamageProfile {
 })
 export class DamageFalloffComponent {
   readonly pair = input.required<Comparison>();
+  protected readonly damageMode = signal<'bodyDamage' | 'headshotDamage'>('bodyDamage');
+  protected readonly damageLabel = computed(() => this.damageMode() === 'bodyDamage' ? 'Body damage' : 'Headshot damage');
   private readonly chart = viewChild<ElementRef<HTMLDivElement>>('chart');
   private chartInstance?: EChartsType;
   protected readonly cursor = signal<{distance: number; x: number; right: boolean} | null>(null);
 
   readonly profiles = computed(() => {
     const {first, second} = this.pair();
+    const damageMode = this.damageMode();
     return [
-      this.profile(first, '--chart-red', 'solid'),
-      this.profile(second, '--chart-yellow', 'dashed'),
+      this.profile(first, first[damageMode], '--chart-red', 'solid'),
+      this.profile(second, second[damageMode], '--chart-yellow', 'dashed'),
     ].filter(profile => profile !== null);
   });
 
@@ -99,9 +102,11 @@ export class DamageFalloffComponent {
     return profile.damage + (profile.minimum - profile.damage) * progress;
   }
 
-  private profile(weapon: Equipment, colorToken: string, lineType: DamageProfile['lineType']): DamageProfile | null {
+  private profile(
+    weapon: Equipment, damage: number | null, colorToken: string, lineType: DamageProfile['lineType'],
+  ): DamageProfile | null {
     const {
-      name, bodyDamage: damage, falloffStartMeters: start,
+      name, falloffStartMeters: start,
       falloffEndMeters: end, minimumDamageMultiplier: multiplier,
     } = weapon;
     if (damage == null || start == null || end == null || multiplier == null ||

@@ -1,10 +1,16 @@
-@if (profiles().length) {
-  <figure>
-    <h2>Damage drop-off</h2>
-    <div class="axis-label">Body damage (HP)</div>
+<figure>
+  <h2>Damage drop-off</h2>
+  <div class="chart-controls" role="group" aria-label="Damage type">
+    <button type="button" class="secondary" [attr.aria-pressed]="damageMode() === 'bodyDamage'"
+            (click)="damageMode.set('bodyDamage')">Body damage</button>
+    <button type="button" class="secondary" [attr.aria-pressed]="damageMode() === 'headshotDamage'"
+            (click)="damageMode.set('headshotDamage')">Headshot damage</button>
+  </div>
+  @if (profiles().length) {
+    <div class="axis-label">{{ damageLabel() }} (HP)</div>
     <div class="plot">
       <div #chart class="chart" role="img"
-           aria-label="Estimated body damage over distance. Falloff values are listed in the comparison table."></div>
+           [attr.aria-label]="'Estimated ' + damageLabel().toLowerCase() + ' over distance. Falloff values are listed in the comparison table.'"></div>
       @if (cursor(); as hover) {
         <div class="chart-tooltip" [class.tooltip-left]="hover.right" [style.left.px]="hover.x" aria-hidden="true">
           <strong>{{ hover.distance | number:'1.0-1' }} m</strong>
@@ -32,9 +38,12 @@
         <button type="button" class="secondary" (click)="resetZoom()">Reset zoom</button>
       </div>
       <p>Damage is estimated linearly between the start and end of the falloff range.</p>
-      @if (unavailable()) {
-        <p>Falloff data unavailable for {{ unavailable() }}.</p>
+      @if (damageMode() === 'headshotDamage') {
+        <p>Headshot estimates apply the weapon’s shared falloff range and multiplier to its base headshot damage.</p>
       }
     </figcaption>
-  </figure>
-}
+  }
+  @if (unavailable()) {
+    <p class="axis-label" role="status">Falloff data unavailable for {{ unavailable() }}.</p>
+  }
+</figure>
