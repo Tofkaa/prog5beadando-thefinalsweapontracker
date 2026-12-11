@@ -40,6 +40,22 @@ const gadgetFields: StatField[] = [
 export class CatalogAdminComponent implements OnInit {
   readonly classes: ContestantClass[] = ['LIGHT', 'MEDIUM', 'HEAVY'];
   readonly items = signal<Equipment[] | null>(null);
+  readonly search = signal('');
+  readonly typeFilter = signal('');
+  readonly classFilter = signal('');
+  readonly statusFilter = signal('');
+  readonly filteredItems = computed(() => {
+    const query = this.search().trim().toLowerCase();
+    const type = this.typeFilter();
+    const contestantClass = this.classFilter();
+    const status = this.statusFilter();
+    return (this.items() ?? []).filter(item =>
+      item.name.toLowerCase().includes(query) &&
+      (!type || item.type === type) &&
+      (!contestantClass || item.contestantClasses.some(entry => entry === contestantClass)) &&
+      (!status || item.archived === (status === 'archived')),
+    );
+  });
   readonly editor = signal<{item?: Equipment} | null>(null);
   readonly type = signal<Equipment['type']>('WEAPON');
   readonly fields = computed(() => this.type() === 'WEAPON' ? weaponFields : gadgetFields);

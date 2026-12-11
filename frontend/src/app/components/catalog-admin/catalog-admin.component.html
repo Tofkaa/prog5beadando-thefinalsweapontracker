@@ -89,8 +89,50 @@
         </div>
       </section>
     }
+    <div class="catalog-filters">
+      <label>
+        Search by name
+        <input #catalogSearch type="search" [value]="search()" (input)="search.set(catalogSearch.value)">
+      </label>
+      <label>
+        Equipment type
+        <select #typeFilterInput [value]="typeFilter()" (change)="typeFilter.set(typeFilterInput.value)">
+          <option value="">All types</option>
+          <option value="WEAPON">Weapon</option>
+          <option value="GADGET">Gadget</option>
+          <option value="SPECIALIZATION">Specialization</option>
+        </select>
+      </label>
+      <label>
+        Class
+        <select #classFilterInput (change)="classFilter.set(classFilterInput.value)">
+          <option value="" [selected]="!classFilter()">All classes</option>
+          @for (contestantClass of classes; track contestantClass) {
+            <option [value]="contestantClass" [selected]="classFilter() === contestantClass">{{ contestantClass | titlecase }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Status
+        <select #statusFilterInput [value]="statusFilter()" (change)="statusFilter.set(statusFilterInput.value)">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="archived">Archived</option>
+        </select>
+      </label>
+    </div>
+    @let results = filteredItems();
+    <p role="status">
+      @if (results.length) {
+        Showing {{ results.length }} of {{ entries.length }} items.
+      } @else if (entries.length) {
+        No items match the current filters.
+      } @else {
+        The catalog is empty.
+      }
+    </p>
     <ul class="saved-list">
-      @for (item of entries; track item.id) {
+      @for (item of results; track item.id) {
         <li>
           <div class="saved-entry">
             <div>
