@@ -9,7 +9,7 @@ import {EquipmentService} from '../../core/services/equipment.service';
 import {ViewModeService} from '../../core/services/view-mode.service';
 import {SavedComparisonService} from '../../core/services/saved-comparison.service';
 import {DamageFalloffComponent} from './damage-falloff.component';
-import {gadgetStats, weaponStats} from './comparison-stats';
+import {gadgetStats, weaponStats} from '../../core/model/equipment-stats';
 import {SaveComparisonComponent} from './save-comparison.component';
 
 type ComparisonState =

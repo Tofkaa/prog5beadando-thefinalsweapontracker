@@ -4,10 +4,11 @@ import {ActivatedRoute, RouterLink, RouterLinkActive} from '@angular/router';
 import {Catalog, ContestantClass, Equipment} from '../../core/model/equipment.model';
 import {EquipmentService} from '../../core/services/equipment.service';
 import {ViewModeService} from '../../core/services/view-mode.service';
+import {EquipmentDetailsComponent} from './equipment-details.component';
 
 @Component({
   selector: 'app-catalog',
-  imports: [RouterLink, RouterLinkActive, TitleCasePipe],
+  imports: [RouterLink, RouterLinkActive, TitleCasePipe, EquipmentDetailsComponent],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.css',
   host: {'[style.--compare-dock-height]': 'dockHeight() + "px"'},

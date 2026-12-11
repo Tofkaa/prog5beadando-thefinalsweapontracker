@@ -1,4 +1,4 @@
-import {Equipment} from '../../core/model/equipment.model';
+import {Equipment} from './equipment.model';
 
 type StatKey = keyof Pick<Equipment, 'bodyDamage' | 'magazineSize' | 'reloadSeconds' |
   'headshotDamage' | 'fireRateRpm' | 'falloffStartMeters' | 'falloffEndMeters' |
