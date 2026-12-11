@@ -51,6 +51,12 @@ A `.env.example` a Compose fejlesztői alapértékeit tartalmazza. Ha a helyi `.
 
 A leállításhoz zárd be a két fejlesztői szervert a termináljukban, és futtasd a projekt gyökeréből a `docker compose stop` parancsot.
 
+## Képek
+
+A katalógusképek az [Arenyze THE FINALS katalógusából](https://docs.arenyze.com/thefinals#items-of-a-section) érkeznek. A kezdőlapi grafikák az Embark hivatalos bejegyzéseiből származnak. [Prime Time](https://www.reachthefinals.com/patchnotes/12-00) · [Galaxy Masters](https://www.reachthefinals.com/patchnotes/11-00) · [3. évforduló](https://www.reachthefinals.com/patchnotes/12-70)
+
+A böngésző közvetlenül a források CDN-jéről tölti be a képeket. Internetkapcsolat nélkül a katalógus és a navigáció a képek nélkül is használható.
+
 ## Backend unit tesztek
 
 A JUnit és Mockito tesztek Java 25-tel futtathatók. Nem igényelnek futó adatbázist, Spring alkalmazást vagy Arenyze-kulcsot.
