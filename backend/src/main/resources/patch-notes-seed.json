@@ -1,0 +1,194 @@
+[
+  {
+    "version": "12.7.0",
+    "date": "2026-12-10",
+    "url": "https://www.reachthefinals.com/patchnotes/12-70",
+    "summary": "Anniversary update, balance changes and slower vault openings.",
+    "changes": [
+      {
+        "type": "WEAPON",
+        "item": "93R",
+        "direction": "BUFF",
+        "summary": "Damage 24 → 25."
+      },
+      {
+        "type": "WEAPON",
+        "item": "CB-01 Repeater",
+        "direction": "BUFF",
+        "summary": "Damage 85 → 88, with faster ADS zoom."
+      },
+      {
+        "type": "WEAPON",
+        "item": "CB-01 Repeater",
+        "direction": "NERF",
+        "summary": "Fire rate 82 → 66 RPM."
+      },
+      {
+        "type": "WEAPON",
+        "item": "Chimera-XB",
+        "direction": "NERF",
+        "summary": "Damage 48 → 47 and fire rate 280 → 260 RPM."
+      },
+      {
+        "type": "WEAPON",
+        "item": "Flamethrower",
+        "direction": "BUFF",
+        "summary": "Impact damage 26 → 30 and heat per tick 25 → 60."
+      },
+      {
+        "type": "SPECIALIZATION",
+        "item": "Shockwave",
+        "direction": "BUFF",
+        "summary": "A charged shot now applies a 2-second Glitch effect."
+      }
+    ]
+  },
+  {
+    "version": "12.6.0",
+    "date": "2026-12-03",
+    "url": "https://www.reachthefinals.com/patchnotes/12-60",
+    "summary": "Anniversary bundle returns with skins for Sledgehammer, XP-54 and FAMAS.",
+    "changes": []
+  },
+  {
+    "version": "12.5.0",
+    "date": "2026-11-26",
+    "url": "https://www.reachthefinals.com/patchnotes/12-50",
+    "summary": "Grand Major 2026 preview and Twitch Drops.",
+    "changes": []
+  },
+  {
+    "version": "12.4.0",
+    "date": "2026-11-19",
+    "url": "https://www.reachthefinals.com/patchnotes/12-40",
+    "summary": "Store refresh ahead of the Grand Major.",
+    "changes": []
+  },
+  {
+    "version": "12.3.0",
+    "date": "2026-11-12",
+    "url": "https://www.reachthefinals.com/patchnotes/12-30",
+    "summary": "Balance changes to shields, healing, heat and specializations.",
+    "changes": [
+      {
+        "type": "GADGET",
+        "item": "Dome Shield",
+        "direction": "NERF",
+        "summary": "Shield health 600 → 400. Proportional decay keeps its undamaged duration."
+      },
+      {
+        "type": "GADGET",
+        "item": "Healing Emitter",
+        "direction": "NERF",
+        "summary": "Maximum healing per second 20 → 15."
+      },
+      {
+        "type": "SPECIALIZATION",
+        "item": "Shockwave",
+        "direction": "NERF",
+        "summary": "Cooldown 12 → 15 s and Glitch duration 2 → 1 s."
+      },
+      {
+        "type": "WEAPON",
+        "item": "Flamethrower",
+        "direction": "NERF",
+        "summary": "Impact damage 30 → 26 and heat per tick 50 → 25."
+      }
+    ]
+  },
+  {
+    "version": "12.2.0",
+    "date": "2026-11-05",
+    "url": "https://www.reachthefinals.com/patchnotes/12-20",
+    "summary": "Changes to Medium rifles.",
+    "changes": [
+      {
+        "type": "WEAPON",
+        "item": "AKM",
+        "direction": "BUFF",
+        "summary": "Magazine size 34 → 36."
+      },
+      {
+        "type": "WEAPON",
+        "item": "Chimera-XB",
+        "direction": "BUFF",
+        "summary": "Damage 47 → 48 and fire rate 260 → 280 RPM."
+      },
+      {
+        "type": "WEAPON",
+        "item": "FCAR",
+        "direction": "BUFF",
+        "summary": "Damage 23 → 25."
+      },
+      {
+        "type": "WEAPON",
+        "item": "FCAR",
+        "direction": "NERF",
+        "summary": "Fire rate 530 → 500 RPM and magazine size 25 → 20."
+      }
+    ]
+  },
+  {
+    "version": "12.0.0",
+    "date": "2026-10-20",
+    "url": "https://www.reachthefinals.com/patchnotes/12-00",
+    "summary": "Season 12 launch and equipment balance changes.",
+    "changes": [
+      {
+        "type": "GADGET",
+        "item": "Explosive Mine",
+        "direction": "BUFF",
+        "summary": "Damage 120 → 145."
+      },
+      {
+        "type": "GADGET",
+        "item": "Flashbang",
+        "direction": "BUFF",
+        "summary": "Minimum flash duration 1.5 → 2 s and maximum 4.5 → 5 s."
+      },
+      {
+        "type": "GADGET",
+        "item": "Pyro Grenade",
+        "direction": "BUFF",
+        "summary": "Gains explosive impact damage alongside burning."
+      },
+      {
+        "type": "GADGET",
+        "item": "Pyro Mine",
+        "direction": "NERF",
+        "summary": "Explosive damage 55 → 45."
+      },
+      {
+        "type": "GADGET",
+        "item": "Smoke Grenade",
+        "direction": "BUFF",
+        "summary": "Larger smoke radius and duration 9 → 13 s."
+      },
+      {
+        "type": "WEAPON",
+        "item": "LH1",
+        "direction": "NERF",
+        "summary": "Damage 44 → 40 and falloff starts at 35 m instead of 50 m."
+      },
+      {
+        "type": "WEAPON",
+        "item": "SR-84",
+        "direction": "BUFF",
+        "summary": "Damage 118 → 122."
+      },
+      {
+        "type": "WEAPON",
+        "item": "XP-54",
+        "direction": "NERF",
+        "summary": "Magazine size 36 → 34."
+      }
+    ]
+  },
+  {
+    "version": "8.5.0",
+    "date": "2025-10-16",
+    "url": "https://www.reachthefinals.com/patchnotes/850",
+    "summary": "Rushdown temporarily boosts speed in World Tour after picking up an opponent’s drop.",
+    "changes": []
+  }
+]

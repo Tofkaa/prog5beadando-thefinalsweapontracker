@@ -9,6 +9,7 @@ import hu.mik.pte.prog5.finalstracker.repository.EquipmentRepository;
 import jakarta.persistence.EntityManager;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +23,7 @@ import static hu.mik.pte.prog5.finalstracker.model.ContestantClass.MEDIUM;
 import static java.math.BigDecimal.valueOf;
 
 @Component
+@Order(0)
 public class EquipmentSeed implements ApplicationRunner {
     private static final String DEMO_SOURCE = "Demo data";
     private static final Set<String> LEGACY_WEAPONS = Set.of("AKM", "FCAR");
