@@ -3,6 +3,7 @@ package hu.mik.pte.prog5.finalstracker.service;
 import hu.mik.pte.prog5.finalstracker.model.Account;
 import hu.mik.pte.prog5.finalstracker.model.AccountRole;
 import hu.mik.pte.prog5.finalstracker.repository.AccountRepository;
+import org.jspecify.annotations.NonNull;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.userdetails.User;
@@ -68,7 +69,7 @@ public class AccountService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) {
+    public UserDetails loadUserByUsername(@NonNull String username) {
         Account account = accountRepository.findByUsername(normalize(username))
                 .orElseThrow(() -> new UsernameNotFoundException("Account not found"));
         return User.withUsername(account.getUsername())
