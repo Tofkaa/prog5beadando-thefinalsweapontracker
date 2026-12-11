@@ -1,0 +1,51 @@
+.editor, .change {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  align-items: end;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  font-weight: 650;
+}
+
+textarea {
+  min-width: 0;
+  padding: .55rem .65rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  font: inherit;
+  resize: vertical;
+}
+
+.stat-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  align-items: end;
+  margin: .75rem 0;
+}
+
+.stat-edit small {
+  color: var(--muted);
+}
+
+.change > button {
+  margin: .75rem .4rem 0 0;
+}

@@ -1,0 +1,113 @@
+<a routerLink="/admin">← Manage catalog</a>
+<h1>Manage patch notes</h1>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (status()) { <p role="status">{{ status() }}</p> }
+
+@if (editor(); as draft) {
+  <h2>{{ draft.note ? 'Edit update ' + draft.note.version : 'Add patch' }}</h2>
+  <form [formGroup]="draft.form" (ngSubmit)="save(draft.form, draft.note)">
+    <fieldset [disabled]="saving()" class="editor">
+      <div class="fields">
+        <label>Version
+          <input formControlName="version" placeholder="12.7.0" maxlength="24" [readOnly]="!!draft.note" required>
+        </label>
+        <label>Release date <input type="date" formControlName="date" required></label>
+        <label class="wide">Official Embark link
+          <input type="url" formControlName="url" placeholder="https://www.reachthefinals.com/patchnotes/…" maxlength="500" required>
+        </label>
+        <label class="wide">Patch summary
+          <textarea formControlName="summary" rows="3" maxlength="4000" required></textarea>
+        </label>
+      </div>
+
+      <h3>Equipment changes</h3>
+      <p>Choose an item and mark it as a buff or nerf. Add stat edits to update the live catalog and record the old and new values in its history.</p>
+      @for (change of draft.form.controls.changes.controls; track change; let row = $index) {
+        <fieldset class="change">
+          <legend>Equipment change {{ row + 1 }}</legend>
+          <div class="fields">
+            @if (change.entry?.stats?.length) {
+              <p><strong>Equipment</strong> {{ change.entry?.item }}</p>
+            } @else {
+              <label>Equipment
+                <select [formControl]="change.controls.equipmentId" (change)="resetNewStats(change)"
+                        [required]="!change.entry || change.entry.equipmentId !== null">
+                  <option [ngValue]="null">
+                    {{ change.entry && change.entry.equipmentId === null ? change.entry.item + ' (not in catalog)' : 'Choose equipment' }}
+                  </option>
+                  @for (item of items(); track item.id) {
+                    <option [ngValue]="item.id">{{ item.name }} · {{ item.type | titlecase }}{{ item.archived ? ' · Archived' : '' }}</option>
+                  }
+                </select>
+              </label>
+            }
+            <label>Change type
+              <select [formControl]="change.controls.direction">
+                <option value="BUFF">Buff</option>
+                <option value="NERF">Nerf</option>
+              </select>
+            </label>
+            <label class="wide">Change summary
+              <textarea [formControl]="change.controls.summary" rows="2" maxlength="2000" required></textarea>
+            </label>
+          </div>
+
+          @if (chosenItem(change); as item) {
+            @for (stat of change.controls.stats.controls; track stat; let idx = $index) {
+              <div class="stat-edit">
+                @if (stat.recorded) {
+                  <p><strong>{{ statLabel(stat.controls.field.value) }}</strong>
+                    · originally {{ stat.recorded.before ?? '—' }} → {{ stat.recorded.after ?? '—' }}</p>
+                } @else {
+                  <label>Stat
+                    <select #statField [formControl]="stat.controls.field" (change)="resetStatValue(stat, item, statField.value)">
+                      @for (field of availableFields(change, item, stat); track field.key) {
+                        <option [value]="field.key">{{ field.label }} {{ field.unit }}</option>
+                      }
+                    </select>
+                  </label>
+                }
+                <label>New value
+                  <input type="number" min="0" step="any" [formControl]="stat.controls.value" [readOnly]="item.archived">
+                </label>
+                <small>Current catalog value {{ item[stat.controls.field.value] ?? '—' }}</small>
+                @if (!stat.recorded) {
+                  <button type="button" class="secondary" (click)="change.controls.stats.removeAt(idx)">Remove stat edit</button>
+                }
+              </div>
+            }
+            @if (!item.archived && availableFields(change, item).length) {
+              <button type="button" class="secondary" (click)="addStat(change, item)">Add stat edit</button>
+            }
+          }
+          @if (!change.entry?.stats?.length) {
+            <button type="button" class="secondary" (click)="draft.form.controls.changes.removeAt(row)">Remove item change</button>
+          }
+        </fieldset>
+      }
+      <div class="form-actions">
+        <button type="button" class="secondary" (click)="addChange(draft.form)">Add item change</button>
+        <button type="submit" [disabled]="draft.form.invalid">Save patch</button>
+        <button type="button" class="secondary" (click)="editor.set(null)">Cancel</button>
+      </div>
+    </fieldset>
+  </form>
+} @else if (loading()) {
+  <p role="status">Loading patch notes…</p>
+} @else if (patches(); as notes) {
+  <button type="button" (click)="begin()">Add patch</button>
+  <ul class="saved-list">
+    @for (note of notes; track note.version) {
+      <li class="saved-entry">
+        <div>
+          <strong>Update {{ note.version }}</strong> · <time [attr.datetime]="note.date">{{ note.date }}</time>
+          <p>{{ note.summary }}</p>
+          <a [href]="note.url">Official Embark notes</a>
+        </div>
+        <button type="button" class="secondary" (click)="begin(note)">Edit {{ note.version }}</button>
+      </li>
+    } @empty {
+      <li>No patches have been added.</li>
+    }
+  </ul>
+}

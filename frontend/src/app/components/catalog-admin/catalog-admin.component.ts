@@ -1,6 +1,7 @@
 import {TitleCasePipe} from '@angular/common';
 import {HttpErrorResponse} from '@angular/common/http';
 import {Component, computed, OnInit, signal} from '@angular/core';
+import {RouterLink} from '@angular/router';
 import {finalize, switchMap, tap} from 'rxjs';
 import {ContestantClass, Equipment} from '../../core/model/equipment.model';
 import {ArenyzeChange, ArenyzePreview, CatalogAdminService, EquipmentRequest, StatKey} from '../../core/services/catalog-admin.service';
@@ -33,7 +34,7 @@ const gadgetFields: StatField[] = [
 
 @Component({
   selector: 'app-catalog-admin',
-  imports: [TitleCasePipe],
+  imports: [TitleCasePipe, RouterLink],
   templateUrl: './catalog-admin.component.html',
   styleUrl: './catalog-admin.component.css',
 })

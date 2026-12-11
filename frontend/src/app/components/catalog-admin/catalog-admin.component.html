@@ -49,6 +49,7 @@
     </form>
   } @else {
     <div class="form-actions">
+      <a routerLink="/admin/patch-notes">Manage patch notes</a>
       <button type="button" [disabled]="busy()" (click)="begin()">Add equipment</button>
       <button type="button" class="secondary" [disabled]="busy()" (click)="previewArenyze()">Preview Arenyze import</button>
     </div>

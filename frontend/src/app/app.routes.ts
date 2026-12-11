@@ -20,4 +20,6 @@ export const routes: Routes = [
   {path: 'register', component: AccountComponent, data: {registering: true}},
   {path: 'saved', component: SavedComparisonsComponent},
   {path: 'admin', component: CatalogAdminComponent},
+  {path: 'admin/patch-notes', title: 'Manage patch notes | THE FINALS Weapon Tracker',
+    loadComponent: () => import('./components/patch-admin/patch-admin.component').then(module => module.PatchAdminComponent)},
 ];
