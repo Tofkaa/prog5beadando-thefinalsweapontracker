@@ -9,10 +9,11 @@ import {EquipmentService} from '../../core/services/equipment.service';
 import {PatchNotesService} from '../../core/services/patch-notes.service';
 import {ViewModeService} from '../../core/services/view-mode.service';
 import {EquipmentDetailsComponent} from './equipment-details.component';
+import {EquipmentImageComponent} from './equipment-image.component';
 
 @Component({
   selector: 'app-catalog',
-  imports: [RouterLink, RouterLinkActive, TitleCasePipe, EquipmentDetailsComponent],
+  imports: [RouterLink, RouterLinkActive, TitleCasePipe, EquipmentDetailsComponent, EquipmentImageComponent],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.css',
   host: {'[style.--compare-dock-height]': 'dockHeight() + "px"'},

@@ -9,6 +9,7 @@ import {EquipmentService} from '../../core/services/equipment.service';
 import {ViewModeService} from '../../core/services/view-mode.service';
 import {SavedComparisonService} from '../../core/services/saved-comparison.service';
 import {DamageFalloffComponent} from './damage-falloff.component';
+import {EquipmentImageComponent} from '../catalog/equipment-image.component';
 import {gadgetStats, weaponStats} from '../../core/model/equipment-stats';
 import {SaveComparisonComponent} from './save-comparison.component';
 
@@ -25,7 +26,7 @@ const catalogByType = {
 
 @Component({
   selector: 'app-comparison',
-  imports: [RouterLink, TitleCasePipe, DamageFalloffComponent, SaveComparisonComponent],
+  imports: [RouterLink, TitleCasePipe, DamageFalloffComponent, SaveComparisonComponent, EquipmentImageComponent],
   templateUrl: './comparison.component.html',
   styleUrl: './comparison.component.css',
 })

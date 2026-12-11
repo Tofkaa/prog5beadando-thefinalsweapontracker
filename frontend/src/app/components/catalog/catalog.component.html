@@ -44,6 +44,7 @@
                          (change)="toggleSelection(item)">
                   <span>{{ item.name }}</span>
                 </label>
+                <app-equipment-image [item]="item"/>
                 @if (viewMode.mode() === 'hardcore') {
                   <div class="item-details">
                     <p class="item-meta">{{ item.contestantClasses.join(', ') | titlecase }} · {{ item.source }}</p>
