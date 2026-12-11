@@ -41,7 +41,7 @@ Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** 
 - **Casual** nézetben a katalógus kaszt szerint csoportosít. Az összehasonlító sávokhoz mindkét felszerelésnél szükség van az adott értékre. Ha nincs közös adat, a felület ezt jelzi.
 - **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek sebzés–távolság grafikonján a **Body damage** és a **Headshot damage** között válthatsz. A görbe lineáris becslés. A fejlövés alapértékére ugyanazt a falloff-tartományt és minimumszorzót alkalmazza, mint a testsebzésre. Az egérmutató jelzi a távolságot és a becsült értékeket. Az alsó csúszkával vagy Ctrl + görgetéssel nagyíthatsz, a **Reset zoom** visszaállítja a teljes tartományt.
 
-Az induló katalógus hat fegyvert, hat gadgetet és négy specializációt tartalmaz demonstrációs értékekkel. Az összehasonlítás **Source** sorában látható, hogy az adott tétel milyen forrásból származik.
+Üres adatbázis esetén az alkalmazás az Arenyze-katalógus csomagolt pillanatképét tölti be. Ez 38 fegyvert, 39 gadgetet és 12 specializációt tartalmaz és API-kulcs nélkül elérhető. Az összehasonlítás **Source** sorában látható az adatok forrása. Egy későbbi indítás megőrzi a meglévő katalógust és az admin módosításait.
 
 A katalógus végpontjai a `GET /api/weapons`, a `GET /api/gadgets` és a `GET /api/specializations`. Mindhárom támogatja a `q` és a `contestantClass` paramétert, például `/api/weapons?q=akm&contestantClass=MEDIUM`. Két azonosítóval a `GET /api/comparisons` végpont adja az összehasonlítást. Az Angular fejlesztői proxy továbbítja a kéréseket a backendnek.
 

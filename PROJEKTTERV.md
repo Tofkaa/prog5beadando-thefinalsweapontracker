@@ -10,7 +10,7 @@ A játékos kiválaszt két fegyvert, két gadgetet vagy két specializációt, 
 | Felhasználó (`USER`) | Regisztrálás és belépés után névvel elmenthet egy párost. A saját mentéseit listázhatja, megnyithatja, átnevezheti és törölheti. |
 | Adminisztrátor (`ADMIN`) | Felvesz és szerkeszt katalóguselemeket, megadja az adatok forrását és a játékverziót. A kivezetett elemeket archiválja. |
 
-Az induló katalógus hat fegyvert, hat gadgetet és négy specializációt tartalmaz. A kezdőoldalon a fegyverkatalógus, a közös **Gadgets & Specializations** belépő és a Patch Notes érhető el. A katalógusokban név szerint lehet keresni, kasztra lehet szűrni és két azonos típusú elemet lehet kijelölni. A **More info** rész a felszerelés elérhető statisztikáit és a rögzített buffokat, nerfeket mutatja. A Patch Notes oldalon felszerelésre és változástípusra lehet szűrni a feldolgozott Embark-jegyzeteket.
+Az induló katalógus 38 fegyvert, 39 gadgetet és 12 specializációt tartalmaz. A kezdőoldalon a fegyverkatalógus, a közös **Gadgets & Specializations** belépő és a Patch Notes érhető el. A katalógusokban név szerint lehet keresni, kasztra lehet szűrni és két azonos típusú elemet lehet kijelölni. A **More info** rész a felszerelés elérhető statisztikáit és a rögzített buffokat, nerfeket mutatja. A Patch Notes oldalon felszerelésre és változástípusra lehet szűrni a feldolgozott Embark-jegyzeteket.
 
 - **Casual** az alapnézet. A lista kaszt szerint csoportosít, az összehasonlító nézet a főbb eltéréseket szöveges jelzésekkel és sávokkal mutatja a gyors választáshoz.
 - **Hardcore** felszereléskategóriák szerint rendezi a listát. A pontos értékek megjelennek a katalógusban és az összehasonlításban. Ha az adatok rendelkezésre állnak, egy grafikon is szemlélteti, hogyan változik a fegyver sebzése a játékbeli távolsággal.
@@ -53,7 +53,7 @@ A nézetváltás megtartja a kijelölt párost. A böngésző megjegyzi a válas
 | 10. Tételrészletek és egyensúlyváltozások | A **More info** hozzáférést ad a tétel adataihoz és a válogatott Embark-jegyzetekhez. | A kártyán látható az utolsó rögzített buff és nerf verziója és dátuma. A Patch Notes tételnévre és változástípusra szűrhető. |
 | 11. Patch Notes szerkesztő | Az adminisztrátor hivatalos Embark-linkkel és saját összefoglalóval kezelheti a patcheket. | Az admin egy patchből frissítheti a társított katalógustétel statisztikáit. A korábbi és az új érték együtt látható a patchben és a tétel előzményeiben. |
 
-Az első négy lépés adja a funkcionális beadandót. A kezdőadatokat csak hiányzó rekordokhoz töltjük be, így egy újraindítás megőrzi a felhasználók mentéseit és a szerkesztett katalógust.
+Az első négy lépés adja a funkcionális beadandót. Az induló katalógus üres adatbázisba töltődik be, így az újraindítás megőrzi a felhasználók mentéseit és a szerkesztett katalógust.
 
 ## További prototípusfunkciók
 

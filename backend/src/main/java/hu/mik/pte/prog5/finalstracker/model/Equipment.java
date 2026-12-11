@@ -89,11 +89,6 @@ public class Equipment {
                 patchVersion);
     }
 
-    public void updateWeaponDetails(String category, WeaponStats stats) {
-        this.category = category;
-        this.weaponStats = stats;
-    }
-
     public void updateVerifiedStats(WeaponStats weaponStats, GadgetStats gadgetStats, String source, String patchVersion) {
         this.weaponStats = weaponStats;
         this.gadgetStats = gadgetStats;
