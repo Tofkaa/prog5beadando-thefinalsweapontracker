@@ -39,7 +39,7 @@ npm start
 Nyisd meg a [kezdőoldalt](http://localhost:4205/), majd válaszd a **Weapons** vagy a **Gadgets & Specializations** menüpontot. Utóbbiban külön lapon találod a gadgeteket és a specializációkat. Keress név szerint vagy szűrj kasztra. Jelölj ki két különböző elemet ugyanabból a katalógusból, és kattints a **Compare** gombra.
 
 - **Casual** nézetben a katalógus kaszt szerint csoportosít. Az összehasonlító sávokhoz mindkét felszerelésnél szükség van az adott értékre. Ha nincs közös adat, a felület ezt jelzi.
-- **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek sebzés–távolság grafikonján az egérmutató jelzi a távolságot és az egyes fegyverek becsült testsebzését. Az alsó csúszkával vagy Ctrl + görgetéssel nagyíthatsz és kicsinyíthetsz. A **Reset zoom** visszaállítja a teljes távolságtartományt.
+- **Hardcore** nézetben a katalógus kategória szerint csoportosít és pontos értékeket mutat. A fegyverek sebzés–távolság grafikonján a **Body damage** és a **Headshot damage** között válthatsz. A görbe lineáris becslés. A fejlövés alapértékére ugyanazt a falloff-tartományt és minimumszorzót alkalmazza, mint a testsebzésre. Az egérmutató jelzi a távolságot és a becsült értékeket. Az alsó csúszkával vagy Ctrl + görgetéssel nagyíthatsz, a **Reset zoom** visszaállítja a teljes tartományt.
 
 Az induló katalógus hat fegyvert, hat gadgetet és négy specializációt tartalmaz demonstrációs értékekkel. Az összehasonlítás **Source** sorában látható, hogy az adott tétel milyen forrásból származik.
 
@@ -74,6 +74,8 @@ Az első adminfiók létrehozásához add meg a `FINALS_ADMIN_USERNAME` és a `F
 
 Az adminfiókkal belépve a **Manage catalog** oldalon felvehetsz, szerkeszthetsz és archiválhatsz fegyvereket, gadgeteket és specializációkat. Katalóguselem mentésekor meg kell adni az adatforrást és a játékverziót is. Az archivált elem eltűnik a nyilvános listából, a korábban elmentett pároknál pedig továbbra is megjelenik az **Archived** jelöléssel.
 
+Az adminlistában névre kereshetsz, a találatokat felszereléstípus, kaszt és archiválási állapot szerint szűrheted.
+
 ## Arenyze-import
 
 1. Az [Arenyze Workbenchben](https://workbench.arenyze.com/#/live/keys) létrehozott API-kulcsot add meg `ARENYZE_API_KEY` néven a projekt gyökerében lévő, Git által ignorált `.env` fájlban. Helyi fejlesztésnél a Spring Boot futtatási konfigurációjában állítsd be.
@@ -86,7 +88,7 @@ A gadgeteknél az **Ammo**, a **Charges**, a **Damage** és a **Health** külön
 
 ## Patch Notes
 
-A **Patch Notes** oldalon felszerelésnév, verzió vagy dátum szerint lehet keresni, és külön szűrhetők a buffok és a nerfek. A válogatott bejegyzések a teljes hivatalos Embark-jegyzetre mutatnak.
+A **Patch Notes** oldalon felszerelésnév, verzió vagy dátum szerint lehet keresni, és külön szűrhetők a buffok és a nerfek. A bejegyzések kézzel összeállított kivonatok, amelyeket a [frontend forrásfájlja](frontend/src/app/core/model/patch-notes.ts) tárol. Minden kivonat a teljes hivatalos Embark-jegyzetre mutat. Új patch felvételéhez ezt a fájlt kell bővíteni és az Angular-képet újraépíteni.
 
 A katalóguskártyák **More info** része mutatja az elérhető statisztikákat, azok forrását, valamint az utolsó rögzített buff és nerf verzióját és dátumát. A **View patch history** az adott felszerelésre szűrt listát nyitja meg. A változáslista a feldolgozott patcheket fedi le. A katalógusstatisztikákat továbbra is az adminisztráció és az Arenyze-import kezeli.
 
