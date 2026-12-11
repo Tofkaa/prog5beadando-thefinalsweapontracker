@@ -23,7 +23,7 @@ import {RouterLink} from '@angular/router';
 export class HomeComponent {
   protected readonly cards = [
     {route: '/weapons', label: 'Weapons',
-      art: 'https://images.squarespace-cdn.com/content/v1/62d66fa29e72c560f8efc020/793c0a4e-7ae5-4d70-961d-baba2671557b/Banner.png?format=750w'},
+      art: 'assets/home/prime-time.webp'},
     {route: '/gadgets', label: 'Gadgets & Specializations',
       art: 'https://images.squarespace-cdn.com/content/v1/62d66fa29e72c560f8efc020/970c03e2-ddbe-424a-b586-f57b6f4c9512/S11_BANNER.jpg?format=750w'},
     {route: '/patch-notes', label: 'Patch Notes',

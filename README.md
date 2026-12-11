@@ -55,7 +55,7 @@ A leállításhoz zárd be a két fejlesztői szervert a termináljukban, és fu
 
 A katalógusképek az [Arenyze THE FINALS katalógusából](https://docs.arenyze.com/thefinals#items-of-a-section) érkeznek. A kezdőlapi grafikák az Embark hivatalos bejegyzéseiből származnak. [Prime Time](https://www.reachthefinals.com/patchnotes/12-00) · [Galaxy Masters](https://www.reachthefinals.com/patchnotes/11-00) · [3. évforduló](https://www.reachthefinals.com/patchnotes/12-70)
 
-A böngésző közvetlenül a források CDN-jéről tölti be a képeket. Internetkapcsolat nélkül a katalógus és a navigáció a képek nélkül is használható.
+A Weapons kezdőlapi háttér az alkalmazással együtt érkezik. A többi kezdőlapi háttér és a felszerelésképek a források CDN-jéről töltődnek be. A katalógus és a navigáció internetkapcsolat nélkül is használható.
 
 ## Backend unit tesztek
 
