@@ -16,10 +16,14 @@ import {Equipment} from '../../core/model/equipment.model';
     :host { display: block; }
     img {
       display: block;
-      width: 100%;
-      height: clamp(3.2rem, 11vw, 6rem);
+      width: calc(100% - 1rem);
+      height: clamp(3.5rem, 11vw, 6.5rem);
+      margin: .25rem .5rem .65rem;
       object-fit: contain;
-      padding: .3rem .6rem;
+      padding: .4rem .6rem;
+      border: 1px solid #96939c;
+      border-radius: var(--radius);
+      background: radial-gradient(ellipse at 50% 40%, #dcd9dd, #adaab2);
     }
   `,
 })
