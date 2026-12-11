@@ -75,7 +75,9 @@ A gadgeteknél az **Ammo**, a **Charges**, a **Damage** és a **Health** külön
 
 ## Patch Notes
 
-A kezdőlapon és a fejlécben elérhető **Patch Notes** oldalon verzió, dátum és összefoglaló alapján lehet keresni. A válogatott bejegyzéseket az alkalmazás helyben tárolja. Mindegyik a teljes hivatalos Embark-bejegyzésre mutat.
+A **Patch Notes** oldalon felszerelésnév, verzió vagy dátum szerint lehet keresni, és külön szűrhetők a buffok és a nerfek. A válogatott bejegyzések a teljes hivatalos Embark-jegyzetre mutatnak.
+
+A katalóguskártyák **More info** része mutatja az elérhető statisztikákat, azok forrását, valamint az utolsó rögzített buff és nerf verzióját és dátumát. A **View patch history** az adott felszerelésre szűrt listát nyitja meg. A változáslista a feldolgozott patcheket fedi le. A katalógusstatisztikákat továbbra is az adminisztráció és az Arenyze-import kezeli.
 
 ## Bemutató
 

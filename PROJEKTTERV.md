@@ -10,7 +10,7 @@ A játékos kiválaszt két fegyvert, két gadgetet vagy két specializációt, 
 | Felhasználó (`USER`) | Regisztrálás és belépés után névvel elmenthet egy párost. A saját mentéseit listázhatja, megnyithatja, átnevezheti és törölheti. |
 | Adminisztrátor (`ADMIN`) | Felvesz és szerkeszt katalóguselemeket, megadja az adatok forrását és a játékverziót. A kivezetett elemeket archiválja. |
 
-Az induló katalógus hat fegyvert, hat gadgetet és négy specializációt tartalmaz. A kezdőoldalon a fegyverkatalógus, a közös **Gadgets & Specializations** belépő és a Patch Notes érhető el. A katalógusokban név szerint lehet keresni, kasztra lehet szűrni és két azonos típusú elemet lehet kijelölni. A Patch Notes oldalon válogatott frissítés-összefoglalók és az eredeti Embark-bejegyzések hivatkozásai találhatók.
+Az induló katalógus hat fegyvert, hat gadgetet és négy specializációt tartalmaz. A kezdőoldalon a fegyverkatalógus, a közös **Gadgets & Specializations** belépő és a Patch Notes érhető el. A katalógusokban név szerint lehet keresni, kasztra lehet szűrni és két azonos típusú elemet lehet kijelölni. A **More info** rész a felszerelés elérhető statisztikáit és a rögzített buffokat, nerfeket mutatja. A Patch Notes oldalon felszerelésre és változástípusra lehet szűrni a feldolgozott Embark-jegyzeteket.
 
 - **Casual** az alapnézet. A lista kaszt szerint csoportosít, az összehasonlító nézet a főbb eltéréseket szöveges jelzésekkel és sávokkal mutatja a gyors választáshoz.
 - **Hardcore** felszereléskategóriák szerint rendezi a listát. A pontos értékek megjelennek a katalógusban és az összehasonlításban. Ha az adatok rendelkezésre állnak, egy grafikon is szemlélteti, hogyan változik a fegyver sebzése a játékbeli távolsággal.
@@ -50,14 +50,13 @@ A nézetváltás megtartja a kijelölt párost. A böngésző megjegyzi a válas
 | 7. Arenyze-adatimport | API-kulccsal letölthető a fegyver- és gadgetkatalógus. | Az admin az előnézetben átnézi és jóváhagyja a változásokat. A mentett párok a frissített tételeket ugyanazon azonosítóval érik el. |
 | 8. Patch Notes és katalógushasználat | Kereshető frissítéskártyák és rögzített kijelölősáv. | A verziók és a változások kereshetők. A kijelölt elemek és a Compare gomb mobilon és asztali nézetben is elérhető görgetés közben. |
 | 9. Specializációk | Önálló katalóguslap a gadgetek mellett, összehasonlítás, mentés és Arenyze-import. | A specializációk kereshetők és kasztra szűrhetők. Két specializáció összehasonlítható és elmenthető, az import előnézetet és jóváhagyást használ. |
+| 10. Tételrészletek és egyensúlyváltozások | A **More info** hozzáférést ad a tétel adataihoz és a válogatott Embark-jegyzetekhez. | A kártyán látható az utolsó rögzített buff és nerf verziója és dátuma. A Patch Notes tételnévre és változástípusra szűrhető. |
 
 Az első négy lépés adja a funkcionális beadandót. A kezdőadatokat csak hiányzó rekordokhoz töltjük be, így egy újraindítás megőrzi a felhasználók mentéseit és a szerkesztett katalógust.
 
 ## További prototípusfunkciók
 
-- **Tételrészletek** a prototípus **More info** hivatkozása alapján, forrással és az adott felszereléshez elérhető részletes statisztikákkal.
 - **Közös kereső** a kezdőoldalon. A katalógusok és a Patch Notes jelenleg saját keresőt használnak.
-- **Settings** a prototípus nyelvi és értesítési beállításaival. A Casual és Hardcore választás a fejlécből már elérhető.
 
 ## Opcionális külső adatfrissítés
 
