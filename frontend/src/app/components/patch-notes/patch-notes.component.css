@@ -6,12 +6,12 @@
   padding: clamp(1rem, 3vw, 2rem);
   border-bottom: .25rem solid var(--red);
   border-radius: var(--radius);
-  color: var(--surface);
+  color: var(--ink);
   background: var(--dark);
 }
 
 .patch-header a {
-  color: var(--surface);
+  color: var(--ink);
 }
 
 .patch-header :focus-visible {

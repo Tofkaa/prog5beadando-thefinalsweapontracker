@@ -25,7 +25,7 @@
 
 .utility-catalogs a.current {
   border-color: var(--red);
-  color: var(--red-hover);
+  color: var(--red-link);
   background: var(--red-tint);
   font-weight: 650;
 }
@@ -93,7 +93,7 @@
   width: 100%;
   min-height: 2.75rem;
   padding: .35rem .65rem;
-  color: var(--red-hover);
+  color: var(--red-link);
   background: var(--red-tint);
   text-align: start;
 }

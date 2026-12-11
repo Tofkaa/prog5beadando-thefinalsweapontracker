@@ -15,7 +15,7 @@
 }
 
 .comparison-table thead {
-  color: var(--surface);
+  color: var(--ink);
   background: var(--dark);
 }
 
@@ -42,7 +42,7 @@
 }
 
 .comparison-table tbody tr:nth-child(even) {
-  background: #f7f6f5;
+  background: var(--soft-surface);
 }
 
 .comparison-table tbody td {

@@ -51,7 +51,7 @@ import {ItemPatchChange, patchStatLabel} from '../../core/model/patch-notes';
   `,
   styles: `
     :host { display: block; padding: 0 .85rem .75rem; }
-    summary { width: fit-content; color: var(--red-hover); cursor: pointer; }
+    summary { width: fit-content; color: var(--red-link); cursor: pointer; }
     dl { margin: .65rem 0; }
     dl div { display: flex; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--border); padding-block: .2rem; }
     dd { margin: 0; text-align: end; overflow-wrap: anywhere; min-width: 0; }

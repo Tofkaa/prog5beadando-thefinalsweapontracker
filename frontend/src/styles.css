@@ -1,17 +1,19 @@
 :root {
-  --page: #f1f0ee;
-  --surface: #fff;
-  --soft-surface: #e8e7e5;
-  --ink: #1d1c1c;
-  --muted: #555252;
-  --dark: #171717;
-  --dark-surface: #2a2929;
-  --dark-border: #494747;
-  --border: #d3d0ce;
-  --control-border: #777373;
-  --red: #b40d2d;
-  --red-hover: #960923;
-  --red-tint: #fff1f4;
+  color-scheme: dark;
+  --page: #151417;
+  --surface: #211f24;
+  --soft-surface: #2d2930;
+  --ink: #f5f2f4;
+  --muted: #bbb3be;
+  --dark: #100f12;
+  --dark-surface: #252228;
+  --dark-border: #48424c;
+  --border: #423c47;
+  --control-border: #79717e;
+  --red: #c3163e;
+  --red-hover: #af1235;
+  --red-link: #ff8aa3;
+  --red-tint: #391b28;
   --yellow: #ffda36;
   --radius: .4rem;
   --page-width: 70rem;
@@ -31,12 +33,12 @@ body {
 }
 
 a {
-  color: var(--red-hover);
+  color: var(--red-link);
   text-underline-offset: .17em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--red-hover);
+  outline: 2px solid var(--yellow);
   outline-offset: 3px;
 }
 
@@ -60,7 +62,7 @@ app-root > header {
 }
 
 .app-header a {
-  color: var(--surface);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -131,7 +133,7 @@ app-root > header {
   padding: clamp(1.35rem, 5vw, 3rem);
   border-left: .4rem solid var(--red);
   border-radius: var(--radius);
-  color: var(--surface);
+  color: var(--ink);
   background: var(--dark);
 }
 
@@ -214,7 +216,8 @@ h1 {
 }
 
 input:not([type="checkbox"]),
-select {
+select,
+textarea {
   width: 100%;
   min-width: 0;
   padding: .55rem .65rem;
@@ -335,7 +338,7 @@ button,
   border: 0;
   border-radius: var(--radius);
   background: var(--red);
-  color: var(--surface);
+  color: var(--ink);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
@@ -364,7 +367,7 @@ button:disabled {
 .account-nav {
   justify-content: flex-end;
   min-width: 0;
-  color: var(--surface);
+  color: var(--ink);
 }
 
 .account-nav span {
@@ -464,7 +467,7 @@ button.secondary:not(:disabled):hover {
 p[role="alert"] {
   padding: .65rem .8rem;
   border-left: .25rem solid var(--red);
-  color: var(--red-hover);
+  color: var(--red-link);
   background: var(--red-tint);
   overflow-wrap: anywhere;
 }
