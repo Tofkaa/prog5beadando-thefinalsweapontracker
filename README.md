@@ -88,9 +88,13 @@ A gadgeteknél az **Ammo**, a **Charges**, a **Damage** és a **Health** külön
 
 ## Patch Notes
 
-A **Patch Notes** oldalon felszerelésnév, verzió vagy dátum szerint lehet keresni, és külön szűrhetők a buffok és a nerfek. A bejegyzések kézzel összeállított kivonatok, amelyeket a [frontend forrásfájlja](frontend/src/app/core/model/patch-notes.ts) tárol. Minden kivonat a teljes hivatalos Embark-jegyzetre mutat. Új patch felvételéhez ezt a fájlt kell bővíteni és az Angular-képet újraépíteni.
+A **Patch Notes** oldalon felszerelésnév, verzió vagy dátum szerint lehet keresni, és külön szűrhetők a buffok és a nerfek. A bejegyzéseket a backend PostgreSQL-ben tárolja. Az első indításkor a korábbi válogatás is bekerül az adatbázisba.
 
-A katalóguskártyák **More info** része mutatja az elérhető statisztikákat, azok forrását, valamint az utolsó rögzített buff és nerf verzióját és dátumát. A **View patch history** az adott felszerelésre szűrt listát nyitja meg. A változáslista a feldolgozott patcheket fedi le. A katalógusstatisztikákat továbbra is az adminisztráció és az Arenyze-import kezeli.
+A katalóguskártyák **More info** része mutatja az elérhető statisztikákat, azok forrását, valamint az utolsó rögzített buff és nerf verzióját és dátumát. A **View patch history** az adott felszerelésre szűrt listát nyitja meg, a rögzített statisztikák régi és új értékeivel.
+
+Adminisztrátorként nyisd meg a **Manage catalog** oldalon a **Manage patch notes** szerkesztőt. Új patchhez adj meg verziót, dátumot, hivatalos Embark-linket és saját összefoglalót. Az **Add item change** résznél válassz felszerelést és buffot vagy nerfet. Az **Add stat edit** gombbal módosíthatod a katalógus egyes mezőit. A **Save patch** együtt menti a patch bejegyzését, az előzményeket és a katalógusértékeket.
+
+Régebbi patchhez szöveges előzmény is rögzíthető. Ha a katalógusértéket már egy újabb patchhez ellenőrizték, az értéket az újabb patch alatt lehet módosítani. A mentett statisztikai sor ugyanahhoz a tételhez marad kötve, az érték javításakor pedig megmarad az eredeti kiinduló érték.
 
 ## Bemutató
 

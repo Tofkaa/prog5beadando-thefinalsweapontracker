@@ -51,6 +51,7 @@ A nézetváltás megtartja a kijelölt párost. A böngésző megjegyzi a válas
 | 8. Patch Notes és katalógushasználat | Kereshető frissítéskártyák és rögzített kijelölősáv. | A verziók és a változások kereshetők. A kijelölt elemek és a Compare gomb mobilon és asztali nézetben is elérhető görgetés közben. |
 | 9. Specializációk | Önálló katalóguslap a gadgetek mellett, összehasonlítás, mentés és Arenyze-import. | A specializációk kereshetők és kasztra szűrhetők. Két specializáció összehasonlítható és elmenthető, az import előnézetet és jóváhagyást használ. |
 | 10. Tételrészletek és egyensúlyváltozások | A **More info** hozzáférést ad a tétel adataihoz és a válogatott Embark-jegyzetekhez. | A kártyán látható az utolsó rögzített buff és nerf verziója és dátuma. A Patch Notes tételnévre és változástípusra szűrhető. |
+| 11. Patch Notes szerkesztő | Az adminisztrátor hivatalos Embark-linkkel és saját összefoglalóval kezelheti a patcheket. | Az admin egy patchből frissítheti a társított katalógustétel statisztikáit. A korábbi és az új érték együtt látható a patchben és a tétel előzményeiben. |
 
 Az első négy lépés adja a funkcionális beadandót. A kezdőadatokat csak hiányzó rekordokhoz töltjük be, így egy újraindítás megőrzi a felhasználók mentéseit és a szerkesztett katalógust.
 
