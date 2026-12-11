@@ -1,6 +1,6 @@
 import {Equipment} from './equipment.model';
 
-type StatKey = keyof Pick<Equipment, 'bodyDamage' | 'magazineSize' | 'reloadSeconds' |
+export type StatKey = keyof Pick<Equipment, 'bodyDamage' | 'magazineSize' | 'reloadSeconds' |
   'headshotDamage' | 'fireRateRpm' | 'falloffStartMeters' | 'falloffEndMeters' |
   'minimumDamageMultiplier' | 'charges' | 'cooldownSeconds' | 'durationSeconds' |
   'gadgetAmmo' | 'gadgetDamage' | 'gadgetHealth'>;

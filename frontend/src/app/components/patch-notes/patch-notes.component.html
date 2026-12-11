@@ -8,8 +8,8 @@
     <label>Change type
       <select #typeFilter [value]="direction()" (change)="direction.set(typeFilter.value)">
         <option value="">All updates</option>
-        <option value="Buff">Buffs</option>
-        <option value="Nerf">Nerfs</option>
+        <option value="BUFF">Buffs</option>
+        <option value="NERF">Nerfs</option>
       </select>
     </label>
   </div>
@@ -17,8 +17,18 @@
 
 <a class="archive-link" href="https://www.reachthefinals.com/patchnotes">All official patch notes</a>
 <p>Selected updates and equipment changes from Embark’s notes.</p>
+@if (equipmentId()) {
+  <p>Equipment history @if (equipmentName(); as name) { <strong>{{ name }}</strong> } ·
+    <a routerLink="/patch-notes">Show all patches</a>
+  </p>
+}
 
-<div class="patch-list">
+@if (patches() === undefined) {
+  <p role="status">Loading patch notes…</p>
+} @else if (patches() === null) {
+  <p role="alert">Patch notes could not be loaded.</p>
+} @else {
+ <div class="patch-list">
   @for (note of notes(); track note.version) {
     <article>
       <time [attr.datetime]="note.date">{{ note.displayDate }}</time>
@@ -26,8 +36,16 @@
       <p>{{ note.summary }}</p>
       @if (note.changes.length) {
         <ul class="patch-changes">
-          @for (change of note.changes; track change.type + change.item + change.direction) {
-            <li><strong>{{ change.direction }} · {{ change.item }}</strong> {{ change.summary }}</li>
+          @for (change of note.changes; track change.id) {
+            <li><strong>{{ change.direction | titlecase }} · {{ change.item }}</strong> {{ change.summary }}
+              @if (change.stats.length) {
+                <ul>
+                  @for (stat of change.stats; track stat.field) {
+                    <li>{{ statLabel(stat.field) }} · {{ stat.before ?? '—' }} → {{ stat.after ?? '—' }}</li>
+                  }
+                </ul>
+              }
+            </li>
           }
         </ul>
       }
@@ -36,4 +54,5 @@
   } @empty {
     <p role="status">No patch notes match your search.</p>
   }
-</div>
+ </div>
+}

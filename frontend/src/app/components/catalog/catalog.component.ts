@@ -1,8 +1,12 @@
 import {TitleCasePipe} from '@angular/common';
-import {Component, computed, effect, ElementRef, OnInit, signal, viewChild} from '@angular/core';
+import {Component, computed, effect, ElementRef, inject, OnInit, signal, viewChild} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {ActivatedRoute, RouterLink, RouterLinkActive} from '@angular/router';
+import {catchError, map, of} from 'rxjs';
 import {Catalog, ContestantClass, Equipment} from '../../core/model/equipment.model';
+import {indexPatchHistory} from '../../core/model/patch-notes';
 import {EquipmentService} from '../../core/services/equipment.service';
+import {PatchNotesService} from '../../core/services/patch-notes.service';
 import {ViewModeService} from '../../core/services/view-mode.service';
 import {EquipmentDetailsComponent} from './equipment-details.component';
 
@@ -17,6 +21,9 @@ export class CatalogComponent implements OnInit {
   readonly catalog: Catalog;
   readonly classes: ContestantClass[] = ['LIGHT', 'MEDIUM', 'HEAVY'];
   readonly items = signal<Equipment[] | null>(null);
+  protected readonly patchHistory = toSignal(inject(PatchNotesService).list().pipe(
+    map(indexPatchHistory), catchError(() => of(null)),
+  ));
   readonly error = signal('');
   readonly search = signal('');
   readonly classFilter = signal('');

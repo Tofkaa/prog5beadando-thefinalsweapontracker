@@ -63,7 +63,8 @@
                     </dl>
                   </div>
                 }
-                <app-equipment-details [item]="item"/>
+                <app-equipment-details [item]="item"
+                    [history]="patchHistory() === null ? null : patchHistory()?.get(item.id) ?? []"/>
               </li>
             }
           </ul>

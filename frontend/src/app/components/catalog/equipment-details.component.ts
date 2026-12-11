@@ -3,7 +3,7 @@ import {Component, computed, input, signal} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {Equipment} from '../../core/model/equipment.model';
 import {gadgetStats, weaponStats} from '../../core/model/equipment-stats';
-import {itemPatchHistory} from '../../core/model/patch-notes';
+import {ItemPatchChange, patchStatLabel} from '../../core/model/patch-notes';
 
 @Component({
   selector: 'app-equipment-details',
@@ -24,16 +24,27 @@ import {itemPatchHistory} from '../../core/model/patch-notes';
           <div><dt>Verified stats patch</dt><dd>{{ item().patchVersion ?? 'Unknown' }}</dd></div>
         </dl>
         <p><strong>Latest recorded balance changes</strong></p>
-        @for (entry of latest(); track entry.label) {
-          @if (entry.change; as change) {
-            <p><strong>{{ entry.label }}</strong> · <a [href]="change.url">{{ change.version }}</a>
-              <time [attr.datetime]="change.date">{{ change.displayDate }}</time><br>{{ change.summary }}</p>
-          } @else {
-            <p>{{ entry.label }} · No entry in the indexed notes.</p>
+        @if (history() === null) {
+          <p>Patch history could not be loaded.</p>
+        } @else {
+          @for (entry of latest(); track entry.label) {
+            @if (entry.change; as change) {
+              <p><strong>{{ entry.label }}</strong> · <a [href]="change.url">{{ change.version }}</a>
+                <time [attr.datetime]="change.date">{{ change.date.replaceAll('-', '.') }}</time><br>{{ change.summary }}</p>
+              @if (change.stats.length) {
+                <ul>
+                  @for (stat of change.stats; track stat.field) {
+                    <li>{{ statLabel(stat.field) }} · {{ stat.before ?? '—' }} → {{ stat.after ?? '—' }}</li>
+                  }
+                </ul>
+              }
+            } @else {
+              <p>{{ entry.label }} · No entry in the indexed notes.</p>
+            }
           }
         }
-        @if (history().length) {
-          <a routerLink="/patch-notes" [queryParams]="{q: item().name}">View patch history</a>
+        @if (history()?.length) {
+          <a routerLink="/patch-notes" [queryParams]="{itemId: item().id}">View patch history</a>
         }
       }
     </details>
@@ -50,16 +61,17 @@ import {itemPatchHistory} from '../../core/model/patch-notes';
 })
 export class EquipmentDetailsComponent {
   readonly item = input.required<Equipment>();
+  readonly history = input.required<ItemPatchChange[] | null>();
   protected readonly expanded = signal(false);
+  protected readonly statLabel = patchStatLabel;
   protected readonly stats = computed(() => {
     const item = this.item();
     return (item.type === 'WEAPON' ? weaponStats : gadgetStats)
       .filter(stat => item[stat.key] != null)
       .map(stat => ({...stat, value: item[stat.key]}));
   });
-  protected readonly history = computed(() => itemPatchHistory(this.item()));
-  protected readonly latest = computed(() => (['Buff', 'Nerf'] as const).map(label => ({
-    label,
-    change: this.history().find(change => change.direction === label),
+  protected readonly latest = computed(() => (['BUFF', 'NERF'] as const).map(direction => ({
+    label: direction === 'BUFF' ? 'Buff' : 'Nerf',
+    change: this.history()?.find(change => change.direction === direction),
   })));
 }
