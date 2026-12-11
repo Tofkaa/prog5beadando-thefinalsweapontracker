@@ -12,7 +12,7 @@ Futó Docker mellett a projekt gyökeréből indítsd a teljes alkalmazást.
 docker compose up -d --build --wait
 ```
 
-Ez elindítja a PostgreSQL-t, a Spring Boot backendet és az Angular felületet kiszolgáló Nginxet. A [kezdőoldal](http://localhost:4205/) és az API ugyanazon a címen érhető el. A `.env.example` alapján megadhatod az egyedi portokat a helyi `.env` fájlban.
+Ez felépíti és elindítja a PostgreSQL-t, a Spring Boot backendet és az Angular felületet kiszolgáló Nginxet. A [kezdőoldal](http://localhost:4205/) és az API ugyanazon a címen érhető el. A bemutatókatalógus az első indításkor automatikusan feltöltődik, az alapfunkciók `.env` fájl és Arenyze-kulcs nélkül is kipróbálhatók. Egyedi portokat és az adminfiókot a `.env.example` alapján beállított helyi `.env` fájlban adhatsz meg.
 
 A `docker compose down` leállítja a szolgáltatásokat. A névvel ellátott PostgreSQL-volume megőrzi a fiókokat, a mentéseket és a katalógus módosításait a következő indításhoz.
 
@@ -50,6 +50,17 @@ Helyi fejlesztéskor a PostgreSQL alapértelmezett címe `127.0.0.1:5545`, a Spr
 A `.env.example` a Compose fejlesztői alapértékeit tartalmazza. Ha a helyi `.env` fájlban módosítod az adatbázis beállításait, a backend indításakor állítsd be hozzá a `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` és `SPRING_DATASOURCE_PASSWORD` környezeti változókat.
 
 A leállításhoz zárd be a két fejlesztői szervert a termináljukban, és futtasd a projekt gyökeréből a `docker compose stop` parancsot.
+
+## Backend unit tesztek
+
+A JUnit és Mockito tesztek Java 25-tel futtathatók. Nem igényelnek futó adatbázist, Spring alkalmazást vagy Arenyze-kulcsot.
+
+```powershell
+Set-Location backend
+.\mvnw.cmd test
+```
+
+A tesztek az összehasonlítás érvényességi szabályait, a mentések tulajdonos szerinti kezelését és a fióklétrehozás szabályait ellenőrzik. A backend Docker-képfelépítése is lefuttatja őket.
 
 ## Saját összehasonlítások
 
