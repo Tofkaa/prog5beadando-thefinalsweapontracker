@@ -29,8 +29,11 @@ import {ItemPatchChange, patchStatLabel} from '../../core/model/patch-notes';
         } @else {
           @for (entry of latest(); track entry.label) {
             @if (entry.change; as change) {
-              <p><strong>{{ entry.label }}</strong> · <a [href]="change.url">{{ change.version }}</a>
-                <time [attr.datetime]="change.date">{{ change.date.replaceAll('-', '.') }}</time><br>{{ change.summary }}</p>
+              <p>
+                <strong>{{ entry.label }}</strong> ·
+                <a [href]="change.url">{{ change.version }}</a> | <time [attr.datetime]="change.date">{{ change.date.replaceAll('-', '.') }}</time>
+                <br>{{ change.summary }}
+              </p>
               @if (change.stats.length) {
                 <ul>
                   @for (stat of change.stats; track stat.field) {
