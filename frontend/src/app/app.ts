@@ -15,7 +15,10 @@ import {ViewModeService} from './core/services/view-mode.service';
           @if (account.session(); as session) {
             <a routerLink="/saved" routerLinkActive="current" ariaCurrentWhenActive="page">Saved comparisons</a>
             @if (session.role === 'ADMIN') {
-              <a routerLink="/admin" routerLinkActive="current" ariaCurrentWhenActive="page">Manage catalog</a>
+              <a routerLink="/admin" routerLinkActive="current" [routerLinkActiveOptions]="{exact: true}"
+                 ariaCurrentWhenActive="page">Manage catalog</a>
+              <a routerLink="/admin/patch-notes" routerLinkActive="current"
+                 ariaCurrentWhenActive="page">Manage patch notes</a>
             }
             <span>{{ session.username }}</span>
             <button type="button" class="account-link" [disabled]="signingOut()"
