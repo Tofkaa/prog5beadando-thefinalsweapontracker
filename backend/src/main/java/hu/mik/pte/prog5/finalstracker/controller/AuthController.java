@@ -30,7 +30,7 @@ public class AuthController {
             return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();
         }
         boolean admin = authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(new SessionDto(authentication.getName(), admin ? AccountRole.ADMIN : AccountRole.USER));
     }
