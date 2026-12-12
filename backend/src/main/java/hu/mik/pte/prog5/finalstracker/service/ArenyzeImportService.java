@@ -147,12 +147,13 @@ public class ArenyzeImportService {
                 || !type.name().equalsIgnoreCase(item.kind())) {
             throw new IllegalArgumentException("invalid Arenyze item identifier");
         }
+        Set<ContestantClass> classes = contestantClasses(item);
         String fallbackCategory = type == EquipmentType.SPECIALIZATION ? "Specializations" : "Uncategorized";
         String category = item.category() == null || item.category().isBlank() ? fallbackCategory : item.category();
         ArenyzeClient.Stats stats = item.stats();
         WeaponStats weapon = type == EquipmentType.WEAPON && stats != null ? weaponStats(stats) : null;
         GadgetStats gadget = type != EquipmentType.WEAPON && stats != null ? gadgetStats(stats) : null;
-        return admin.validate(new EquipmentRequest(type, item.name(), category, contestantClasses(item),
+        return admin.validate(new EquipmentRequest(type, item.name(), category, classes,
                 SOURCE, null, weapon, gadget), false);
     }
 
