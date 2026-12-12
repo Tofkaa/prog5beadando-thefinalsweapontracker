@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -69,34 +70,21 @@ public class ArenyzeImportService {
                 }
             }
             equipment.flush();
-        } catch (DataIntegrityViolationException exception) {
+        } catch (DataIntegrityViolationException _) {
             throw stalePreview();
         }
     }
 
     private void collect(EquipmentType type, List<ArenyzeClient.Item> items, List<Equipment> existing,
                          List<Change> changes, List<String> skipped) {
-        Set<String> seenKeys = new HashSet<>();
-        Set<String> seenNames = new HashSet<>();
-        Set<Long> matchedIds = new HashSet<>();
+        var seen = new SeenItems(new HashSet<>(), new HashSet<>(), new HashSet<>());
         for (ArenyzeClient.Item item : items) {
             try {
-                EquipmentRequest request = toRequest(type, item);
-                String key = type + ":" + item.slug().strip();
-                if (!seenKeys.add(key) || !seenNames.add(request.name().toLowerCase(Locale.ROOT))) {
-                    throw new IllegalArgumentException("duplicate Arenyze item");
+                Change change = collectChange(type, item, existing, seen);
+                if (change != null) {
+                    changes.add(change);
                 }
-
-                Equipment current = match(existing, key, request);
-                if (current != null && !matchedIds.add(current.getId())) {
-                    throw new IllegalArgumentException("catalog row already matched by another item");
-                }
-                EquipmentDto after = EquipmentDto.from(newEquipment(request));
-                EquipmentDto before = current == null ? null : EquipmentDto.from(current);
-                if (current == null || !key.equals(current.getArenyzeKey()) || !request.equals(values(current))) {
-                    changes.add(new Change(before, after, key, request));
-                }
-            } catch (ArithmeticException exception) {
+            } catch (ArithmeticException _) {
                 skipped.add(label(item) + ": a stat cannot be represented without rounding");
             } catch (ResponseStatusException exception) {
                 skipped.add(label(item) + ": " + exception.getReason());
@@ -104,6 +92,24 @@ public class ArenyzeImportService {
                 skipped.add(label(item) + ": " + exception.getMessage());
             }
         }
+    }
+
+    private Change collectChange(EquipmentType type, ArenyzeClient.Item item, List<Equipment> existing, SeenItems seen) {
+        EquipmentRequest request = toRequest(type, item);
+        String key = type + ":" + item.slug().strip();
+        if (!seen.keys().add(key) || !seen.names().add(request.name().toLowerCase(Locale.ROOT))) {
+            throw new IllegalArgumentException("duplicate Arenyze item");
+        }
+
+        Equipment current = match(existing, key, request);
+        if (current != null && !seen.matchedIds().add(current.getId())) {
+            throw new IllegalArgumentException("catalog row already matched by another item");
+        }
+        if (current != null && key.equals(current.getArenyzeKey()) && request.equals(values(current))) {
+            return null;
+        }
+        EquipmentDto before = current == null ? null : EquipmentDto.from(current);
+        return new Change(before, EquipmentDto.from(newEquipment(request)), key, request);
     }
 
     private Equipment match(List<Equipment> existing, String key, EquipmentRequest request) {
@@ -115,16 +121,25 @@ public class ArenyzeImportService {
         if (sameName.size() > 1 || (linked != null && !sameName.isEmpty() && !sameName.getFirst().equals(linked))) {
             throw new IllegalArgumentException("conflicting local names");
         }
-        Equipment current = linked != null ? linked : sameName.isEmpty() ? null : sameName.getFirst();
-        if (current != null && (current.isArchived() || linked == null
+        Equipment current = linked;
+        if (current == null && !sameName.isEmpty()) {
+            current = sameName.getFirst();
+        }
+        if (current == null) {
+            return null;
+        }
+        ensureImportable(current, linked != null);
+        return current;
+    }
+
+    private void ensureImportable(Equipment current, boolean linked) {
+        if (current.isArchived() || (!linked
                 && (current.getArenyzeKey() != null || !"Demo data".equals(current.getSource())))) {
             throw new IllegalArgumentException("matched a local or archived item");
         }
-        if (current != null && (current.getPatchVersion() != null
-                || linked != null && !SOURCE.equals(current.getSource()))) {
+        if (current.getPatchVersion() != null || (linked && !SOURCE.equals(current.getSource()))) {
             throw new IllegalArgumentException("has locally reviewed stats");
         }
-        return current;
     }
 
     private EquipmentRequest toRequest(EquipmentType type, ArenyzeClient.Item item) {
@@ -132,9 +147,21 @@ public class ArenyzeImportService {
                 || !type.name().equalsIgnoreCase(item.kind())) {
             throw new IllegalArgumentException("invalid Arenyze item identifier");
         }
+        String fallbackCategory = type == EquipmentType.SPECIALIZATION ? "Specializations" : "Uncategorized";
+        String category = item.category() == null || item.category().isBlank() ? fallbackCategory : item.category();
+        ArenyzeClient.Stats stats = item.stats();
+        WeaponStats weapon = type == EquipmentType.WEAPON && stats != null ? weaponStats(stats) : null;
+        GadgetStats gadget = type != EquipmentType.WEAPON && stats != null ? gadgetStats(stats) : null;
+        return admin.validate(new EquipmentRequest(type, item.name(), category, contestantClasses(item),
+                SOURCE, null, weapon, gadget), false);
+    }
+
+    private Set<ContestantClass> contestantClasses(ArenyzeClient.Item item) {
         Set<ContestantClass> classes = EnumSet.noneOf(ContestantClass.class);
-        List<String> builds = item.builds() == null || item.builds().isEmpty()
-                ? (item.build() == null ? List.of() : List.of(item.build())) : item.builds();
+        List<String> builds = item.builds();
+        if (builds == null || builds.isEmpty()) {
+            builds = item.build() == null ? List.of() : List.of(item.build());
+        }
         for (String build : builds) {
             if (build == null) {
                 continue;
@@ -147,13 +174,7 @@ public class ArenyzeImportService {
                 default -> throw new IllegalArgumentException("unknown contestant class");
             }
         }
-        String fallbackCategory = type == EquipmentType.SPECIALIZATION ? "Specializations" : "Uncategorized";
-        String category = item.category() == null || item.category().isBlank() ? fallbackCategory : item.category();
-        ArenyzeClient.Stats stats = item.stats();
-        WeaponStats weapon = type == EquipmentType.WEAPON && stats != null ? weaponStats(stats) : null;
-        GadgetStats gadget = type != EquipmentType.WEAPON && stats != null ? gadgetStats(stats) : null;
-        return admin.validate(new EquipmentRequest(type, item.name(), category, classes, SOURCE, null, weapon, gadget),
-                false);
+        return classes;
     }
 
     private WeaponStats weaponStats(ArenyzeClient.Stats stats) {
@@ -191,7 +212,7 @@ public class ArenyzeImportService {
     }
 
     private BigDecimal decimal(BigDecimal value) {
-        return value == null ? null : value.setScale(2);
+        return value == null ? null : value.setScale(2, RoundingMode.UNNECESSARY);
     }
 
     private Integer integer(BigDecimal value) {
@@ -205,6 +226,8 @@ public class ArenyzeImportService {
     private ResponseStatusException stalePreview() {
         return new ResponseStatusException(HttpStatus.CONFLICT, "The catalog changed. Load a new Arenyze preview.");
     }
+
+    private record SeenItems(Set<String> keys, Set<String> names, Set<Long> matchedIds) {}
 
     public record Preview(UUID id, List<Change> changes, List<String> skipped) {}
 

@@ -53,7 +53,7 @@ public class ArenyzeClient {
                 default -> "Arenyze could not return the " + section + " catalog.";
             };
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, message);
-        } catch (RestClientException exception) {
+        } catch (RestClientException _) {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "The Arenyze catalog could not be read.");
         }
     }
