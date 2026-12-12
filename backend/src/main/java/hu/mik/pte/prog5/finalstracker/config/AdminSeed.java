@@ -1,6 +1,7 @@
 package hu.mik.pte.prog5.finalstracker.config;
 
 import hu.mik.pte.prog5.finalstracker.service.AccountService;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -20,7 +21,7 @@ public class AdminSeed implements ApplicationRunner {
     }
 
     @Override
-    public void run(ApplicationArguments args) {
+    public void run(@NonNull ApplicationArguments args) {
         if (username.isEmpty() && password.isEmpty()) {
             return;
         }

@@ -69,7 +69,7 @@ public class AccountService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(@NonNull String username) {
+    public @NonNull UserDetails loadUserByUsername(@NonNull String username) {
         Account account = accountRepository.findByUsername(normalize(username))
                 .orElseThrow(() -> new UsernameNotFoundException("Account not found"));
         return User.withUsername(account.getUsername())

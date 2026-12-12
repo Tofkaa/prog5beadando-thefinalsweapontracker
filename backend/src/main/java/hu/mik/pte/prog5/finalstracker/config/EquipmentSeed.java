@@ -7,6 +7,7 @@ import hu.mik.pte.prog5.finalstracker.model.GadgetStats;
 import hu.mik.pte.prog5.finalstracker.model.WeaponStats;
 import hu.mik.pte.prog5.finalstracker.repository.EquipmentRepository;
 import jakarta.persistence.EntityManager;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
@@ -32,8 +33,8 @@ public class EquipmentSeed implements ApplicationRunner {
     }
 
     @Override
-    @Transactional
-    public void run(ApplicationArguments args) throws IOException {
+    @Transactional(rollbackFor = IOException.class)
+    public void run(@NonNull ApplicationArguments args) throws IOException {
         enableSpecializationsOnExistingSchema();
         if (equipmentRepository.count() != 0) {
             return;

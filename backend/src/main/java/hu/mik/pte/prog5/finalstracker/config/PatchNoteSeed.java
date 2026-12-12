@@ -6,6 +6,7 @@ import hu.mik.pte.prog5.finalstracker.model.PatchNote;
 import hu.mik.pte.prog5.finalstracker.repository.EquipmentRepository;
 import hu.mik.pte.prog5.finalstracker.repository.PatchNoteRepository;
 import jakarta.persistence.EntityManager;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.Ordered;
@@ -36,8 +37,8 @@ public class PatchNoteSeed implements ApplicationRunner {
     }
 
     @Override
-    @Transactional
-    public void run(ApplicationArguments args) throws IOException {
+    @Transactional(rollbackFor = IOException.class)
+    public void run(@NonNull ApplicationArguments args) throws IOException {
         try (var source = new ClassPathResource("patch-notes-seed.json").getInputStream()) {
             var items = equipment.findAllByOrderByTypeAscNameAsc();
             for (var entry : json.readValue(source, SeedPatch[].class)) {
