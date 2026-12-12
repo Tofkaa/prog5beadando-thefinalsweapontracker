@@ -55,7 +55,7 @@ public class ArenyzeImportService {
             for (Change change : preview.changes()) {
                 EquipmentRequest request = change.request();
                 if (change.before() == null) {
-                    Equipment item = CatalogAdminService.newEquipment(request);
+                    Equipment item = newEquipment(request);
                     item.linkArenyze(change.key());
                     equipment.save(item);
                 } else {
@@ -91,7 +91,7 @@ public class ArenyzeImportService {
                 if (current != null && !matchedIds.add(current.getId())) {
                     throw new IllegalArgumentException("catalog row already matched by another item");
                 }
-                EquipmentDto after = EquipmentDto.from(CatalogAdminService.newEquipment(request));
+                EquipmentDto after = EquipmentDto.from(newEquipment(request));
                 EquipmentDto before = current == null ? null : EquipmentDto.from(current);
                 if (current == null || !key.equals(current.getArenyzeKey()) || !request.equals(values(current))) {
                     changes.add(new Change(before, after, key, request));
@@ -178,6 +178,11 @@ public class ArenyzeImportService {
         }
         return new GadgetStats(integer(stats.uses()), decimal(stats.cooldown()), decimal(stats.duration()),
                 integer(stats.ammo()), decimal(stats.damage()), decimal(stats.health()));
+    }
+
+    private Equipment newEquipment(EquipmentRequest request) {
+        return Equipment.create(request.type(), request.name(), request.category(), request.contestantClasses(),
+                request.weaponStats(), request.gadgetStats(), request.source(), request.patchVersion());
     }
 
     private EquipmentRequest values(Equipment item) {

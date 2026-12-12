@@ -42,14 +42,8 @@ public class EquipmentSeed implements ApplicationRunner {
 
         try (var source = new ClassPathResource("equipment-seed.json").getInputStream()) {
             for (var entry : json.readValue(source, SeedItem[].class)) {
-                Equipment item = switch (entry.type()) {
-                    case WEAPON -> Equipment.weapon(entry.name(), entry.category(), entry.contestantClasses(),
-                            entry.weaponStats(), entry.source(), entry.patchVersion());
-                    case GADGET -> Equipment.gadget(entry.name(), entry.category(), entry.contestantClasses(),
-                            entry.gadgetStats(), entry.source(), entry.patchVersion());
-                    case SPECIALIZATION -> Equipment.specialization(entry.name(), entry.category(),
-                            entry.contestantClasses(), entry.gadgetStats(), entry.source(), entry.patchVersion());
-                };
+                Equipment item = Equipment.create(entry.type(), entry.name(), entry.category(), entry.contestantClasses(),
+                        entry.weaponStats(), entry.gadgetStats(), entry.source(), entry.patchVersion());
                 item.assignSeedKey(entry.seedKey());
                 item.linkArenyze(entry.arenyzeKey());
                 equipmentRepository.save(item);

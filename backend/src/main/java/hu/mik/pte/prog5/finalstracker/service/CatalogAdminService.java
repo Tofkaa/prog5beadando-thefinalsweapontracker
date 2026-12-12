@@ -33,18 +33,9 @@ public class CatalogAdminService {
     }
 
     public EquipmentDto create(EquipmentRequest request) {
-        return persist(newEquipment(validate(request, true)));
-    }
-
-    static Equipment newEquipment(EquipmentRequest values) {
-        return switch (values.type()) {
-            case WEAPON -> Equipment.weapon(values.name(), values.category(), values.contestantClasses(),
-                    values.weaponStats(), values.source(), values.patchVersion());
-            case GADGET -> Equipment.gadget(values.name(), values.category(), values.contestantClasses(),
-                    values.gadgetStats(), values.source(), values.patchVersion());
-            case SPECIALIZATION -> Equipment.specialization(values.name(), values.category(), values.contestantClasses(),
-                    values.gadgetStats(), values.source(), values.patchVersion());
-        };
+        var values = validate(request, true);
+        return persist(Equipment.create(values.type(), values.name(), values.category(), values.contestantClasses(),
+                values.weaponStats(), values.gadgetStats(), values.source(), values.patchVersion()));
     }
 
     public EquipmentDto update(long id, EquipmentRequest request) {

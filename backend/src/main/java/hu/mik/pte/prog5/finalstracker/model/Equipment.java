@@ -73,6 +73,15 @@ public class Equipment {
         this.patchVersion = patchVersion;
     }
 
+    public static Equipment create(EquipmentType type, String name, String category, Set<ContestantClass> classes,
+                                   WeaponStats weaponStats, GadgetStats gadgetStats, String source, String patchVersion) {
+        return switch (type) {
+            case WEAPON -> weapon(name, category, classes, weaponStats, source, patchVersion);
+            case GADGET -> gadget(name, category, classes, gadgetStats, source, patchVersion);
+            case SPECIALIZATION -> specialization(name, category, classes, gadgetStats, source, patchVersion);
+        };
+    }
+
     public static Equipment weapon(String name, String category, Set<ContestantClass> contestantClasses,
                                    WeaponStats stats, String source, String patchVersion) {
         return new Equipment(name, category, EquipmentType.WEAPON, contestantClasses, stats, null, source, patchVersion);
