@@ -1,6 +1,6 @@
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
 import {Injectable, signal} from '@angular/core';
-import {Observable, switchMap, tap} from 'rxjs';
+import {Observable, retry, switchMap, tap, throwError, timer} from 'rxjs';
 
 interface Session {
   username: string;
@@ -10,13 +10,27 @@ interface Session {
 @Injectable({providedIn: 'root'})
 export class AccountService {
   private readonly current = signal<Session | null>(null);
+  private readonly checkFailed = signal(false);
   readonly session = this.current.asReadonly();
+  readonly sessionCheckFailed = this.checkFailed.asReadonly();
 
   constructor(private readonly http: HttpClient) {}
 
   refresh(): Observable<Session | null> {
     return this.http.get<Session | null>('/api/auth/session').pipe(
-      tap(session => this.current.set(session)),
+      retry({
+        count: 2,
+        delay: (error: HttpErrorResponse, attempt) => [0, 502, 503, 504].includes(error.status)
+          ? timer(attempt * 500)
+          : throwError(() => error),
+      }),
+      tap({
+        next: session => {
+          this.current.set(session);
+          this.checkFailed.set(false);
+        },
+        error: () => this.checkFailed.set(true),
+      }),
     );
   }
 

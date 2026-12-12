@@ -1,6 +1,6 @@
 import {Component, OnInit, signal} from '@angular/core';
 import {Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
-import {finalize} from 'rxjs';
+import {catchError, EMPTY, finalize} from 'rxjs';
 import {AccountService} from './core/services/account.service';
 import {ViewModeService} from './core/services/view-mode.service';
 
@@ -38,6 +38,10 @@ import {ViewModeService} from './core/services/view-mode.service';
       </div>
     </header>
     <main>
+      @if (account.sessionCheckFailed()) {
+        <p role="alert">The current session could not be checked.</p>
+        <button type="button" [disabled]="checkingSession()" (click)="checkSession()">Retry session check</button>
+      }
       @if (accountError()) {
         <p role="alert">{{ accountError() }}</p>
       }
@@ -47,14 +51,21 @@ import {ViewModeService} from './core/services/view-mode.service';
 })
 export class App implements OnInit {
   readonly accountError = signal('');
+  readonly checkingSession = signal(false);
   readonly signingOut = signal(false);
 
   constructor(readonly viewMode: ViewModeService, readonly account: AccountService, private readonly router: Router) {}
 
   ngOnInit(): void {
-    this.account.refresh().subscribe({
-      error: () => this.accountError.set('The current session could not be checked.'),
-    });
+    this.checkSession();
+  }
+
+  checkSession(): void {
+    this.checkingSession.set(true);
+    this.account.refresh().pipe(
+      catchError(() => EMPTY),
+      finalize(() => this.checkingSession.set(false)),
+    ).subscribe();
   }
 
   signOut(): void {
