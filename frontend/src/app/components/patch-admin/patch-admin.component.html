@@ -1,7 +1,7 @@
 <a routerLink="/admin">← Manage catalog</a>
 <h1>Manage patch notes</h1>
 @if (error()) { <p role="alert">{{ error() }}</p> }
-@if (status()) { <p role="status">{{ status() }}</p> }
+<output [class.patch-status]="status()">{{ status() }}</output>
 
 @if (editor(); as draft) {
   <h2>{{ draft.note ? 'Edit update ' + draft.note.version : 'Add patch' }}</h2>

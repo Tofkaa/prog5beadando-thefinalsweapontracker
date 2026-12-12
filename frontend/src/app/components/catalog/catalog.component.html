@@ -28,7 +28,7 @@
   <p role="alert">{{ error() }}</p>
 } @else if (items()) {
   @if (groups().length === 0) {
-    <p role="status">No {{ catalog }} match these filters.</p>
+    <output>No {{ catalog }} match these filters.</output>
   } @else {
     <div class="catalog-groups" [class.casual-groups]="viewMode.mode() === 'casual'">
       @for (group of groups(); track group.name) {
@@ -81,12 +81,12 @@
   <div #selectionDock class="compare-dock">
     <section class="selection" aria-label="Selected equipment">
       <div class="selection-summary">
-        <div class="selection-status" role="status">
+        <output class="selection-status">
           <strong>{{ selected().length }}/2 selected</strong>
           @if (selected().length === 1) {
             <span>Select one more.</span>
           }
-        </div>
+        </output>
         <ul class="selection-items">
           @for (item of selected(); track item.id) {
             <li>

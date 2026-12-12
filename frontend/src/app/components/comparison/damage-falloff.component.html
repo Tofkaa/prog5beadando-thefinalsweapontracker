@@ -1,11 +1,12 @@
 <figure>
   <h2>Damage drop-off</h2>
-  <div class="chart-controls" role="group" aria-label="Damage type">
+  <fieldset class="chart-controls">
+    <legend>Damage type</legend>
     <button type="button" class="secondary" [attr.aria-pressed]="damageMode() === 'bodyDamage'"
             (click)="damageMode.set('bodyDamage')">Body damage</button>
     <button type="button" class="secondary" [attr.aria-pressed]="damageMode() === 'headshotDamage'"
             (click)="damageMode.set('headshotDamage')">Headshot damage</button>
-  </div>
+  </fieldset>
   @if (profiles().length) {
     <div class="axis-label">{{ damageLabel() }} (HP)</div>
     <div class="plot">
@@ -44,6 +45,6 @@
     </figcaption>
   }
   @if (unavailable()) {
-    <p class="axis-label" role="status">Falloff data unavailable for {{ unavailable() }}.</p>
+    <output class="axis-label falloff-status">Falloff data unavailable for {{ unavailable() }}.</output>
   }
 </figure>
