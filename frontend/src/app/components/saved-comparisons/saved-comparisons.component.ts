@@ -16,7 +16,7 @@ export class SavedComparisonsComponent implements OnInit {
   readonly busy = signal(false);
   readonly action = signal<{id: number; type: 'rename' | 'delete'} | null>(null);
 
-  constructor(private savedComparisons: SavedComparisonService) {}
+  constructor(private readonly savedComparisons: SavedComparisonService) {}
 
   ngOnInit(): void {
     this.savedComparisons.list().subscribe({

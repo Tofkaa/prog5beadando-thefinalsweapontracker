@@ -7,7 +7,7 @@ import {Catalog, Comparison, Equipment} from '../model/equipment.model';
   providedIn: 'root',
 })
 export class EquipmentService {
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   list(catalog: Catalog): Observable<Equipment[]> {
     return this.http.get<Equipment[]>(`/api/${catalog}`);

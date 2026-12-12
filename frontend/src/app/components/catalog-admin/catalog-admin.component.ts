@@ -43,7 +43,7 @@ export class CatalogAdminComponent implements OnInit {
   readonly items = signal<Equipment[] | null>(null);
   readonly search = signal('');
   readonly typeFilter = signal('');
-  readonly classFilter = signal('');
+  readonly classFilter = signal<ContestantClass | ''>('');
   readonly statusFilter = signal('');
   readonly filteredItems = computed(() => {
     const query = this.search().trim().toLowerCase();
@@ -53,7 +53,7 @@ export class CatalogAdminComponent implements OnInit {
     return (this.items() ?? []).filter(item =>
       item.name.toLowerCase().includes(query) &&
       (!type || item.type === type) &&
-      (!contestantClass || item.contestantClasses.some(entry => entry === contestantClass)) &&
+      (!contestantClass || item.contestantClasses.includes(contestantClass)) &&
       (!status || item.archived === (status === 'archived')),
     );
   });
@@ -66,7 +66,7 @@ export class CatalogAdminComponent implements OnInit {
   readonly status = signal('');
   readonly importPreview = signal<ArenyzePreview | null>(null);
 
-  constructor(private admin: CatalogAdminService) {}
+  constructor(private readonly admin: CatalogAdminService) {}
 
   ngOnInit(): void {
     this.admin.list().subscribe({
@@ -81,6 +81,10 @@ export class CatalogAdminComponent implements OnInit {
     this.error.set('');
     this.status.set('');
     this.editor.set({item});
+  }
+
+  chooseClassFilter(value: string): void {
+    this.classFilter.set(this.classes.find(contestantClass => contestantClass === value) ?? '');
   }
 
   chooseType(value: string): void {
@@ -109,11 +113,11 @@ export class CatalogAdminComponent implements OnInit {
     const type = this.type();
     const request: EquipmentRequest = {
       type,
-      name: String(data.get('name') ?? ''),
-      category: String(data.get('category') ?? ''),
+      name: this.textField(data, 'name'),
+      category: this.textField(data, 'category'),
       contestantClasses,
-      source: String(data.get('source') ?? ''),
-      patchVersion: String(data.get('patchVersion') ?? ''),
+      source: this.textField(data, 'source'),
+      patchVersion: this.textField(data, 'patchVersion'),
       ...(type === 'WEAPON' ? {weaponStats: stats} : {gadgetStats: stats}),
     };
 
@@ -190,6 +194,11 @@ export class CatalogAdminComponent implements OnInit {
       ...stats.map(field => ({label: field.label, before: before?.[field.key], after: after[field.key]})),
     ];
     return changes.filter(change => (change.before ?? null) !== (change.after ?? null));
+  }
+
+  private textField(data: FormData, name: string): string {
+    const value = data.get(name);
+    return typeof value === 'string' ? value : '';
   }
 
   private showError(response: HttpErrorResponse): void {

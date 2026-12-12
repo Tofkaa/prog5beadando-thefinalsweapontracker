@@ -20,7 +20,7 @@ export interface SavedComparison {
 export class SavedComparisonService {
   private readonly path = '/api/saved-comparisons';
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   list(): Observable<SavedComparisonSummary[]> {
     return this.http.get<SavedComparisonSummary[]>(this.path);

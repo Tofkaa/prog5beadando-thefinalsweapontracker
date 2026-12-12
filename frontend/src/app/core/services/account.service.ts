@@ -12,7 +12,7 @@ export class AccountService {
   private readonly current = signal<Session | null>(null);
   readonly session = this.current.asReadonly();
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   refresh(): Observable<Session | null> {
     return this.http.get<Session | null>('/api/auth/session').pipe(

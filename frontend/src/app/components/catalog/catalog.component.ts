@@ -63,7 +63,7 @@ export class CatalogComponent implements OnInit {
       .filter(group => group.items.length > 0);
   });
 
-  constructor(private equipmentService: EquipmentService, route: ActivatedRoute,
+  constructor(private readonly equipmentService: EquipmentService, route: ActivatedRoute,
               readonly viewMode: ViewModeService) {
     this.catalog = route.snapshot.data['catalog'];
 

@@ -26,7 +26,7 @@ export interface ArenyzePreview {
 export class CatalogAdminService {
   private readonly path = '/api/admin/equipment';
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   list(): Observable<Equipment[]> {
     return this.http.get<Equipment[]>(this.path);

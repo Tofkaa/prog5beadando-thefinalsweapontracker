@@ -49,7 +49,7 @@ export class App implements OnInit {
   readonly accountError = signal('');
   readonly signingOut = signal(false);
 
-  constructor(readonly viewMode: ViewModeService, readonly account: AccountService, private router: Router) {}
+  constructor(readonly viewMode: ViewModeService, readonly account: AccountService, private readonly router: Router) {}
 
   ngOnInit(): void {
     this.account.refresh().subscribe({

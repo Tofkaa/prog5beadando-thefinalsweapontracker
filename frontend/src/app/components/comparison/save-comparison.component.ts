@@ -35,7 +35,7 @@ export class SaveComparisonComponent {
   readonly error = signal('');
 
   constructor(readonly account: AccountService, readonly router: Router,
-              private savedComparisons: SavedComparisonService) {}
+              private readonly savedComparisons: SavedComparisonService) {}
 
   submit(event: Event, name: string): void {
     event.preventDefault();

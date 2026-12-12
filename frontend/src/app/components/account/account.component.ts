@@ -16,7 +16,7 @@ export class AccountComponent {
   readonly busy = signal(false);
   readonly error = signal('');
 
-  constructor(private accountService: AccountService, route: ActivatedRoute, private router: Router) {
+  constructor(private readonly accountService: AccountService, route: ActivatedRoute, private readonly router: Router) {
     this.registering = route.snapshot.data['registering'] === true;
     this.registered = route.snapshot.queryParamMap.get('registered') === '1';
     const target = route.snapshot.queryParamMap.get('returnTo');

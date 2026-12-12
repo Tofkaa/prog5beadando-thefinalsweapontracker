@@ -106,7 +106,7 @@
       </label>
       <label>
         Class
-        <select #classFilterInput (change)="classFilter.set(classFilterInput.value)">
+        <select #classFilterInput (change)="chooseClassFilter(classFilterInput.value)">
           <option value="" [selected]="!classFilter()">All classes</option>
           @for (contestantClass of classes; track contestantClass) {
             <option [value]="contestantClass" [selected]="classFilter() === contestantClass">{{ contestantClass | titlecase }}</option>
@@ -123,7 +123,7 @@
       </label>
     </div>
     @let results = filteredItems();
-    <p role="status">
+    <output class="catalog-result">
       @if (results.length) {
         Showing {{ results.length }} of {{ entries.length }} items.
       } @else if (entries.length) {
@@ -131,7 +131,7 @@
       } @else {
         The catalog is empty.
       }
-    </p>
+    </output>
     <ul class="saved-list">
       @for (item of results; track item.id) {
         <li>
