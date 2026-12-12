@@ -3,6 +3,7 @@ package hu.mik.pte.prog5.finalstracker.service;
 import hu.mik.pte.prog5.finalstracker.dto.PatchNoteDto;
 import hu.mik.pte.prog5.finalstracker.dto.PatchNoteDto.ChangeEdit;
 import hu.mik.pte.prog5.finalstracker.dto.PatchNoteDto.Edit;
+import hu.mik.pte.prog5.finalstracker.dto.PatchNoteDto.StatEdit;
 import hu.mik.pte.prog5.finalstracker.model.Equipment;
 import hu.mik.pte.prog5.finalstracker.model.EquipmentType;
 import hu.mik.pte.prog5.finalstracker.model.PatchChange;
@@ -69,7 +70,7 @@ public class PatchNoteService {
             entityManager.persist(patch);
             patches.flush();
             return toDto(patch, itemsByName());
-        } catch (DataIntegrityViolationException exception) {
+        } catch (DataIntegrityViolationException _) {
             throw conflict("The patch could not be saved because its version already exists.");
         }
     }
@@ -104,34 +105,8 @@ public class PatchNoteService {
         var pending = new HashMap<Long, PendingStats>();
         var directions = new HashSet<ChangeKey>();
         for (ChangeEdit edit : edits) {
-            PatchChange change = edit.id() == null ? null : previous.remove(edit.id());
-            if (edit.id() != null && change == null) {
-                throw invalid("An equipment change does not belong to this patch or appears twice.");
-            }
             Equipment item = targets.get(edit.equipmentId());
-            if (item == null && (change == null || change.getEquipment() != null)) {
-                throw invalid("Choose an equipment item for each change.");
-            }
-            String summary = required(edit.summary(), 2000, "Change summary");
-            if (edit.direction() == null) {
-                throw invalid("Choose Buff or Nerf for each change.");
-            }
-            if (change == null) {
-                change = new PatchChange(item.getType(), item.getName(), edit.direction(), summary);
-            }
-            var key = item == null
-                    ? new ChangeKey(change.getItemType(), change.getItemName().toLowerCase(Locale.ROOT), edit.direction())
-                    : new ChangeKey(item.getType(), item.getName().toLowerCase(Locale.ROOT), edit.direction());
-            if (!directions.add(key)) {
-                throw invalid("An item can have one buff and one nerf per patch.");
-            }
-            if (item != null) {
-                if (!change.getStats().isEmpty() && !Objects.equals(change.getEquipment().getId(), item.getId())) {
-                    throw invalid("A change with saved stats must stay linked to its original item.");
-                }
-                change.link(item);
-            }
-            change.describe(edit.direction(), summary);
+            PatchChange change = prepareChange(edit, item, previous, directions);
             applyStats(patch.getVersion(), item, change, edit, pending);
             changes.add(change);
         }
@@ -141,6 +116,43 @@ public class PatchNoteService {
         }
         pending.values().stream().filter(stats -> stats.modified).forEach(stats -> updateEquipment(patch, stats));
         patch.replaceChanges(changes);
+    }
+
+    private PatchChange prepareChange(ChangeEdit edit, Equipment item, Map<Long, PatchChange> previous,
+                                      Set<ChangeKey> directions) {
+        PatchChange change = edit.id() == null ? null : previous.remove(edit.id());
+        if (edit.id() != null && change == null) {
+            throw invalid("An equipment change does not belong to this patch or appears twice.");
+        }
+        if (item == null && (change == null || change.getEquipment() != null)) {
+            throw invalid("Choose an equipment item for each change.");
+        }
+        String summary = required(edit.summary(), 2000, "Change summary");
+        if (edit.direction() == null) {
+            throw invalid("Choose Buff or Nerf for each change.");
+        }
+        if (change == null) {
+            change = new PatchChange(item.getType(), item.getName(), edit.direction(), summary);
+        }
+        var key = item == null
+                ? new ChangeKey(change.getItemType(), change.getItemName().toLowerCase(Locale.ROOT), edit.direction())
+                : new ChangeKey(item.getType(), item.getName().toLowerCase(Locale.ROOT), edit.direction());
+        if (!directions.add(key)) {
+            throw invalid("An item can have one buff and one nerf per patch.");
+        }
+        linkChange(change, item);
+        change.describe(edit.direction(), summary);
+        return change;
+    }
+
+    private void linkChange(PatchChange change, Equipment item) {
+        if (item == null) {
+            return;
+        }
+        if (!change.getStats().isEmpty() && !Objects.equals(change.getEquipment().getId(), item.getId())) {
+            throw invalid("A change with saved stats must stay linked to its original item.");
+        }
+        change.link(item);
     }
 
     private void applyStats(String version, Equipment item, PatchChange change, ChangeEdit edit,
@@ -164,33 +176,43 @@ public class PatchNoteService {
                 throw invalid("Each stat must belong to the item and can be edited only once per patch.");
             }
             var recorded = previous.remove(field);
-            if (recorded != null && sameValue(recorded.after(), entry.value())) {
-                history.add(recorded);
-                continue;
+            var statChange = recordStatEdit(version, stats, entry, recorded);
+            if (statChange != null) {
+                history.add(statChange);
             }
-
-            var current = stats.values.get(field);
-            if (!sameValue(current, entry.expected()) || (recorded != null && !sameValue(current, recorded.after()))) {
-                throw conflict("Catalog stats changed for " + item.getName() + ". Reopen the editor before saving.");
-            }
-            if (sameValue(current, entry.value())) {
-                continue;
-            }
-            if (item.isArchived()) {
-                throw invalid("Archived equipment can be linked for history. Its stats cannot be updated.");
-            }
-            if (item.getPatchVersion() != null && VERSION.matcher(item.getPatchVersion()).matches()
-                    && compareVersions(item.getPatchVersion(), version) > 0) {
-                throw conflict(item.getName() + " already has stats from a newer patch.");
-            }
-            stats.values.put(field, entry.value());
-            stats.modified = true;
-            history.add(new StatChange(field, recorded == null ? current : recorded.before(), entry.value()));
         }
         if (!previous.isEmpty()) {
             throw invalid("Keep existing stat entries when editing a patch.");
         }
         change.replaceStats(history);
+    }
+
+    private StatChange recordStatEdit(String version, PendingStats stats, StatEdit edit, StatChange recorded) {
+        if (recorded != null && sameValue(recorded.after(), edit.value())) {
+            return recorded;
+        }
+        var current = stats.values.get(edit.field());
+        if (!sameValue(current, edit.expected()) || (recorded != null && !sameValue(current, recorded.after()))) {
+            throw conflict("Catalog stats changed for " + stats.item.getName() + ". Reopen the editor before saving.");
+        }
+        if (sameValue(current, edit.value())) {
+            return null;
+        }
+        ensureStatsEditable(version, stats.item);
+        stats.values.put(edit.field(), edit.value());
+        stats.modified = true;
+        return new StatChange(edit.field(), recorded == null ? current : recorded.before(), edit.value());
+    }
+
+    private void ensureStatsEditable(String version, Equipment item) {
+        if (item.isArchived()) {
+            throw invalid("Archived equipment can be linked for history. Its stats cannot be updated.");
+        }
+        String currentVersion = item.getPatchVersion();
+        if (currentVersion != null && VERSION.matcher(currentVersion).matches()
+                && compareVersions(currentVersion, version) > 0) {
+            throw conflict(item.getName() + " already has stats from a newer patch.");
+        }
     }
 
     private void updateEquipment(PatchNote patch, PendingStats stats) {
@@ -199,7 +221,7 @@ public class PatchNoteService {
             var request = PatchStats.request(item, stats.values, patch.getVersion());
             catalog.validateStats(item.getType(), request.weaponStats(), request.gadgetStats());
             item.updateVerifiedStats(request.weaponStats(), request.gadgetStats(), request.source(), request.patchVersion());
-        } catch (ArithmeticException exception) {
+        } catch (ArithmeticException _) {
             throw invalid("Ammo, charges, magazine size and fire rate must be whole numbers.");
         }
     }
@@ -252,7 +274,7 @@ public class PatchNoteService {
         URI uri;
         try {
             uri = URI.create(url);
-        } catch (IllegalArgumentException exception) {
+        } catch (IllegalArgumentException _) {
             throw invalid("Enter a valid official Embark patch link.");
         }
         String host = uri.getHost();

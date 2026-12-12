@@ -9,30 +9,34 @@ import hu.mik.pte.prog5.finalstracker.model.WeaponStats;
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 
 final class PatchStats {
+    private static final WeaponStats EMPTY_WEAPON = new WeaponStats(null, null, null, null, null, null, null, null);
+    private static final GadgetStats EMPTY_GADGET = new GadgetStats(null, null, null);
+
     private PatchStats() {}
 
     static Map<String, BigDecimal> values(Equipment item) {
         var values = new LinkedHashMap<String, BigDecimal>();
         if (item.getType() == EquipmentType.WEAPON) {
-            var stats = item.getWeaponStats();
-            values.put("bodyDamage", stats == null ? null : stats.bodyDamage());
-            values.put("magazineSize", stats == null ? null : decimal(stats.magazineSize()));
-            values.put("reloadSeconds", stats == null ? null : stats.reloadSeconds());
-            values.put("headshotDamage", stats == null ? null : stats.headshotDamage());
-            values.put("fireRateRpm", stats == null ? null : decimal(stats.fireRateRpm()));
-            values.put("falloffStartMeters", stats == null ? null : stats.falloffStartMeters());
-            values.put("falloffEndMeters", stats == null ? null : stats.falloffEndMeters());
-            values.put("minimumDamageMultiplier", stats == null ? null : stats.minimumDamageMultiplier());
+            var stats = Objects.requireNonNullElse(item.getWeaponStats(), EMPTY_WEAPON);
+            values.put("bodyDamage", stats.bodyDamage());
+            values.put("magazineSize", decimal(stats.magazineSize()));
+            values.put("reloadSeconds", stats.reloadSeconds());
+            values.put("headshotDamage", stats.headshotDamage());
+            values.put("fireRateRpm", decimal(stats.fireRateRpm()));
+            values.put("falloffStartMeters", stats.falloffStartMeters());
+            values.put("falloffEndMeters", stats.falloffEndMeters());
+            values.put("minimumDamageMultiplier", stats.minimumDamageMultiplier());
         } else {
-            var stats = item.getGadgetStats();
-            values.put("charges", stats == null ? null : decimal(stats.charges()));
-            values.put("cooldownSeconds", stats == null ? null : stats.cooldownSeconds());
-            values.put("durationSeconds", stats == null ? null : stats.durationSeconds());
-            values.put("gadgetAmmo", stats == null ? null : decimal(stats.gadgetAmmo()));
-            values.put("gadgetDamage", stats == null ? null : stats.gadgetDamage());
-            values.put("gadgetHealth", stats == null ? null : stats.gadgetHealth());
+            var stats = Objects.requireNonNullElse(item.getGadgetStats(), EMPTY_GADGET);
+            values.put("charges", decimal(stats.charges()));
+            values.put("cooldownSeconds", stats.cooldownSeconds());
+            values.put("durationSeconds", stats.durationSeconds());
+            values.put("gadgetAmmo", decimal(stats.gadgetAmmo()));
+            values.put("gadgetDamage", stats.gadgetDamage());
+            values.put("gadgetHealth", stats.gadgetHealth());
         }
         return values;
     }
